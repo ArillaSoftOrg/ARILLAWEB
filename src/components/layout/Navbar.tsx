@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
 import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import BrandLockup from '@/components/BrandLockup';
+import '@/lib/home-fonts';
 import MegaMenuNav from '@/components/layout/MegaMenuNav';
 import MobileNavAccordion from '@/components/layout/MobileNavAccordion';
 import type { Locale } from '@/lib/en-site-data';
@@ -82,17 +83,17 @@ export default function Navbar({
   if (developerLoginOnly) {
     return (
       <header
-        className="bg-[#190b03] md:bg-white"
+        className="bg-white"
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
           right: 0,
           zIndex: 50,
-          backdropFilter: 'blur(6px)',
-          WebkitBackdropFilter: 'blur(6px)',
-          borderBottom: scrolled ? '1px solid rgba(0,0,0,0.2)' : '1px solid rgba(0,0,0,0.1)',
-          boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.15)' : 'none',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+          borderBottom: '1px solid rgba(15,23,42,0.08)',
+          boxShadow: scrolled ? '0 10px 30px rgba(15,23,42,0.06)' : 'none',
           transition: 'box-shadow 0.3s ease, border-color 0.3s ease',
         }}
       >
@@ -117,52 +118,50 @@ export default function Navbar({
             <div className="hidden lg:flex items-center" style={{ gap: '10px' }}>
               <Link
                 href="/kurumsal/blog"
-                className="text-role-navigation"
+                className="font-home-sans text-[14.5px] font-medium"
                 style={{
                   padding: '10px 16px',
                   borderRadius: '8px',
                   textDecoration: 'none',
-                  color: '#1d4ed8',
-                  background: '#f8fbff',
-                  border: '1px solid rgba(37,99,235,0.22)',
-                  boxShadow: '0 1px 2px rgba(37,99,235,0.06)',
+                  color: '#101010',
+                  background: '#F7F7F7',
+                  border: '1px solid #E8E7E3',
+                  boxShadow: 'none',
                   transition: 'color 0.2s ease, border-color 0.2s ease, background 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.color = '#1e40af';
-                  e.currentTarget.style.borderColor = 'rgba(37,99,235,0.4)';
-                  e.currentTarget.style.background = '#eef6ff';
+                  e.currentTarget.style.color = '#101010';
+                  e.currentTarget.style.borderColor = '#D4D3CE';
+                  e.currentTarget.style.background = '#E8E7E3';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.color = '#1d4ed8';
-                  e.currentTarget.style.borderColor = 'rgba(37,99,235,0.22)';
-                  e.currentTarget.style.background = '#f8fbff';
+                  e.currentTarget.style.color = '#101010';
+                  e.currentTarget.style.borderColor = '#E8E7E3';
+                  e.currentTarget.style.background = '#F7F7F7';
                 }}
               >
                 Blog
               </Link>
               <a
                 href="/admin/login"
-                className="inline-flex items-center text-role-button"
+                className="inline-flex items-center font-home-sans text-[15px] font-medium"
                 style={{
                   gap: '6px',
                   padding: '10px 18px',
                   borderRadius: '8px',
                   textDecoration: 'none',
-                  color: '#FFFFFF',
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #7c3aed 100%)',
-                  boxShadow: '0 8px 20px rgba(37,99,235,0.22)',
-                  transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+                  color: '#101010',
+                  background: '#C7F36B',
+                  boxShadow: 'none',
+                  transition: 'transform 0.2s ease, background 0.2s ease',
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'translateY(-1px)';
-                  e.currentTarget.style.boxShadow = '0 12px 26px rgba(37,99,235,0.3)';
+                  e.currentTarget.style.background = '#B9E85A';
                   const arrow = e.currentTarget.querySelector('[data-arrow]') as HTMLElement;
                   if (arrow) arrow.style.transform = 'translateX(3px)';
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = '0 8px 20px rgba(37,99,235,0.22)';
+                  e.currentTarget.style.background = '#C7F36B';
                   const arrow = e.currentTarget.querySelector('[data-arrow]') as HTMLElement;
                   if (arrow) arrow.style.transform = 'translateX(0)';
                 }}
@@ -176,7 +175,7 @@ export default function Navbar({
 
             {/* Mobile: hamburger */}
             <button
-              className="flex items-center justify-center lg:hidden text-slate-100"
+              className="flex items-center justify-center lg:hidden navbar-menu-toggle"
               onClick={() => setIsOpen(!isOpen)}
               style={{ background: 'transparent', border: 'none', padding: '12px', margin: '-12px', cursor: 'pointer' }}
               aria-label="Menü"
@@ -199,8 +198,8 @@ export default function Navbar({
               left: '12px',
               right: '12px',
               zIndex: 100,
-              background: '#1f1008',
-              border: '1px solid rgba(255,149,36,0.12)',
+              background: '#181818',
+              border: '1px solid rgba(255,255,255,0.1)',
               borderRadius: '16px',
               boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
               padding: '12px',
@@ -212,15 +211,15 @@ export default function Navbar({
               <Link
                 href="/kurumsal/blog"
                 onClick={() => setIsOpen(false)}
-                className="text-role-navigation"
+                className="font-home-sans text-[14.5px] font-medium"
                 style={{
                   display: 'block',
                   padding: '12px 16px',
                   borderRadius: '10px',
                   textDecoration: 'none',
-                  color: '#bfdbfe',
-                  background: 'rgba(37,99,235,0.12)',
-                  border: '1px solid rgba(96,165,250,0.18)',
+                  color: '#FFFFFF',
+                  background: 'rgba(255,255,255,0.06)',
+                  border: '1px solid rgba(255,255,255,0.12)',
                   transition: 'color 0.2s ease, background 0.2s ease',
                 }}
               >
@@ -229,7 +228,7 @@ export default function Navbar({
               <a
                 href="/admin/login"
                 onClick={() => setIsOpen(false)}
-                className="text-role-button"
+                className="font-home-sans text-[15px] font-medium"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -238,8 +237,8 @@ export default function Navbar({
                   padding: '12px 16px',
                   borderRadius: '10px',
                   textDecoration: 'none',
-                  color: '#FFFFFF',
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #7c3aed 100%)',
+                  color: '#101010',
+                  background: '#C7F36B',
                 }}
               >
                 Geliştirici Girişi
@@ -293,7 +292,7 @@ export default function Navbar({
               <Link
                 href={pathname}
                 locale={otherLocale}
-                className="navbar-locale hidden lg:inline-flex items-center text-role-metadata"
+                className="navbar-locale hidden lg:inline-flex items-center font-home-sans text-[12px] font-medium"
                 style={{
                   padding: '6px 12px',
                   borderRadius: '6px',
@@ -307,7 +306,7 @@ export default function Navbar({
 
             <Link
               href="/teklif-al"
-              className="navbar-cta hidden lg:inline-flex items-center text-role-button"
+              className="navbar-cta hidden lg:inline-flex items-center font-home-sans text-[15px] font-medium"
               style={{
                 gap: '6px',
                 padding: '10px 24px',
@@ -375,7 +374,7 @@ export default function Navbar({
                 href={pathname}
                 locale={otherLocale}
                 onClick={() => setIsOpen(false)}
-                className="navbar-locale-mobile text-role-metadata"
+                className="navbar-locale-mobile font-home-sans text-[12px] font-medium"
                 style={{
                   marginTop: '4px',
                   padding: '10px 14px',
@@ -392,7 +391,7 @@ export default function Navbar({
             <Link
               href="/teklif-al"
               onClick={() => setIsOpen(false)}
-              className="navbar-cta text-role-button"
+              className="navbar-cta font-home-sans text-[15px] font-medium"
               style={{
                 marginTop: '8px',
                 padding: '11px 20px',

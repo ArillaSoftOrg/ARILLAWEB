@@ -84,7 +84,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
       <div style={{ position: 'relative' }} onMouseEnter={() => openMenu('services')} onMouseLeave={scheduleClose}>
         <button
           type="button"
-          className="navmenu-trigger text-role-navigation"
+          className="navmenu-trigger font-home-sans text-[14.5px] font-medium"
           style={triggerStyle}
           data-open={open === 'services'}
           data-active={servicesActive}
@@ -120,7 +120,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
       <div style={{ position: 'relative' }} onMouseEnter={() => openMenu('corporate')} onMouseLeave={scheduleClose}>
         <button
           type="button"
-          className="navmenu-trigger text-role-navigation"
+          className="navmenu-trigger font-home-sans text-[14.5px] font-medium"
           style={triggerStyle}
           data-open={open === 'corporate'}
           data-active={corporateActive}
@@ -156,7 +156,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
                 key={item.href}
                 href={item.href}
                 onClick={closeNow}
-                className="navmenu-item text-role-navigation"
+                className="navmenu-item font-home-sans text-[14.5px] font-medium"
                 data-active={pathname === item.href}
                 style={{
                   display: 'block',
@@ -250,7 +250,7 @@ function MegaPanel({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="navmenu-item text-role-navigation"
+                  className="navmenu-item font-home-sans text-[14.5px] font-medium"
                   data-active={pathname === item.href}
                   style={{
                     display: 'block',
