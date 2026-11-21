@@ -17,6 +17,13 @@ import {
   toConsentModeState,
   updateGtmConsent,
 } from '../src/lib/analytics/gtm';
+import {
+  LEAD_EVENT,
+  createEventId,
+  isSubmissionSuccess,
+  pushLead,
+  type LeadWindow,
+} from '../src/lib/analytics/lead';
 import { parseStoredConsent } from '../src/lib/cookie-consent-storage';
 import { CONSENT_VERSION, DEFAULT_CONSENT } from '../src/lib/cookie-config';
 
@@ -323,4 +330,81 @@ test('recordRoute reports the previous route only when the path actually changed
   assert.deepEqual(prev, { path: '/tr', href: 'https://arillasoft.com/tr#x' });
   // a remounted component re-reporting the same route must not look like a navigation
   assert.equal(recordRoute(win, { path: '/tr/a', href: 'https://arillasoft.com/tr/a' }), null);
+});
+
+// --- generate_lead ----------------------------------------------------------
+
+function gtmPage(loaded: boolean): LeadWindow {
+  return loaded ? { __arillaGtmLoaded: true, dataLayer: [] } : { dataLayer: [] };
+}
+
+test('generate_lead is pushed once with the documented payload', () => {
+  const win = gtmPage(true);
+  assert.equal(pushLead(win, { form_id: 'contact', event_id: 'evt-1' }), true);
+  assert.deepEqual(win.dataLayer, [{ event: LEAD_EVENT, form_id: 'contact', event_id: 'evt-1' }]);
+});
+
+test('the same event_id is never pushed twice (double click, remount, retry)', () => {
+  const win = gtmPage(true);
+  assert.equal(pushLead(win, { form_id: 'contact', event_id: 'evt-1' }), true);
+  assert.equal(pushLead(win, { form_id: 'contact', event_id: 'evt-1' }), false);
+  assert.equal(win.dataLayer?.length, 1);
+});
+
+test('two separate submissions (different event_id) are both recorded', () => {
+  const win = gtmPage(true);
+  pushLead(win, { form_id: 'contact', event_id: createEventId() });
+  pushLead(win, { form_id: 'contact', event_id: createEventId() });
+  assert.equal(win.dataLayer?.length, 2);
+  const [a, b] = win.dataLayer as Array<{ event_id: string }>;
+  assert.notEqual(a.event_id, b.event_id);
+});
+
+test('no lead event without GTM on the page (visitor rejected or has not decided)', () => {
+  const win = gtmPage(false);
+  assert.equal(pushLead(win, { form_id: 'contact', event_id: 'evt-1' }), false);
+  assert.deepEqual(win.dataLayer, []);
+});
+
+test('an empty event_id is rejected', () => {
+  const win = gtmPage(true);
+  assert.equal(pushLead(win, { form_id: 'contact', event_id: '' }), false);
+  assert.deepEqual(win.dataLayer, []);
+});
+
+test('the lead payload carries no personal data, only form_id, event_id and optional solution', () => {
+  const win = gtmPage(true);
+  pushLead(win, { form_id: 'teklif_al', event_id: 'evt-2', solution: 'QR_MENU' });
+  const pushed = (win.dataLayer as Array<Record<string, unknown>>)[0];
+  assert.deepEqual(Object.keys(pushed).sort(), ['event', 'event_id', 'form_id', 'solution']);
+});
+
+test('a consent record loaded earlier does not leak into lead events', () => {
+  const { win, doc } = fakeDom();
+  loadGtm(win, doc, all);
+  const before = (win.dataLayer ?? []).length;
+  pushLead(win as unknown as LeadWindow, { form_id: 'contact', event_id: 'evt-3' });
+  const layer = win.dataLayer as unknown[];
+  assert.equal(layer.length, before + 1);
+  assert.equal((layer[layer.length - 1] as { event: string }).event, 'generate_lead');
+});
+
+test('createEventId returns distinct non-empty ids', () => {
+  const ids = new Set(Array.from({ length: 20 }, () => createEventId()));
+  assert.equal(ids.size, 20);
+  for (const id of ids) assert.ok(id.length > 8);
+});
+
+test('success contract: only HTTP 200 with { ok: true } counts', () => {
+  assert.equal(isSubmissionSuccess(200, { ok: true }), true);
+  assert.equal(isSubmissionSuccess(200, { ok: false }), false);
+  assert.equal(isSubmissionSuccess(200, {}), false);
+  assert.equal(isSubmissionSuccess(200, { ok: 'true' }), false);
+  assert.equal(isSubmissionSuccess(200, null), false); // non-JSON / empty body
+  assert.equal(isSubmissionSuccess(200, '<html>'), false);
+  assert.equal(isSubmissionSuccess(201, { ok: true }), false);
+  assert.equal(isSubmissionSuccess(204, null), false);
+  assert.equal(isSubmissionSuccess(400, { error: 'Geçersiz veri' }), false);
+  assert.equal(isSubmissionSuccess(429, { error: 'too many' }), false);
+  assert.equal(isSubmissionSuccess(500, { error: 'Sunucu hatası' }), false);
 });

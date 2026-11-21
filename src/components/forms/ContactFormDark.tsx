@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from 'next-intl';
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact";
+import { createEventId, isSubmissionSuccess, trackLead } from "@/lib/analytics/lead";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
@@ -39,14 +40,22 @@ export default function ContactFormDark() {
     });
 
     const onSubmit = async (data: ContactFormValues) => {
+        // A second submit while one is in flight (double click, Enter + click) is ignored; the
+        // submit button is also disabled while loading.
+        if (status === "loading") return;
         setStatus("loading");
+        const eventId = createEventId();
         try {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data),
             });
-            if (!res.ok) throw new Error();
+            const body: unknown = await res.json().catch(() => null);
+            // Success is the endpoint's contract (HTTP 200 and { ok: true }), not just a 2xx status.
+            if (!isSubmissionSuccess(res.status, body)) throw new Error("contact submit rejected");
+            // Conversion is recorded only now: never on click, validation errors or failed requests.
+            trackLead({ form_id: "contact", event_id: eventId });
             setStatus("success");
             reset();
         } catch {

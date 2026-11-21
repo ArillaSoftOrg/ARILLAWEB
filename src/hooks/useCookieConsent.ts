@@ -44,6 +44,17 @@ export function useCookieConsent() {
     setIsMounted(true);
   }, []);
 
+  // Keep every open tab in sync: a choice made (or withdrawn) in one tab must take effect in the
+  // others, otherwise a tab could keep tracking after the visitor revoked consent elsewhere.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== CONSENT_STORAGE_KEY) return;
+      setConsentRecord(readFromStorage());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const commit = useCallback((record: ConsentRecord) => {
     writeToStorage(record);
     setConsentRecord(record);

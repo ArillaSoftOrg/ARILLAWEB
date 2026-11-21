@@ -66,7 +66,40 @@ Google'ın yardım sayfası, Google etiketlerinin kendi yerleşik izin kontrolü
 
 `consent update` komutlarının GTM tarafından olaydan önce işlendiğini Google yalnızca şablon API'leri (`setDefaultConsentState`, `updateConsentState`) için garanti ediyor, ham `dataLayer` komutları için garanti etmiyor. Kod komutu olaydan önce itiyor (kuyruk sırası), ama kanıt Tag Assistant'taki sıradır. Sıra bozuk çıkarsa Google etiketi engellenir (veri kaybı, gizlilik ihlali değil). O durumda tek seçenek GTM'de bir Consent Initialization şablonu (Consent API) kurmaktır.
 
-## Gelecekteki reklam olayları için sözleşme (henüz uygulanmadı)
+## generate_lead (iletişim formu) — uygulandı
+
+Kod: `src/lib/analytics/lead.ts`, tetikleyen yer: `src/components/forms/ContactFormDark.tsx` (iletişim sayfası).
+
+Sözleşme:
+
+- Olay yalnızca `POST /api/contact` yanıtı **HTTP 200 ve `{ "ok": true }`** olduğunda itilir. Düğmeye basmak, doğrulama hatası, 4xx/5xx, 200 ama hata gövdesi veya JSON olmayan yanıt dönüşüm sayılmaz.
+- Olay yalnızca GTM sayfadayken itilir (yani ziyaretçi analytics ve/veya marketing izni vermişse). Çerezleri reddeden ziyaretçide `dataLayer` hiç oluşmaz.
+- Payload yalnızca `{ event: 'generate_lead', form_id: 'contact', event_id }`. Ad, e-posta, telefon, mesaj **yoktur**.
+- `event_id` her gönderimde benzersiz üretilir. Aynı `event_id` ikinci kez itilmez (sayfa yeniden monte olsa da), gönderim sürerken ikinci tıklama yok sayılır.
+- Hangi etiketin çalışacağına GTM'deki izin kontrolü karar verir: GA4 `analytics_storage`, Meta/Ads `ad_storage` + `ad_user_data` (+ `ad_personalization`). Yalnızca marketing izni olan ziyaretçide olay itilir ama GA4 etiketi engelli kalır.
+- İş başvuru formu (`/kurumsal/kariyer`) aynı API'ye yazar ama **lead olayı göndermez**; iş başvurusu satış adayı değildir ve GA4 lead verisini kirletir.
+
+### GTM panelinde yapılacaklar (manuel, yayınlamadan önce Preview ile doğrulayın)
+
+1. **Veri Katmanı Değişkenleri:** `form_id`, `event_id`.
+2. **Tetikleyici:** Custom Event, tam eşleşme `generate_lead`.
+3. **GA4 olay etiketi** `GA4 - generate_lead`: olay adı `generate_lead`, ölçüm kimliği `G-NM6EZ5Z2CZ`, parametreler `form_id` = `{{DLV form_id}}`, `event_id` = `{{DLV event_id}}`. Tetikleyici: `generate_lead`. Ek izin: `analytics_storage`.
+4. **Meta Pixel (GTM'de):** önce Meta Pixel temel kodu etiketi (Initialization - All Pages ve `marketing_consent_granted`, ek izin `ad_storage`, `ad_user_data`, `ad_personalization`), ardından `Lead` olay etiketi: tetikleyici `generate_lead`, `eventID` = `{{DLV event_id}}`. Sitede başka bir yerde Meta Pixel kodu **yoktur**, eklemeyin; yalnızca GTM üzerinden kurun.
+5. Aynı dönüşümün çift sayılmaması: GA4 için tek olay etiketi, Meta için tek `Lead` etiketi. Dönüşümü GA4'te "Key event" yapın. Gelecekte Conversions API eklenirse aynı `event_id` ile gönderin.
+6. GA4 ve Meta etiketlerine ikinci bir `generate_lead` tetikleyicisi (örneğin teşekkür sayfası ya da form gönder tetikleyicisi) **eklemeyin**.
+
+### Doğrulama (Tag Assistant, gizli pencere, `arillasoft.com`)
+
+| Senaryo | Beklenen |
+|---|---|
+| Çerezler reddedilmişken form başarıyla gönderilir | `generate_lead` yok, GTM yok |
+| Analytics izni verilmiş, form başarılı | Tek `generate_lead`, GA4 etiketi bir kez ateşlenir |
+| Form hatalı doldurulmuş / sunucu hatası | `generate_lead` yok |
+| Yalnızca marketing izni, form başarılı | Olay itilir, GA4 etiketi engelli, Meta `Lead` (ad izni varsa) bir kez |
+
+Ek davranış: izin tercihi bir sekmede değişince diğer açık sekmeler de güncellenir (`storage` olayı). Bir sekmede izin geri çekilirse diğer sekmeler çerezleri silip yeniden yüklenir.
+
+## Diğer reklam olayları için sözleşme (henüz uygulanmadı; `generate_lead` yalnızca iletişim formunda uygulandı)
 
 Kurallar:
 

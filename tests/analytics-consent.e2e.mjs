@@ -293,6 +293,139 @@ try {
     assert.deepEqual(log.gtm.length, 1);
     await context.close();
   });
+
+  await scenario('withdrawing analytics in one tab reloads the other open tab and disables GA4 there', async () => {
+    const { context, page } = await open({ consent: { analytics: true, marketing: true } });
+    const other = await context.newPage();
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await other.goto(`${BASE}/tr`);
+    await waitGtm(other);
+    await other.evaluate(() => (window.__marker = 1));
+    assert.equal(await flag(other), false, 'GA4 enabled before the withdrawal');
+    await setPreference(page, 'Analitik Çerezler', false);
+    await other.waitForFunction(() => window.__marker === undefined); // other tab reloaded
+    await waitGtm(other);
+    assert.equal(await flag(other), true, 'GA4 must be disabled in the other tab');
+    await context.close();
+  });
+
+  // --- generate_lead (contact form) -------------------------------------------------------
+  // /api/contact is answered by the test itself: nothing is written to the database and no
+  // e-mail can be triggered. Only the page's own behaviour is under test.
+  const CONTACT_URL = `${BASE}/tr/kurumsal/iletisim`;
+  const PII = { fullName: 'Test Kisi', email: 'test.kisi@example.com', subject: 'Test konusu', message: 'Bu bir test mesajidir, gercek degildir.' };
+  const FORM = 'form:has(input[name="fullName"])';
+
+  async function fillContact(page) {
+    await page.locator('input[name="fullName"]').fill(PII.fullName);
+    await page.locator('input[name="email"]').first().fill(PII.email);
+    await page.locator('input[name="subject"]').fill(PII.subject);
+    await page.locator('textarea[name="message"]').fill(PII.message);
+  }
+
+  async function contactPage(consent, respond) {
+    const t = await open({ consent });
+    t.requests = [];
+    await t.page.route('**/api/contact', async (route) => {
+      t.requests.push(route.request().postDataJSON());
+      await respond(route);
+    });
+    await t.page.goto(CONTACT_URL);
+    if (consent) await waitGtm(t.page);
+    else await t.page.locator('[aria-label="Çerez bildirimi"]').waitFor();
+    return t;
+  }
+
+  const ok200 = (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  const leads = async (page) => events(await layer(page), 'generate_lead');
+
+  await scenario('contact success with analytics consent: exactly one generate_lead, no personal data', async () => {
+    const { context, page, requests } = await contactPage({ analytics: true }, ok200);
+    await fillContact(page);
+    await page.locator(`${FORM} button[type="submit"]`).click();
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'generate_lead'));
+    await settle(page);
+    const found = await leads(page);
+    assert.equal(requests.length, 1);
+    assert.equal(found.length, 1);
+    assert.equal(found[0].form_id, 'contact');
+    assert.ok(typeof found[0].event_id === 'string' && found[0].event_id.length > 8);
+    assert.deepEqual(Object.keys(found[0]).sort(), ['event', 'event_id', 'form_id']);
+    const serialised = JSON.stringify(await layer(page));
+    for (const value of Object.values(PII)) assert.ok(!serialised.includes(value), `dataLayer must not contain "${value}"`);
+    await context.close();
+  });
+
+  await scenario('contact success with marketing-only consent still pushes the event (GTM decides per tag)', async () => {
+    const { context, page } = await contactPage({ marketing: true }, ok200);
+    await fillContact(page);
+    await page.locator(`${FORM} button[type="submit"]`).click();
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'generate_lead'));
+    assert.equal((await leads(page)).length, 1);
+    await context.close();
+  });
+
+  await scenario('contact success after rejecting cookies: no generate_lead and no dataLayer at all', async () => {
+    const { context, page, log, requests } = await contactPage(undefined, ok200);
+    await page.getByRole('button', { name: 'Tümünü Reddet' }).click();
+    await settle(page);
+    await fillContact(page);
+    await page.locator(`${FORM} button[type="submit"]`).click();
+    await page.waitForTimeout(1200);
+    assert.equal(requests.length, 1, 'the form itself must still work');
+    assert.equal(log.gtm.length, 0);
+    assert.equal(await page.evaluate(() => typeof window.dataLayer), 'undefined');
+    await context.close();
+  });
+
+  await scenario('contact server error (500): no generate_lead', async () => {
+    const { context, page, requests } = await contactPage({ analytics: true }, (route) =>
+      route.fulfill({ status: 500, contentType: 'application/json', body: '{"error":"Sunucu hatası"}' }),
+    );
+    await fillContact(page);
+    await page.locator(`${FORM} button[type="submit"]`).click();
+    await page.waitForTimeout(1200);
+    assert.equal(requests.length, 1);
+    assert.equal((await leads(page)).length, 0);
+    await context.close();
+  });
+
+  await scenario('contact HTTP 200 without { ok: true } (error body / HTML): no generate_lead', async () => {
+    for (const body of ['{"error":"x"}', '<html>proxy page</html>', '{"ok":false}']) {
+      const { context, page } = await contactPage({ analytics: true }, (route) =>
+        route.fulfill({ status: 200, contentType: 'text/plain', body }),
+      );
+      await fillContact(page);
+      await page.locator(`${FORM} button[type="submit"]`).click();
+      await page.waitForTimeout(1000);
+      assert.equal((await leads(page)).length, 0, `body ${body}`);
+      await context.close();
+    }
+  });
+
+  await scenario('contact: pressing submit on an invalid form sends nothing and records nothing', async () => {
+    const { context, page, requests } = await contactPage({ analytics: true }, ok200);
+    await page.locator(`${FORM} button[type="submit"]`).click();
+    await page.waitForTimeout(1000);
+    assert.equal(requests.length, 0);
+    assert.equal((await leads(page)).length, 0);
+    await context.close();
+  });
+
+  await scenario('contact: double click on submit sends one request and one generate_lead', async () => {
+    const { context, page, requests } = await contactPage({ analytics: true }, async (route) => {
+      await new Promise((r) => setTimeout(r, 600));
+      await ok200(route);
+    });
+    await fillContact(page);
+    await page.locator(`${FORM} button[type="submit"]`).dblclick();
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'generate_lead'));
+    await settle(page);
+    assert.equal(requests.length, 1);
+    assert.equal((await leads(page)).length, 1);
+    await context.close();
+  });
 } finally {
   await browser.close();
   try {
