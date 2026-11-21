@@ -19,6 +19,7 @@ import {
   Menu,
   X,
   Send,
+  AtSign,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -64,6 +65,12 @@ const navItems = [
     label: "İletişim",
     href: "/admin/contact",
     icon: Mail,
+    exact: false,
+  },
+  {
+    label: "E-posta Ayarları",
+    href: "/admin/mail",
+    icon: AtSign,
     exact: false,
   },
   {

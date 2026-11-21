@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { quoteSchema } from '@/lib/validations/quote';
 import { teklifAlSchema } from '@/lib/validations/teklif-al';
-import { confirmToVisitor, notifyTeam } from '@/lib/mail';
+import { notifyTeam, queueMail } from '@/lib/mail';
+import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
 
 // Two forms post here: the detailed QuoteForm (quoteSchema) and the short /teklif-al form
@@ -88,24 +89,8 @@ export async function POST(req: Request) {
           company: short!.data!.company,
           summary: `[${SOLUTION_MAP[short!.data!.solution].label}] ${short!.data!.message}`,
         };
-    notifyTeam({
-      subject: `Yeni teklif talebi: ${q.fullName}`,
-      title: 'Yeni teklif talebi',
-      replyTo: q.email,
-      rows: [
-        { label: 'Ad Soyad', value: q.fullName },
-        { label: 'E-posta', value: q.email },
-        { label: 'Telefon', value: q.phone },
-        { label: 'Şirket', value: q.company },
-        { label: 'Talep', value: q.summary },
-      ],
-    });
-    confirmToVisitor({
-      to: q.email,
-      subject: 'Teklif talebinizi aldık',
-      title: 'Teklif talebinizi aldık',
-      intro: `Merhaba ${q.fullName}, talebiniz bize ulaştı. 1-2 iş günü içinde size detaylı bir teklif ileteceğiz.`,
-    });
+    notifyTeam(mailTemplates.quoteTeam(q));
+    queueMail(q.email, mailTemplates.quoteVisitor(q));
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('quote submit failed', err);

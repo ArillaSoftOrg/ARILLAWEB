@@ -3,7 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { appointmentSchema } from '@/lib/validations/appointment';
 import { generateSlots, isDateInPast, isTimeSlotInPast } from '@/lib/availability';
 import { SERVICE_SLUGS } from '@/lib/services';
-import { confirmToVisitor, notifyTeam } from '@/lib/mail';
+import { notifyTeam, queueMail } from '@/lib/mail';
+import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
 
 const CONFLICT_ERROR = 'Seçtiğiniz saat artık uygun değil. Lütfen farklı bir saat seçiniz.';
@@ -118,32 +119,8 @@ export async function POST(req: NextRequest) {
         message: data.message,
       },
     });
-    const when = `${data.date} ${data.time}`;
-    notifyTeam({
-      subject: `Yeni randevu talebi: ${when}`,
-      title: 'Yeni randevu talebi',
-      replyTo: data.email ?? undefined,
-      rows: [
-        { label: 'Tarih / saat', value: when },
-        { label: 'Hizmet', value: data.service },
-        { label: 'Ad Soyad', value: data.name },
-        { label: 'Telefon', value: data.phone },
-        { label: 'E-posta', value: data.email },
-        { label: 'Mesaj', value: data.message },
-      ],
-    });
-    if (data.email) {
-      confirmToVisitor({
-        to: data.email,
-        subject: 'Randevu talebinizi aldık',
-        title: 'Randevu talebiniz alındı',
-        intro: `Merhaba ${data.name}, randevu talebiniz bize ulaştı. Onay için sizinle iletişime geçeceğiz.`,
-        rows: [
-          { label: 'Tarih / saat', value: when },
-          { label: 'Hizmet', value: data.service },
-        ],
-      });
-    }
+    notifyTeam(mailTemplates.appointmentTeam(data));
+    if (data.email) queueMail(data.email, mailTemplates.appointmentVisitor(data));
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('Error creating appointment:', error);

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { designInquirySchema } from "@/lib/validations/design-inquiry";
-import { confirmToVisitor, notifyTeam } from "@/lib/mail";
+import { notifyTeam, queueMail } from "@/lib/mail";
+import { mailTemplates } from "@/lib/mail-templates";
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
@@ -51,28 +52,17 @@ export async function POST(request: Request) {
       select: { id: true },
     });
 
-    notifyTeam({
-      subject: `Yeni tasarım talebi: ${project.designCode}`,
-      title: "Yeni tasarım talebi",
-      replyTo: parsed.data.email || undefined,
-      rows: [
-        { label: "Tasarım", value: project.designCode },
-        { label: "Sektör", value: project.category?.name ?? parsed.data.sector },
-        { label: "Ad Soyad", value: parsed.data.fullName },
-        { label: "Şirket", value: parsed.data.company },
-        { label: "Telefon", value: parsed.data.phone },
-        { label: "E-posta", value: parsed.data.email },
-        { label: "Mesaj", value: parsed.data.message },
-      ],
-    });
-    if (parsed.data.email) {
-      confirmToVisitor({
-        to: parsed.data.email,
-        subject: "Tasarım talebinizi aldık",
-        title: "Tasarım talebinizi aldık",
-        intro: `Merhaba ${parsed.data.fullName}, ${project.designCode} kodlu tasarım için talebiniz bize ulaştı. En kısa sürede sizinle iletişime geçeceğiz.`,
-      });
-    }
+    const mailData = {
+      fullName: parsed.data.fullName,
+      company: parsed.data.company,
+      email: parsed.data.email || null,
+      phone: parsed.data.phone || null,
+      message: parsed.data.message || null,
+      designCode: project.designCode,
+      sector: project.category?.name ?? parsed.data.sector,
+    };
+    notifyTeam(mailTemplates.designTeam(mailData));
+    if (mailData.email) queueMail(mailData.email, mailTemplates.designVisitor(mailData));
 
     return NextResponse.json({ ok: true, id: inquiry.id }, { status: 201 });
   } catch (error) {
