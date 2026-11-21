@@ -5,7 +5,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from 'next-intl';
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact";
-import { submitContactMessage } from "@/lib/contact-actions";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
@@ -42,7 +41,12 @@ export default function ContactFormDark() {
     const onSubmit = async (data: ContactFormValues) => {
         setStatus("loading");
         try {
-            await submitContactMessage(data);
+            const res = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data),
+            });
+            if (!res.ok) throw new Error();
             setStatus("success");
             reset();
         } catch {

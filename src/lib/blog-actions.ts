@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
@@ -106,6 +107,7 @@ export type AdminPost = {
 };
 
 export async function getAdminPosts(): Promise<AdminPost[]> {
+  await assertAdmin();
   const posts = await prisma.blogPost.findMany({
     include: { category: true },
     orderBy: { createdAt: "desc" },
@@ -131,6 +133,7 @@ export async function getAdminPosts(): Promise<AdminPost[]> {
 }
 
 export async function createPost(draft: PostDraft): Promise<void> {
+  await assertAdmin();
   const slug = slugify(draft.slug || draft.title) || `post-${Date.now()}`;
   const categoryId = await upsertCategory(draft.category);
   const meta = CATEGORY_META[draft.category] ?? DEFAULT_META;
@@ -169,6 +172,7 @@ export async function createPost(draft: PostDraft): Promise<void> {
 }
 
 export async function updatePost(id: string, draft: PostDraft): Promise<void> {
+  await assertAdmin();
   const categoryId = await upsertCategory(draft.category);
   const meta = CATEGORY_META[draft.category] ?? DEFAULT_META;
   const publishedAt = draft.publishDate ? new Date(`${draft.publishDate}T12:00:00`) : new Date();
@@ -206,6 +210,7 @@ export async function updatePost(id: string, draft: PostDraft): Promise<void> {
 }
 
 export async function deletePost(id: string): Promise<void> {
+  await assertAdmin();
   await prisma.blogPost.delete({ where: { id } });
   revalidatePath("/blog");
   revalidatePath("/");

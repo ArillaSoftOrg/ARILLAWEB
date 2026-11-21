@@ -4,10 +4,10 @@ import { SITE_URL } from '@/lib/constants';
 import { Globe, Clock, Lightbulb, Code2, Users, Zap } from 'lucide-react';
 import { CorporatePageHero } from '@/components/corporate/CorporatePageHero';
 import { EditorialSection } from '@/components/corporate/EditorialSection';
-import { CTASection } from '@/components/corporate/CTASection';
 import { HomeCard } from '@/components/home/ui/HomeCard';
 import { Link } from '@/i18n/navigation';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
+import CareerApplicationForm from '@/components/careers/CareerApplicationForm';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -78,7 +78,7 @@ export default function KariyerPage() {
         eyebrow="Kariyer"
         title="ArillaSoft'ta Kariyer"
         description="Teknoloji odaklı, dinamik bir ekibin parçası olun. Öğrenme, büyüme ve inovasyonun merkezi."
-        primaryCta={{ label: 'Başvur', href: '/kurumsal/iletisim' }}
+        primaryCta={{ label: 'Başvur', href: '/kurumsal/kariyer#basvuru' }}
       />
 
       <EditorialSection
@@ -128,7 +128,7 @@ export default function KariyerPage() {
                 </p>
               </div>
               <Link
-                href="/kurumsal/iletisim"
+                href="/kurumsal/kariyer#basvuru"
                 className="font-home-sans shrink-0 whitespace-nowrap text-sm font-medium text-home-fg underline decoration-home-border-strong underline-offset-4 transition hover:decoration-home-fg"
               >
                 Başvur
@@ -138,11 +138,16 @@ export default function KariyerPage() {
         </div>
       </EditorialSection>
 
-      <CTASection
-        heading="ArillaSoft'ta Kariyer Başlat"
-        body="Hiçbir pozisyon listelenmemiş mi? Yine de bize ulaş ve sana uygun olabilecek pozisyonlar hakkında konuşalım."
-        primaryCta={{ label: 'Bize Ulaş', href: '/kurumsal/iletisim' }}
-      />
+      <EditorialSection
+        surface="canvas"
+        heading="Başvuru formu"
+        description="Listelenen pozisyonlardan birine ya da genel başvuru olarak ekibimize yazın. Başvurunuz doğrudan ekibe e-posta ile iletilir."
+      >
+        <div id="basvuru" className="scroll-mt-28 mx-auto max-w-2xl">
+          <CareerApplicationForm positions={positions.map((p) => p.title)} />
+        </div>
+      </EditorialSection>
+
     </>
   );
 }

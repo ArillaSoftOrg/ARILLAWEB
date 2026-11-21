@@ -1,16 +1,8 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
-
-export type ContactMessageInput = {
-    fullName: string;
-    email: string;
-    phone?: string;
-    company?: string;
-    subject: string;
-    message: string;
-};
 
 export type AdminContactMessage = {
     id: string;
@@ -24,12 +16,8 @@ export type AdminContactMessage = {
     createdAt: string;
 };
 
-export async function submitContactMessage(data: ContactMessageInput): Promise<void> {
-    await prisma.contactMessage.create({ data });
-    revalidatePath("/admin/contact");
-}
-
 export async function getContactMessages(): Promise<AdminContactMessage[]> {
+  await assertAdmin();
     const msgs = await prisma.contactMessage.findMany({
         orderBy: { createdAt: "desc" },
     });
@@ -47,11 +35,13 @@ export async function getContactMessages(): Promise<AdminContactMessage[]> {
 }
 
 export async function setMessageRead(id: string, isRead: boolean): Promise<void> {
+  await assertAdmin();
     await prisma.contactMessage.update({ where: { id }, data: { isRead } });
     revalidatePath("/admin/contact");
 }
 
 export async function deleteContactMessage(id: string): Promise<void> {
+  await assertAdmin();
     await prisma.contactMessage.delete({ where: { id } });
     revalidatePath("/admin/contact");
 }

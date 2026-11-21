@@ -196,10 +196,12 @@ export default function RandevualClient() {
         </h2>
         <div style={{ marginBottom: 24 }}>
           <p style={{ color: '#64748b', marginBottom: 8 }}>
-            Randevu bilgileriniz size e-posta ile gönderildi.
+            {email
+              ? 'Randevu bilgileriniz e-posta adresinize gönderildi.'
+              : 'Talebiniz ekibimize iletildi. Onay için telefonla sizi arayacağız.'}
           </p>
           <p style={{ color: '#64748b' }}>
-            Yanlış bir bilgi varsa daha sonra buradan düzenleyebilirsiniz.
+            Bilgilerde bir yanlışlık varsa bizimle iletişime geçin, düzeltelim.
           </p>
         </div>
         <button

@@ -1,4 +1,5 @@
 'use server';
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from './prisma';
 import { revalidatePath, unstable_noStore as noStore } from 'next/cache';
@@ -146,6 +147,7 @@ function revalidateAll() {
 // ── Read ───────────────────────────────────────────────────────────────────
 
 export async function getCampaignBars(): Promise<CampaignBarSummary[]> {
+  await assertAdmin();
   noStore();
   const rows = await prisma.announcementBar.findMany({
     orderBy: [{ priority: 'desc' }, { updatedAt: 'desc' }],
@@ -154,6 +156,7 @@ export async function getCampaignBars(): Promise<CampaignBarSummary[]> {
 }
 
 export async function getCampaignBarById(id: string): Promise<AnnouncementConfig | null> {
+  await assertAdmin();
   noStore();
   const row = await prisma.announcementBar.findUnique({ where: { id } });
   if (!row) return null;
@@ -196,6 +199,7 @@ function buildDbData(parsed: z.infer<typeof announcementBaseSchema>) {
 }
 
 export async function createCampaignBar(data: unknown): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const parsed = announcementSaveSchema.safeParse(data);
     if (!parsed.success) {
@@ -216,6 +220,7 @@ export async function createCampaignBar(data: unknown): Promise<ActionResult> {
 }
 
 export async function updateCampaignBar(id: string, data: unknown): Promise<ActionResult> {
+  await assertAdmin();
   try {
     const parsed = announcementSaveSchema.safeParse(data);
     if (!parsed.success) {
@@ -236,6 +241,7 @@ export async function updateCampaignBar(id: string, data: unknown): Promise<Acti
 }
 
 export async function deleteCampaignBar(id: string): Promise<ActionResult> {
+  await assertAdmin();
   try {
     await prisma.announcementBar.delete({ where: { id } });
     revalidateAll();
@@ -247,6 +253,7 @@ export async function deleteCampaignBar(id: string): Promise<ActionResult> {
 }
 
 export async function toggleCampaignBar(id: string, enabled: boolean): Promise<ActionResult> {
+  await assertAdmin();
   try {
     await prisma.announcementBar.update({ where: { id }, data: { enabled } });
     revalidateAll();

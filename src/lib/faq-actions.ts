@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
@@ -23,6 +24,7 @@ export interface AdminFaq {
 }
 
 export async function getAdminFaqs(): Promise<AdminFaq[]> {
+  await assertAdmin();
   const faqs = await prisma.fAQ.findMany({
     orderBy: [{ page: "asc" }, { sortOrder: "asc" }],
   });
@@ -47,16 +49,19 @@ export async function getFaqsByPage(
 }
 
 export async function createFaq(draft: FaqDraft): Promise<void> {
+  await assertAdmin();
   await prisma.fAQ.create({ data: draft });
   revalidatePath("/", "layout");
 }
 
 export async function updateFaq(id: string, draft: FaqDraft): Promise<void> {
+  await assertAdmin();
   await prisma.fAQ.update({ where: { id }, data: draft });
   revalidatePath("/", "layout");
 }
 
 export async function deleteFaq(id: string): Promise<void> {
+  await assertAdmin();
   await prisma.fAQ.delete({ where: { id } });
   revalidatePath("/", "layout");
 }

@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
@@ -12,6 +13,7 @@ export type AdminNewsletterSubscriber = {
 };
 
 export async function getSubscribers(): Promise<AdminNewsletterSubscriber[]> {
+  await assertAdmin();
     const subs = await prisma.newsletterSubscriber.findMany({
         orderBy: { createdAt: "desc" },
     });
@@ -25,6 +27,7 @@ export async function getSubscribers(): Promise<AdminNewsletterSubscriber[]> {
 }
 
 export async function toggleSubscriberActive(id: string, isActive: boolean): Promise<void> {
+  await assertAdmin();
     await prisma.newsletterSubscriber.update({
         where: { id },
         data: {
@@ -36,6 +39,7 @@ export async function toggleSubscriberActive(id: string, isActive: boolean): Pro
 }
 
 export async function deleteSubscriber(id: string): Promise<void> {
+  await assertAdmin();
     await prisma.newsletterSubscriber.delete({ where: { id } });
     revalidatePath("/admin/newsletter");
 }

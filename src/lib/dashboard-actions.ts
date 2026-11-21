@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "./prisma";
 
@@ -22,6 +23,7 @@ export async function getDashboardData(): Promise<{
     stats: DashboardStats;
     recentMessages: RecentMessage[];
 }> {
+  await assertAdmin();
     const [blogCount, serviceCount, projectCount, unreadMessages, messages] =
         await prisma.$transaction([
             prisma.blogPost.count(),

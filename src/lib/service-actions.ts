@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "./prisma";
 import { revalidatePath } from "next/cache";
@@ -40,6 +41,7 @@ export type PublicService = {
 };
 
 export async function getAdminServices(): Promise<AdminService[]> {
+  await assertAdmin();
   const services = await prisma.service.findMany({
     orderBy: { createdAt: "desc" },
   });
@@ -101,6 +103,7 @@ export async function getServiceBySlug(slug: string): Promise<PublicService | nu
 }
 
 export async function createService(draft: ServiceDraft): Promise<void> {
+  await assertAdmin();
   const base = slugify(draft.title) || `service-${Date.now()}`;
   const existing = await prisma.service.findUnique({ where: { slug: base } });
   const slug = existing ? `${base}-${Date.now()}` : base;
@@ -121,6 +124,7 @@ export async function createService(draft: ServiceDraft): Promise<void> {
 }
 
 export async function updateService(id: string, draft: ServiceDraft): Promise<void> {
+  await assertAdmin();
   await prisma.service.update({
     where: { id },
     data: {
@@ -137,6 +141,7 @@ export async function updateService(id: string, draft: ServiceDraft): Promise<vo
 }
 
 export async function deleteService(id: string): Promise<void> {
+  await assertAdmin();
   await prisma.service.delete({ where: { id } });
   revalidatePath("/admin/services");
   revalidatePath("/");

@@ -1,4 +1,5 @@
 "use server";
+import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "@/lib/prisma";
 import type { Prisma, ProjectKind } from "@prisma/client";
@@ -46,6 +47,7 @@ function slugify(text: string) {
 }
 
 export async function getAdminProjects() {
+  await assertAdmin();
     return prisma.project.findMany({
         include: {
             category: true,
@@ -95,6 +97,7 @@ export async function getProjectBySlug(slug: string) {
 }
 
 export async function getProjectCategories() {
+  await assertAdmin();
     return prisma.projectCategory.findMany({
         orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
     });
@@ -162,6 +165,7 @@ export async function getCatalogProject(sectorSlug: string, projectSlug: string)
 }
 
 export async function createProject(data: ProjectFormData) {
+  await assertAdmin();
     const finalSlug = data.slug?.trim() ? slugify(data.slug) : slugify(data.title);
 
     const existingProject = await prisma.project.findUnique({
@@ -203,6 +207,7 @@ export async function createProject(data: ProjectFormData) {
 }
 
 export async function updateProject(id: string, data: ProjectFormData) {
+  await assertAdmin();
     const finalSlug = data.slug?.trim() ? slugify(data.slug) : slugify(data.title);
 
     return prisma.project.update({
@@ -237,6 +242,7 @@ export async function updateProject(id: string, data: ProjectFormData) {
 }
 
 export async function deleteProject(id: string) {
+  await assertAdmin();
     return prisma.project.delete({
         where: { id },
     });
