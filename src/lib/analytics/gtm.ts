@@ -10,6 +10,10 @@
  *    container starts with the correct state.
  *  - Later changes (preferences modal) push another `consent update`. Revoking
  *    analytics also removes the GA cookies.
+ *  - Meta Pixel is NOT loaded here either: it is managed inside the GTM container.
+ *  - Consent ownership: THIS code is the only source of `consent default` / `consent update`.
+ *    The container must not set its own default consent state (no CMP / "Consent Mode" default
+ *    template tag), otherwise two sources would fight over the same signals.
  *  - GA4 (G-WMPCDGT4TL) is NOT loaded with gtag.js here. It is a Google tag
  *    inside the GTM container; see docs/analytics-gtm.md for the exact setup.
  *  - Non-consenting visitors never get dataLayer consent state, so the separate
@@ -18,7 +22,7 @@
  * This file has no React or alias imports so it can be unit-tested directly.
  */
 
-export const GTM_ID = 'GTM-PFSJXTZK';
+export const GTM_ID = 'GTM-PSRXVQ67';
 /**
  * GA4 measurement ID. Not loaded here (the GA4 tag lives in the GTM container);
  * it is only used for Google's documented `ga-disable-<ID>` opt-out flag.
@@ -26,15 +30,11 @@ export const GTM_ID = 'GTM-PFSJXTZK';
 export const GA4_ID = 'G-WMPCDGT4TL';
 
 /**
- * Previous GA4 measurement IDs. While the GTM container may still contain a Google tag that uses
- * one of them (migration window, an unpublished or rolled-back container version), the opt-out
- * flag must be set for it too, so consent safety never depends on which ID the container sends to.
- * Remove an entry only after the container has been published without any tag using it.
+ * Every measurement ID that gets the `ga-disable-<ID>` flag. Only the current ID: the container
+ * (GTM-PSRXVQ67) is new and contains no tag for any earlier property. If a future migration needs
+ * a transition window, add the previous ID here until the container no longer uses it.
  */
-export const LEGACY_GA4_IDS: readonly string[] = ['G-NM6EZ5Z2CZ'];
-
-/** Every measurement ID that gets the `ga-disable-<ID>` flag: the current one plus legacy ones. */
-export const GA4_FLAG_IDS: readonly string[] = [GA4_ID, ...LEGACY_GA4_IDS];
+export const GA4_FLAG_IDS: readonly string[] = [GA4_ID];
 
 /** Hosts where analytics may run. Previews (*.vercel.app) and localhost are excluded. */
 export const ANALYTICS_HOSTS: readonly string[] = ['arillasoft.com', 'www.arillasoft.com'];
@@ -111,8 +111,8 @@ type GtmWindow = {
  * GA4 sends cookieless pings when analytics_storage is denied but the tag is
  * present. Since GTM may be on the page for marketing only (or after analytics
  * was withdrawn), the documented opt-out flag keeps GA4 from sending anything
- * unless analytics is granted. The flag is set for the current and all legacy measurement IDs
- * (see GA4_FLAG_IDS); pass `ga4Id` to set a single one.
+ * unless analytics is granted. The flag is set for every ID in GA4_FLAG_IDS; pass `ga4Id` to set
+ * a single one.
  */
 export function setGa4Disabled(win: GtmWindow, disabled: boolean, ga4Id?: string): void {
   for (const id of ga4Id ? [ga4Id] : GA4_FLAG_IDS) {

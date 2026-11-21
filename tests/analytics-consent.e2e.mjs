@@ -21,8 +21,7 @@ import { chromium } from 'playwright';
 const PORT = 3113;
 const HOST = 'arillasoft.com';
 const BASE = `http://${HOST}:${PORT}`;
-// Current and legacy GA4 measurement IDs: the opt-out flag must always be set for BOTH.
-const GA4_FLAGS = ['ga-disable-G-WMPCDGT4TL', 'ga-disable-G-NM6EZ5Z2CZ'];
+const GA4_FLAGS = ['ga-disable-G-WMPCDGT4TL'];
 
 const STUB = `
   window.__gtmStubRuns = (window.__gtmStubRuns || 0) + 1;
@@ -106,7 +105,7 @@ const layer = (page) =>
   );
 const events = (l, name) => l.filter((e) => e.event === name);
 const waitGtm = (page, runs = 1) => page.waitForFunction((n) => window.__gtmStubRuns === n, runs);
-// Returns the shared value of both flags, or 'MIXED' if the two IDs ever disagree.
+// Returns the shared value of the flags (one per GA4 ID), or 'MIXED' if they ever disagree.
 const flag = async (page) => {
   const values = await page.evaluate((keys) => keys.map((k) => window[k]), GA4_FLAGS);
   return values.every((v) => v === values[0]) ? values[0] : `MIXED:${JSON.stringify(values)}`;

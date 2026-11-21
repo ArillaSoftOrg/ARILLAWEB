@@ -6,7 +6,6 @@ import {
   clearGoogleTrackingCookies,
   GA4_FLAG_IDS,
   GA4_ID,
-  LEGACY_GA4_IDS,
   isAnalyticsEnvironment,
   needsReloadAfterWithdrawal,
   isGoogleAdsCookie,
@@ -136,7 +135,7 @@ test('withdrawing consent pushes only a denied update, no event', () => {
 
 test('cookie cleanup targets only the matching Google cookies', () => {
   assert.equal(isGoogleAnalyticsCookie('_ga'), true);
-  assert.equal(isGoogleAnalyticsCookie('_ga_NM6EZ5Z2CZ'), true);
+  assert.equal(isGoogleAnalyticsCookie('_ga_OLDPROP123'), true); // cookie of a previous GA4 property
   assert.equal(isGoogleAnalyticsCookie('_ga_WMPCDGT4TL'), true); // cookie of the new measurement ID
   assert.equal(isGoogleAnalyticsCookie('_gcl_au'), false);
   assert.equal(isGoogleAdsCookie('_gcl_au'), true);
@@ -144,13 +143,13 @@ test('cookie cleanup targets only the matching Google cookies', () => {
 
   const written: string[] = [];
   clearGoogleTrackingCookies(
-    '_ga=1; _ga_NM6EZ5Z2CZ=2; _gcl_au=3; NEXT_LOCALE=tr',
+    '_ga=1; _ga_WMPCDGT4TL=2; _gcl_au=3; NEXT_LOCALE=tr',
     'www.arillasoft.com',
     (c) => written.push(c),
     isGoogleAnalyticsCookie,
   );
   assert.ok(written.length > 0);
-  assert.ok(written.every((c) => c.startsWith('_ga=') || c.startsWith('_ga_NM6EZ5Z2CZ=')));
+  assert.ok(written.every((c) => c.startsWith('_ga=') || c.startsWith('_ga_WMPCDGT4TL=')));
   assert.ok(written.some((c) => c.includes('domain=.arillasoft.com')));
   assert.ok(written.every((c) => c.includes('expires=Thu, 01 Jan 1970')));
 });
@@ -416,41 +415,47 @@ test('success contract: only HTTP 200 with { ok: true } counts', () => {
 
 const flagsOf = (win: object) => GA4_FLAG_IDS.map((id) => (win as Record<string, unknown>)[`ga-disable-${id}`]);
 
-test('the current GA4 ID is G-WMPCDGT4TL and the previous one is kept as a legacy ID', () => {
+test('GTM and GA4 identifiers match the new analytics setup', () => {
+  assert.equal(GTM_ID, 'GTM-PSRXVQ67');
   assert.equal(GA4_ID, 'G-WMPCDGT4TL');
-  assert.deepEqual([...LEGACY_GA4_IDS], ['G-NM6EZ5Z2CZ']);
-  assert.deepEqual([...GA4_FLAG_IDS], ['G-WMPCDGT4TL', 'G-NM6EZ5Z2CZ']);
+  assert.deepEqual([...GA4_FLAG_IDS], ['G-WMPCDGT4TL']);
 });
 
-test('marketing-only consent disables GA4 for the new AND the old measurement ID', () => {
+test('gtm.js is requested for the new container only', () => {
+  const { win, doc, appended } = fakeDom();
+  loadGtm(win, doc, all);
+  assert.equal(appended.length, 1);
+  assert.equal(appended[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-PSRXVQ67');
+});
+
+test('marketing-only consent disables GA4 (ga-disable flag set)', () => {
   const { win, doc } = fakeDom();
   loadGtm(win, doc, { functional: false, analytics: false, marketing: true });
-  assert.deepEqual(flagsOf(win), [true, true]);
+  assert.deepEqual(flagsOf(win), [true]);
   assert.equal((win as Record<string, unknown>)['ga-disable-G-WMPCDGT4TL'], true);
-  assert.equal((win as Record<string, unknown>)['ga-disable-G-NM6EZ5Z2CZ'], true);
 });
 
-test('analytics consent enables GA4 for both IDs; withdrawing it disables both again', () => {
+test('analytics consent enables GA4; withdrawing it disables it again', () => {
   const { win, doc } = fakeDom();
   loadGtm(win, doc, { functional: false, analytics: true, marketing: true });
-  assert.deepEqual(flagsOf(win), [false, false]);
+  assert.deepEqual(flagsOf(win), [false]);
   updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
-  assert.deepEqual(flagsOf(win), [true, true]);
+  assert.deepEqual(flagsOf(win), [true]);
   updateGtmConsent(win, { functional: false, analytics: true, marketing: true });
-  assert.deepEqual(flagsOf(win), [false, false]);
+  assert.deepEqual(flagsOf(win), [false]);
 });
 
-test('late marketing grant without analytics keeps GA4 disabled for both IDs', () => {
+test('late marketing grant without analytics keeps GA4 disabled', () => {
   const { win, doc } = fakeDom();
   loadGtm(win, doc, { functional: false, analytics: true, marketing: false });
   updateGtmConsent(win, { functional: false, analytics: false, marketing: false });
   updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
-  assert.deepEqual(flagsOf(win), [true, true]);
+  assert.deepEqual(flagsOf(win), [true]);
 });
 
 test('GA4 stays untouched (no flags, no dataLayer) when GTM was never loaded', () => {
   const { win } = fakeDom();
   updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
-  assert.deepEqual(flagsOf(win), [undefined, undefined]);
+  assert.deepEqual(flagsOf(win), [undefined]);
   assert.equal(win.dataLayer, undefined);
 });

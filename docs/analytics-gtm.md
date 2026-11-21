@@ -1,7 +1,8 @@
 # Analytics: GTM, GA4 ve Consent Mode kurulumu
 
-- GTM container: `GTM-PFSJXTZK`
-- GA4 ölçüm kimliği: `G-WMPCDGT4TL` (önceki kimlik `G-NM6EZ5Z2CZ`, geçiş döneminde `ga-disable` korumasında tutulur)
+- GTM container: `GTM-PSRXVQ67`
+- GA4 ölçüm kimliği: `G-WMPCDGT4TL`
+- Meta Pixel: `2302537390311548`. **Yalnızca GTM üzerinden** yönetilir, sitede Pixel kodu yoktur.
 - Kod: `src/lib/analytics/gtm.ts`, `src/components/cookie/ConsentedScripts.tsx`
 - Testler: `npm run test:analytics` (birim), `npm run test:analytics:e2e` (izole gerçek tarayıcı, önce `npm run build`)
 
@@ -14,18 +15,34 @@
 | Sonradan analytics izni (GTM zaten yüklü) | `consent update`, ardından tam bir kez `cookie_consent_update` olayı |
 | Sonradan marketing izni | `consent update`, ardından tam bir kez `marketing_consent_granted` olayı |
 | İzin geri çekme | `consent update (denied)`, eşleşen çerezler silinir, sayfa yenilenir |
-| Yalnızca marketing izni | GTM yüklenir, analytics denied, `ga-disable-G-WMPCDGT4TL = true` ve `ga-disable-G-NM6EZ5Z2CZ = true` |
+| Yalnızca marketing izni | GTM yüklenir, analytics denied, `ga-disable-G-WMPCDGT4TL = true` |
 | App Router geçişi | İlk görüntülemeden sonraki her rota değişimi için tam bir `virtual_page_view` |
 | Preview, localhost, dev | Hiçbir şey çalışmaz (yalnızca `arillasoft.com` ve `www.arillasoft.com`, `NODE_ENV=production`) |
 
 Not: `PageTransition` (`key={pathname}`) her rota değişiminde public layout'u yeniden monte eder. Bu yüzden GTM durumu, izin durumu ve son rota `window` üzerinde tutulur, React durumunda değil.
 
-## GA4 kimliği geçişi (`G-NM6EZ5Z2CZ` → `G-WMPCDGT4TL`)
+## Yeni analitik altyapısı (GTM-PSRXVQ67, G-WMPCDGT4TL, Meta Pixel)
 
-- Kodda `GA4_ID` yeni kimliktir. `ga-disable-<ID>` bayrağı **hem yeni hem eski** kimlik için birlikte ayarlanır (`GA4_FLAG_IDS`). Analytics izni yoksa (ör. yalnızca marketing izni) ya da geri çekilmişse her ikisi de `true` olur. Böylece container'da hangi kimliğin kullanıldığından bağımsız olarak ölçüm engellenir.
-- GA4 etiketi GTM container'ındadır: Google etiketi ve olay etiketlerindeki ölçüm kimliğini GTM panelinden `G-WMPCDGT4TL` yapıp yayınlayın. Kod yalnızca izin güvenliğini sağlar, ölçüm kimliğini container belirler.
-- Eski kimliği `LEGACY_GA4_IDS` listesinden **yalnızca** container yayınlanıp hiçbir etiket eski kimliği kullanmadığı doğrulandıktan sonra kaldırın.
-- Doğrulama: Tag Assistant'ta yalnızca marketing izniyle GA4 hit'i gitmediğini, analytics izniyle yalnızca `G-WMPCDGT4TL`'e gittiğini kontrol edin.
+- Kodda yalnızca `GTM_ID` ve `GA4_ID` (`src/lib/analytics/gtm.ts`) kimlik taşır. Başka hiçbir yerde GTM, GA4 veya Meta Pixel kodu/kimliği yoktur; eklemeyin.
+- `ga-disable-G-WMPCDGT4TL` bayrağı analytics izni yoksa (ör. yalnızca marketing izni) ya da geri çekilmişse `true` olur. Bayrak, container'daki GA4 etiketinin ek izin kontrolüne ek savunmadır.
+- Eski container (`GTM-PFSJXTZK`) ve eski GA4 kimliği (`G-NM6EZ5Z2CZ`) koddan tamamen kaldırıldı. Eski mülkten kalan `_ga_*` çerezleri, analytics izni geri çekilirken önek eşleşmesiyle (`_ga_`) yine silinir.
+
+### Consent Mode: tek kaynak kodun kendisidir
+
+Site, GTM yüklenmeden önce `consent default` (hepsi denied) ve ardından gerçek tercihle `consent update` komutlarını `dataLayer`'a itiyor. Yeni container ile çakışmaması için:
+
+- Container'da **kendi varsayılan izin durumunu ayarlayan hiçbir şey kurmayın**: "Consent Initialization" tetikleyicili varsayılan izin etiketi, CMP şablonu (Cookiebot, OneTrust, Google CMP vb.) ya da "Consent Mode" varsayılan ayarı olan şablon. İki kaynak aynı sinyalleri farklı değerlerle ayarlamaya çalışır.
+- GTM'de **Yönetici > Container ayarları > "Enable consent overview"** açık olabilir (yalnızca izin durumunu görmek için, durumu değiştirmez).
+- Etiketlerin **ek izin** gereksinimlerini kullanın: GA4 etiketleri `analytics_storage`, Meta Pixel etiketleri `ad_storage`, `ad_user_data`, `ad_personalization`.
+- Kodun kullandığı özel olay adları: `cookie_consent_update`, `marketing_consent_granted`, `virtual_page_view`, `generate_lead`. Container'da aynı adlı, başka amaçlı tetikleyici/etiket olmamalı.
+
+### Yeni container'da yapılacaklar (manuel)
+
+1. Google etiketi `G-WMPCDGT4TL`, tetikleyiciler: `Initialization - All Pages` ve `cookie_consent_update`; ek izin `analytics_storage`.
+2. `GA4 - page_view (SPA)` ve `GA4 - generate_lead` olay etiketleri (aşağıdaki bölümler), ek izin `analytics_storage`.
+3. Meta Pixel `2302537390311548`: temel kod etiketi (`Initialization - All Pages` ve `marketing_consent_granted`, ek izin `ad_storage`, `ad_user_data`, `ad_personalization`) ve `Lead` olay etiketi (tetikleyici `generate_lead`, `eventID` = `{{DLV event_id}}`).
+4. Preview ile doğrulayın (aşağıdaki tablolar), ardından **Submit/Publish**. Yayınlanmadan canlıda hiçbir ölçüm çalışmaz.
+5. Tag Assistant'ta: yalnızca marketing izniyle GA4 hit'i yok; analytics izniyle hit yalnızca `G-WMPCDGT4TL`'e gider; ad izni yokken Pixel tetiklenmez.
 
 ## Tek page_view stratejisi
 
@@ -52,7 +69,7 @@ Not: `PageTransition` (`key={pathname}`) her rota değişiminde public layout'u 
 5. **GA4 yönetim paneli:** Veri akışı > Gelişmiş ölçüm > Sayfa görüntülemeleri > Gelişmiş ayarlar > "Tarayıcı geçmişi olaylarına dayalı sayfa değişiklikleri" **kapalı**.
 6. **GTM Yönetici > Container ayarları:** "Enable consent overview" açık (izin durumlarını panelde görmek için).
 7. **Doğrulama:** `Preview` ile `https://arillasoft.com` üzerinde şunlar (aşağıdaki liste), ardından `Submit` ile yayınlayın.
-8. GTM'de Meta Pixel / Google Ads etiketi **eklemeyin** (henüz).
+8. Meta Pixel etiketleri için yukarıdaki "Yeni container'da yapılacaklar" bölümüne bakın; Google Ads etiketi **eklemeyin** (henüz).
 
 ### Ek izin kontrolü hakkında not
 
@@ -127,7 +144,7 @@ Tetik noktaları (bugün ölçülmüyor): WhatsApp bağlantıları (`Footer`, `S
 
 ## Üretime geçiş öncesi kontrol
 
-- GTM çalışma alanındaki değişiklikler **yayınlanmadan** canlıda GA4 çalışmaz. Yayınlanmış container sürümünde (kontrol edildi) GA4 etiketi ve `cookie_consent_update` tetikleyicisi yok.
+- GTM çalışma alanındaki değişiklikler **yayınlanmadan** canlıda GA4 çalışmaz. Yeni container (`GTM-PSRXVQ67`) yayınlanmadan ve yukarıdaki etiketler kurulmadan GA4 ve Meta ölçümü çalışmaz.
 - Yukarıdaki Preview listesi geçmeden yayınlamayın.
 - Hukuki sayfalar yayında değilken banner/pencerede politika bağlantısı çıkmaz. Analytics'i canlıya almadan önce KVKK aydınlatma ve çerez politikası metinlerinin yayında olması gerekir (`LEGAL_PAGES_READY`).
 - AdSense/Google CMP durumu ayrıca çözülmeli (bu çalışma AdSense'e dokunmaz).
