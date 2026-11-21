@@ -37,43 +37,43 @@ export default function AdminLoginPage() {
                         <ShieldCheck className="h-7 w-7 text-blue-600" />
                     </div>
 
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+                    <h1 className="text-3xl font-bold tracking-tight text-[#101010]">
                         Admin Girişi
                     </h1>
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-2 text-sm text-[#4b5563]">
                         Arilla Soft yönetim paneline erişmek için giriş yapın.
                     </p>
                 </div>
 
                 <form onSubmit={handleLogin} className="space-y-4">
                     <div>
-                        <label className="mb-2 block text-sm font-medium text-slate-700">
+                        <label className="mb-2 block text-sm font-medium text-[#101010]">
                             Email
                         </label>
                         <div className="flex items-center rounded-2xl border border-slate-300 bg-slate-100 px-4">
-                            <Mail className="mr-3 h-4 w-4 text-slate-500" />
+                            <Mail className="mr-3 h-4 w-4 text-[#4b5563]" />
                             <input
                                 type="email"
                                 placeholder="Email adresinizi girin"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                className="w-full bg-transparent py-3 text-slate-900 outline-none placeholder:text-slate-400"
+                                className="w-full bg-transparent py-3 text-[#101010] outline-none placeholder:text-[#5f6b7a]"
                             />
                         </div>
                     </div>
 
                     <div>
-                        <label className="mb-2 block text-sm font-medium text-slate-700">
+                        <label className="mb-2 block text-sm font-medium text-[#101010]">
                             Şifre
                         </label>
                         <div className="flex items-center rounded-2xl border border-slate-300 bg-slate-100 px-4">
-                            <Lock className="mr-3 h-4 w-4 text-slate-500" />
+                            <Lock className="mr-3 h-4 w-4 text-[#4b5563]" />
                             <input
                                 type="password"
                                 placeholder="Şifrenizi girin"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                className="w-full bg-transparent py-3 text-slate-900 outline-none placeholder:text-slate-400"
+                                className="w-full bg-transparent py-3 text-[#101010] outline-none placeholder:text-[#5f6b7a]"
                             />
                         </div>
                     </div>
@@ -87,13 +87,13 @@ export default function AdminLoginPage() {
                     <button
                         type="submit"
                         disabled={isLoading}
-                        className="w-full rounded-2xl bg-blue-600 py-3 font-semibold text-white transition hover:scale-[1.01] hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full rounded-2xl bg-[#101010] py-3 font-semibold text-white transition  hover:bg-[#2a2a28] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isLoading ? "Kontrol ediliyor..." : "Giriş Yap"}
                     </button>
                 </form>
 
-                <div className="mt-6 text-center text-xs text-slate-500">
+                <div className="mt-6 text-center text-xs text-[#4b5563]">
                     Güvenli yönetim erişimi • Arilla Soft
                 </div>
             </div>

@@ -140,27 +140,27 @@ export default function AdminAppointmentsPage() {
               className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
               style={{ background: 'rgba(239,68,68,0.1)' }}
             >
-              <Trash2 size={20} style={{ color: '#ef4444' }} />
+              <Trash2 size={20} style={{ color: '#b91c1c' }} />
             </div>
             <h3 className="text-base font-semibold mb-2" style={{ color: '#0f172a' }}>
               Randevuyu Sil
             </h3>
-            <p className="text-sm mb-6" style={{ color: '#94a3b8' }}>
+            <p className="text-sm mb-6" style={{ color: '#5f6b7a' }}>
               <span style={{ color: '#475569' }}>{deleteTarget.name}</span> adlı
               kişinin randevu talebini sileceksiniz. Bu işlem geri alınamaz.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setDeleteTarget(null)}
-                className="flex-1 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors"
-                style={{ color: '#94a3b8', border: '1px solid rgba(255,255,255,0.08)' }}
+                className="flex-1 py-2 text-sm rounded-lg hover:bg-black/5 transition-colors"
+                style={{ color: '#5f6b7a', border: '1px solid rgba(0,0,0,0.08)' }}
               >
                 İptal
               </button>
               <button
                 onClick={confirmDelete}
                 className="flex-1 py-2 text-sm font-semibold rounded-lg hover:opacity-90 transition-all"
-                style={{ background: '#ef4444', color: '#fff' }}
+                style={{ background: '#dc2626', color: '#fff' }}
               >
                 Sil
               </button>
@@ -175,12 +175,12 @@ export default function AdminAppointmentsPage() {
           <h1 className="text-2xl font-bold" style={{ color: '#0f172a' }}>
             Randevu Talepleri
           </h1>
-          <p className="text-sm mt-1" style={{ color: '#94a3b8' }}>
+          <p className="text-sm mt-1" style={{ color: '#5f6b7a' }}>
             {appointments.length} randevu
             {unreadCount > 0 && (
               <span
                 className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold"
-                style={{ background: 'rgba(6,182,212,0.15)', color: '#22d3ee', border: '1px solid rgba(6,182,212,0.25)' }}
+                style={{ background: 'rgba(0,0,0,0.05)', color: '#0e7490', border: '1px solid rgba(0,0,0,0.05)' }}
               >
                 {unreadCount} okunmamış
               </span>
@@ -209,7 +209,7 @@ export default function AdminAppointmentsPage() {
             className="w-full pl-9 pr-4 py-2 text-sm rounded-lg"
             style={{
               background: '#f8fafc',
-              border: '1px solid rgba(255,255,255,0.08)',
+              border: '1px solid rgba(0,0,0,0.08)',
               color: '#0f172a',
               outline: 'none',
             }}
@@ -227,15 +227,15 @@ export default function AdminAppointmentsPage() {
                 className="px-3 py-1.5 text-xs rounded-md transition-all"
                 style={
                   filter === f
-                    ? { background: 'rgba(124,58,237,0.2)', color: '#a78bfa', border: '1px solid rgba(124,58,237,0.3)' }
-                    : { color: '#94a3b8' }
+                    ? { background: 'rgba(199,243,107,0.45)', color: '#101010', border: '1px solid rgba(199,243,107,0.45)' }
+                    : { color: '#5f6b7a' }
                 }
               >
                 {labels[f]}
                 {f === 'unread' && unreadCount > 0 && (
                   <span
                     className="ml-1.5 px-1.5 py-0.5 rounded-full text-xs"
-                    style={{ background: 'rgba(6,182,212,0.2)', color: '#22d3ee' }}
+                    style={{ background: 'rgba(0,0,0,0.05)', color: '#0e7490' }}
                   >
                     {unreadCount}
                   </span>
@@ -296,13 +296,13 @@ export default function AdminAppointmentsPage() {
                       style={
                         appt.isRead
                           ? { background: 'rgba(0,0,0,0.04)' }
-                          : { background: 'rgba(6,182,212,0.1)', border: '1px solid rgba(6,182,212,0.2)' }
+                          : { background: 'rgba(0,0,0,0.05)', border: '1px solid rgba(0,0,0,0.05)' }
                       }
                     >
                       {appt.isRead ? (
                         <CheckCircle2 size={16} style={{ color: '#475569' }} />
                       ) : (
-                        <Calendar size={16} style={{ color: '#22d3ee' }} />
+                        <Calendar size={16} style={{ color: '#0e7490' }} />
                       )}
                     </div>
                     {!appt.isRead && (
@@ -332,7 +332,7 @@ export default function AdminAppointmentsPage() {
                     </div>
                     <p
                       className="mt-1 text-sm font-medium"
-                      style={{ color: appt.isRead ? '#94a3b8' : '#cbd5e1' }}
+                      style={{ color: appt.isRead ? '#5f6b7a' : '#3d3d3a' }}
                     >
                       {formatAppointmentDate(appt.date, appt.time)}
                     </p>
@@ -357,7 +357,7 @@ export default function AdminAppointmentsPage() {
                         onClick={(e) => handleToggleRead(e, appt)}
                         disabled={isPending}
                         title={appt.isRead ? 'Okunmamış işaretle' : 'Okundu işaretle'}
-                        className="p-1.5 rounded-lg hover:bg-white/5 transition-colors disabled:opacity-50"
+                        className="p-1.5 rounded-lg hover:bg-black/5 transition-colors disabled:opacity-50"
                         style={{ color: '#475569' }}
                       >
                         {appt.isRead ? <Calendar size={13} /> : <CheckCircle2 size={13} />}
@@ -367,7 +367,7 @@ export default function AdminAppointmentsPage() {
                         disabled={isPending}
                         title="Sil"
                         className="p-1.5 rounded-lg hover:bg-red-500/10 transition-colors disabled:opacity-50"
-                        style={{ color: '#ef4444' }}
+                        style={{ color: '#b91c1c' }}
                       >
                         <Trash2 size={13} />
                       </button>
@@ -389,7 +389,7 @@ export default function AdminAppointmentsPage() {
                       style={{ background: '#f8fafc', border: '1px solid rgba(0,0,0,0.05)' }}
                     >
                       {/* Meta row */}
-                      <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs" style={{ color: '#94a3b8' }}>
+                      <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs" style={{ color: '#5f6b7a' }}>
                         <span>
                           <span className="uppercase tracking-wider mr-1" style={{ color: '#475569' }}>
                             İsim:
@@ -403,7 +403,7 @@ export default function AdminAppointmentsPage() {
                           {appt.phone ? (
                             <a
                               href={`tel:${appt.phone}`}
-                              className="hover:text-cyan-400 transition-colors"
+                              className="hover:text-[#0e7490] transition-colors"
                               style={{ color: '#475569' }}
                             >
                               {appt.phone}
@@ -429,10 +429,10 @@ export default function AdminAppointmentsPage() {
                       {/* Appointment date/time */}
                       <div
                         className="p-4 rounded-lg"
-                        style={{ background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.2)' }}
+                        style={{ background: 'rgba(199,243,107,0.45)', border: '1px solid rgba(199,243,107,0.45)' }}
                       >
                         <div className="flex items-center gap-2 mb-2">
-                          <Calendar size={14} style={{ color: '#a78bfa' }} />
+                          <Calendar size={14} style={{ color: '#101010' }} />
                           <span className="text-sm font-semibold" style={{ color: '#e9d5ff' }}>
                             {formatAppointmentDate(appt.date, appt.time)}
                           </span>
@@ -441,7 +441,7 @@ export default function AdminAppointmentsPage() {
 
                       {/* Message body */}
                       {appt.message && (
-                        <p className="text-sm leading-7 whitespace-pre-line" style={{ color: '#cbd5e1' }}>
+                        <p className="text-sm leading-7 whitespace-pre-line" style={{ color: '#5f6b7a' }}>
                           {appt.message}
                         </p>
                       )}

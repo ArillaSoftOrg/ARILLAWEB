@@ -127,8 +127,8 @@ export default function CloudinaryGalleryUpload({ value, onChange, mediaMode = "
         className={[
           "flex h-36 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed transition",
           dragging
-            ? "border-violet-500 bg-violet-500/10"
-            : "border-white/10 bg-[#0b0d12] hover:border-violet-500/50 hover:bg-violet-500/5",
+            ? "border-[#101010] bg-[#C7F36B]/40"
+            : "border-slate-200 bg-white hover:border-black/30 hover:bg-[#C7F36B]/20",
           uploading ? "cursor-wait" : "",
         ]
           .filter(Boolean)
@@ -136,19 +136,19 @@ export default function CloudinaryGalleryUpload({ value, onChange, mediaMode = "
       >
         {uploading ? (
           <>
-            <Loader2 className="h-7 w-7 animate-spin text-violet-400" />
-            <p className="text-sm text-slate-400">Yükleniyor...</p>
+            <Loader2 className="h-7 w-7 animate-spin text-[#101010]" />
+            <p className="text-sm text-[#5f6b7a]">Yükleniyor...</p>
           </>
         ) : (
           <>
-            <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-3">
-              <ImagePlus className="h-6 w-6 text-violet-400" />
+            <div className="rounded-xl border border-black/20 bg-[#C7F36B]/40 p-3">
+              <ImagePlus className="h-6 w-6 text-[#101010]" />
             </div>
             <div className="text-center">
-              <p className="text-sm font-medium text-slate-300">
-                Medyaları buraya sürükle veya <span className="text-violet-400">tıkla</span>
+              <p className="text-sm font-medium text-[#3d3d3a]">
+                Medyaları buraya sürükle veya <span className="text-[#101010]">tıkla</span>
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[#4b5563]">
                 Çoklu seçim desteklenir - PNG, JPG, WEBP, MP4
               </p>
             </div>
@@ -159,7 +159,7 @@ export default function CloudinaryGalleryUpload({ value, onChange, mediaMode = "
       {mediaItems.length > 0 && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {mediaItems.map((item, index) => (
-            <div key={item.url + index} className="group relative overflow-hidden rounded-xl border border-white/10 bg-[#08090d]">
+            <div key={item.url + index} className="group relative overflow-hidden rounded-xl border border-slate-200 bg-[#08090d]">
               <div className="relative h-28 w-full">
                 {item.type === "video" ? (
                   <video src={item.url} className="h-full w-full object-cover" muted playsInline />
@@ -172,7 +172,7 @@ export default function CloudinaryGalleryUpload({ value, onChange, mediaMode = "
                     unoptimized
                   />
                 )}
-                <span className="absolute left-1 top-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white">
+                <span className="absolute left-1 top-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-[#101010]">
                   {item.type === "video" ? "Video" : "Görsel"}
                 </span>
               </div>
@@ -181,13 +181,13 @@ export default function CloudinaryGalleryUpload({ value, onChange, mediaMode = "
                   value={item.overlayText ?? ""}
                   onChange={(e) => handleOverlayChange(index, e.target.value)}
                   placeholder="Görsel üstü yazı"
-                  className="w-full border-0 border-t border-white/10 bg-transparent px-2 py-2 text-xs text-slate-200 outline-none placeholder:text-slate-600"
+                  className="w-full border-0 border-t border-slate-200 bg-transparent px-2 py-2 text-xs text-[#3d3d3a] outline-none placeholder:text-[#4b5563]"
                 />
               )}
               <button
                 type="button"
                 onClick={() => handleRemove(index)}
-                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-500/80 text-white opacity-0 transition hover:bg-rose-500 group-hover:opacity-100"
+                className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-rose-500/80 text-[#101010] opacity-0 transition hover:bg-rose-500 group-hover:opacity-100"
                 aria-label="Medyayı kaldır"
               >
                 <X className="h-3.5 w-3.5" />

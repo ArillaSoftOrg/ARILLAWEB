@@ -59,17 +59,17 @@ function EditModal({
   const [errors, setErrors] = useState<{ title?: string; description?: string }>({});
 
   const inputStyle: React.CSSProperties = {
-    background: "#08090d",
+    background: "#f7f7f7",
     border: "1px solid rgba(0,0,0,0.1)",
     borderRadius: 8,
-    color: "#f1f5f9",
+    color: "#101010",
     padding: "10px 14px",
     fontSize: 14,
     width: "100%",
     outline: "none",
   };
   const errorBorder: React.CSSProperties = { borderColor: "rgba(248,113,113,0.55)" };
-  const errorText: React.CSSProperties = { color: "#f87171", fontSize: 11, marginTop: 5 };
+  const errorText: React.CSSProperties = { color: "#b91c1c", fontSize: 11, marginTop: 5 };
 
   const set =
     (key: keyof ServiceDraft) =>
@@ -98,7 +98,7 @@ function EditModal({
     >
       <div
         className="w-full max-w-lg rounded-xl shadow-2xl flex flex-col max-h-[90vh]"
-        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
       >
         {/* Header */}
         <div
@@ -106,15 +106,15 @@ function EditModal({
           style={{ borderBottom: "1px solid rgba(0,0,0,0.05)" }}
         >
           <div className="flex items-center gap-2">
-            <Wrench size={16} style={{ color: "#22d3ee" }} />
-            <h2 className="text-base font-semibold" style={{ color: "#f1f5f9" }}>
+            <Wrench size={16} style={{ color: "#0e7490" }} />
+            <h2 className="text-base font-semibold" style={{ color: "#101010" }}>
               Servisi Düzenle
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-white/5 transition-colors"
-            style={{ color: "#64748b" }}
+            className="p-1.5 rounded-lg hover:bg-black/5 transition-colors"
+            style={{ color: "#4b5563" }}
           >
             <X size={18} />
           </button>
@@ -124,7 +124,7 @@ function EditModal({
         <div className="overflow-y-auto flex-1 px-6 py-5 space-y-4">
           {/* Title */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
               Başlık *
             </label>
             <input
@@ -138,7 +138,7 @@ function EditModal({
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
               Açıklama *
             </label>
             <textarea
@@ -153,15 +153,15 @@ function EditModal({
 
           {/* Icon */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
               İkon
             </label>
             <div className="flex items-center gap-3">
               <div
                 className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                style={{ background: "rgba(6,182,212,0.1)", border: "1px solid rgba(6,182,212,0.2)" }}
+                style={{ background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }}
               >
-                <IconPreview size={18} color="#22d3ee" />
+                <IconPreview size={18} color="#0e7490" />
               </div>
               <select value={draft.icon} onChange={set("icon")} style={{ ...inputStyle }}>
                 {ICON_OPTIONS.map((name) => (
@@ -175,7 +175,7 @@ function EditModal({
 
           {/* Status */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
               Durum
             </label>
             <div className="flex gap-2">
@@ -185,8 +185,8 @@ function EditModal({
                 className="flex-1 py-2 text-xs rounded-lg transition-all"
                 style={
                   draft.published
-                    ? { background: "rgba(16,185,129,0.15)", color: "#34d399", border: "1px solid rgba(16,185,129,0.35)" }
-                    : { background: "rgba(255,255,255,0.03)", color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }
+                    ? { background: "rgba(16,185,129,0.15)", color: "#047857", border: "1px solid rgba(16,185,129,0.35)" }
+                    : { background: "rgba(0,0,0,0.03)", color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }
                 }
               >
                 Yayında
@@ -197,8 +197,8 @@ function EditModal({
                 className="flex-1 py-2 text-xs rounded-lg transition-all"
                 style={
                   !draft.published
-                    ? { background: "rgba(245,158,11,0.15)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.35)" }
-                    : { background: "rgba(255,255,255,0.03)", color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }
+                    ? { background: "rgba(245,158,11,0.15)", color: "#92400e", border: "1px solid rgba(245,158,11,0.35)" }
+                    : { background: "rgba(0,0,0,0.03)", color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }
                 }
               >
                 Taslak
@@ -214,8 +214,8 @@ function EditModal({
         >
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm rounded-lg transition-colors hover:bg-white/5"
-            style={{ color: "#64748b" }}
+            className="px-4 py-2 text-sm rounded-lg transition-colors hover:bg-black/5"
+            style={{ color: "#4b5563" }}
           >
             İptal
           </button>
@@ -224,7 +224,7 @@ function EditModal({
               if (validate()) onSave(draft);
             }}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:opacity-90"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #06b6d4)", color: "#fff" }}
+            style={{ background: "#101010", color: "#fff" }}
           >
             <Save size={14} />
             Kaydet
@@ -252,33 +252,33 @@ function DeleteDialog({
     >
       <div
         className="w-full max-w-sm rounded-xl p-6"
-        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
           style={{ background: "rgba(239,68,68,0.1)" }}
         >
-          <Trash2 size={20} style={{ color: "#ef4444" }} />
+          <Trash2 size={20} style={{ color: "#b91c1c" }} />
         </div>
-        <h3 className="text-base font-semibold mb-2" style={{ color: "#f1f5f9" }}>
+        <h3 className="text-base font-semibold mb-2" style={{ color: "#101010" }}>
           Servisi Sil
         </h3>
-        <p className="text-sm mb-6" style={{ color: "#64748b" }}>
-          <span style={{ color: "#94a3b8" }}>&quot;{title}&quot;</span> servisini silmek
+        <p className="text-sm mb-6" style={{ color: "#4b5563" }}>
+          <span style={{ color: "#5f6b7a" }}>&quot;{title}&quot;</span> servisini silmek
           istediğinizden emin misiniz? Bu işlem geri alınamaz.
         </p>
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 py-2 text-sm rounded-lg transition-colors hover:bg-white/5"
-            style={{ color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }}
+            className="flex-1 py-2 text-sm rounded-lg transition-colors hover:bg-black/5"
+            style={{ color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }}
           >
             İptal
           </button>
           <button
             onClick={onConfirm}
             className="flex-1 py-2 text-sm font-semibold rounded-lg transition-all hover:opacity-90"
-            style={{ background: "#ef4444", color: "#fff" }}
+            style={{ background: "#dc2626", color: "#fff" }}
           >
             Sil
           </button>
@@ -356,10 +356,10 @@ export default function AdminServicesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#f1f5f9" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "#101010" }}>
             Servis Yönetimi
           </h1>
-          <p className="text-sm mt-1" style={{ color: "#64748b" }}>
+          <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
             {services.length} servis &middot; {filtered.length} gösteriliyor
             {isPending && " · Kaydediliyor..."}
           </p>
@@ -367,7 +367,7 @@ export default function AdminServicesPage() {
         <Link
           href="/admin/services/new"
           className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all hover:opacity-90 self-start sm:self-auto"
-          style={{ background: "linear-gradient(135deg, #7c3aed, #06b6d4)", color: "#fff" }}
+          style={{ background: "#101010", color: "#fff" }}
         >
           <Plus size={16} />
           Yeni Servis
@@ -377,7 +377,7 @@ export default function AdminServicesPage() {
       {/* Search */}
       <div
         className="flex items-center gap-3 p-4 rounded-xl"
-        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)" }}
+        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)" }}
       >
         <div className="relative flex-1">
           <Search
@@ -391,9 +391,9 @@ export default function AdminServicesPage() {
             placeholder="Servis ara..."
             className="w-full pl-9 pr-4 py-2 text-sm rounded-lg"
             style={{
-              background: "#08090d",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#f1f5f9",
+              background: "#f7f7f7",
+              border: "1px solid rgba(0,0,0,0.08)",
+              color: "#101010",
               outline: "none",
             }}
           />
@@ -404,7 +404,7 @@ export default function AdminServicesPage() {
       {filtered.length === 0 ? (
         <div
           className="flex flex-col items-center justify-center py-20 rounded-xl"
-          style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)" }}
+          style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)" }}
         >
           <div
             className="w-14 h-14 rounded-xl flex items-center justify-center mb-4"
@@ -422,7 +422,7 @@ export default function AdminServicesPage() {
       ) : (
         <div
           className="rounded-xl overflow-hidden"
-          style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)" }}
+          style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)" }}
         >
           {/* Table header */}
           <div
@@ -430,7 +430,7 @@ export default function AdminServicesPage() {
             style={{
               color: "#475569",
               borderBottom: "1px solid rgba(0,0,0,0.05)",
-              background: "rgba(255,255,255,0.02)",
+              background: "rgba(0,0,0,0.02)",
             }}
           >
             <span />
@@ -456,14 +456,14 @@ export default function AdminServicesPage() {
                   {/* Icon */}
                   <div
                     className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
-                    style={{ background: "rgba(6,182,212,0.1)", border: "1px solid rgba(6,182,212,0.15)" }}
+                    style={{ background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }}
                   >
-                    <Icon size={18} color="#22d3ee" />
+                    <Icon size={18} color="#0e7490" />
                   </div>
 
                   {/* Title + desc */}
                   <div className="min-w-0">
-                    <p className="text-sm font-medium leading-snug" style={{ color: "#f1f5f9" }}>
+                    <p className="text-sm font-medium leading-snug" style={{ color: "#101010" }}>
                       {service.title}
                     </p>
                     <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "#475569" }}>
@@ -475,8 +475,8 @@ export default function AdminServicesPage() {
                         className="text-xs px-2 py-0.5 rounded-full"
                         style={
                           service.published
-                            ? { background: "rgba(16,185,129,0.12)", color: "#34d399", border: "1px solid rgba(16,185,129,0.3)" }
-                            : { background: "rgba(245,158,11,0.12)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.3)" }
+                            ? { background: "rgba(16,185,129,0.12)", color: "#047857", border: "1px solid rgba(16,185,129,0.3)" }
+                            : { background: "rgba(245,158,11,0.12)", color: "#92400e", border: "1px solid rgba(245,158,11,0.3)" }
                         }
                       >
                         {service.published ? "Yayında" : "Taslak"}
@@ -492,8 +492,8 @@ export default function AdminServicesPage() {
                     className="hidden sm:inline-block text-xs px-2.5 py-1 rounded-full whitespace-nowrap"
                     style={
                       service.published
-                        ? { background: "rgba(16,185,129,0.12)", color: "#34d399", border: "1px solid rgba(16,185,129,0.3)" }
-                        : { background: "rgba(245,158,11,0.12)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.3)" }
+                        ? { background: "rgba(16,185,129,0.12)", color: "#047857", border: "1px solid rgba(16,185,129,0.3)" }
+                        : { background: "rgba(245,158,11,0.12)", color: "#92400e", border: "1px solid rgba(245,158,11,0.3)" }
                     }
                   >
                     {service.published ? "Yayında" : "Taslak"}
@@ -514,9 +514,9 @@ export default function AdminServicesPage() {
                       disabled={isPending}
                       className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all hover:opacity-90 disabled:opacity-50"
                       style={{
-                        background: "rgba(124,58,237,0.12)",
-                        color: "#a78bfa",
-                        border: "1px solid rgba(124,58,237,0.2)",
+                        background: "rgba(199,243,107,0.45)",
+                        color: "#101010",
+                        border: "1px solid rgba(199,243,107,0.45)",
                       }}
                     >
                       <Pencil size={12} />
@@ -528,7 +528,7 @@ export default function AdminServicesPage() {
                       className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all hover:opacity-90 disabled:opacity-50"
                       style={{
                         background: "rgba(239,68,68,0.1)",
-                        color: "#f87171",
+                        color: "#b91c1c",
                         border: "1px solid rgba(239,68,68,0.2)",
                       }}
                     >

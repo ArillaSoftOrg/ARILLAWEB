@@ -65,17 +65,17 @@ export default function AdminQuotesPage() {
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold" style={{ color: '#f1f5f9' }}>
+        <h1 className="text-2xl font-bold" style={{ color: '#101010' }}>
           Teklif Talepleri
         </h1>
-        <p className="text-sm mt-1" style={{ color: '#64748b' }}>
+        <p className="text-sm mt-1" style={{ color: '#4b5563' }}>
           {items.length} talep
           {unreadCount > 0 && ` · ${unreadCount} okunmamış`}
           {isPending && ' · Güncelleniyor...'}
         </p>
       </div>
 
-      <div className="flex gap-1 rounded-lg p-1 w-fit" style={{ background: '#08090d', border: '1px solid rgba(0,0,0,0.05)' }}>
+      <div className="flex gap-1 rounded-lg p-1 w-fit" style={{ background: '#f7f7f7', border: '1px solid rgba(0,0,0,0.05)' }}>
         {(['all', 'unread', 'read'] as Filter[]).map((f) => (
           <button
             key={f}
@@ -83,8 +83,8 @@ export default function AdminQuotesPage() {
             className="px-3 py-1.5 text-xs rounded-md transition-all"
             style={
               filter === f
-                ? { background: 'rgba(124,58,237,0.2)', color: '#a78bfa', border: '1px solid rgba(124,58,237,0.3)' }
-                : { color: '#64748b' }
+                ? { background: 'rgba(199,243,107,0.45)', color: '#101010', border: '1px solid rgba(199,243,107,0.45)' }
+                : { color: '#4b5563' }
             }
           >
             {{ all: 'Tümü', unread: 'Okunmamış', read: 'Okunmuş' }[f]}
@@ -93,7 +93,7 @@ export default function AdminQuotesPage() {
       </div>
 
       {error && (
-        <p className="text-sm" style={{ color: '#ef4444' }}>
+        <p className="text-sm" style={{ color: '#b91c1c' }}>
           {error}
         </p>
       )}
@@ -101,10 +101,10 @@ export default function AdminQuotesPage() {
       {visible.length === 0 && !error ? (
         <div
           className="flex flex-col items-center justify-center py-20 rounded-xl"
-          style={{ background: '#111219', border: '1px solid rgba(0,0,0,0.05)' }}
+          style={{ background: '#ffffff', border: '1px solid rgba(0,0,0,0.05)' }}
         >
           <Inbox size={28} style={{ color: '#475569' }} />
-          <p className="text-sm mt-3" style={{ color: '#64748b' }}>
+          <p className="text-sm mt-3" style={{ color: '#4b5563' }}>
             Teklif talebi yok.
           </p>
         </div>
@@ -117,8 +117,8 @@ export default function AdminQuotesPage() {
                 key={item.id}
                 className="rounded-xl"
                 style={{
-                  background: '#111219',
-                  border: item.isRead ? '1px solid rgba(0,0,0,0.05)' : '1px solid rgba(124,58,237,0.35)',
+                  background: '#ffffff',
+                  border: item.isRead ? '1px solid rgba(0,0,0,0.05)' : '1px solid rgba(199,243,107,0.45)',
                 }}
               >
                 <button
@@ -126,23 +126,23 @@ export default function AdminQuotesPage() {
                   className="w-full flex items-center gap-3 p-4 text-left"
                   aria-expanded={open}
                 >
-                  <FileText size={18} style={{ color: item.isRead ? '#475569' : '#a78bfa' }} />
+                  <FileText size={18} style={{ color: item.isRead ? '#475569' : '#101010' }} />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate" style={{ color: '#f1f5f9' }}>
+                    <p className="text-sm font-semibold truncate" style={{ color: '#101010' }}>
                       {item.fullName}
                       {item.company ? ` · ${item.company}` : ''}
                     </p>
-                    <p className="text-xs truncate" style={{ color: '#64748b' }}>
+                    <p className="text-xs truncate" style={{ color: '#4b5563' }}>
                       {PROJECT_TYPE_LABELS[item.projectType] ?? item.projectType} · {formatDate(item.createdAt)}
                     </p>
                   </div>
-                  {open ? <ChevronUp size={16} style={{ color: '#64748b' }} /> : <ChevronDown size={16} style={{ color: '#64748b' }} />}
+                  {open ? <ChevronUp size={16} style={{ color: '#4b5563' }} /> : <ChevronDown size={16} style={{ color: '#4b5563' }} />}
                 </button>
 
                 {open && (
-                  <div className="px-4 pb-4 space-y-3 text-sm" style={{ color: '#94a3b8' }}>
+                  <div className="px-4 pb-4 space-y-3 text-sm" style={{ color: '#5f6b7a' }}>
                     <p>
-                      <a href={`mailto:${item.email}`} style={{ color: '#22d3ee' }}>
+                      <a href={`mailto:${item.email}`} style={{ color: '#0e7490' }}>
                         {item.email}
                       </a>
                       {item.phone && <span> · {item.phone}</span>}
@@ -153,14 +153,14 @@ export default function AdminQuotesPage() {
                       {item.hasExistingSystem && ' · Mevcut sistem var'}
                     </p>
                     {item.deliveryExpectation && <p>Teslim beklentisi: {item.deliveryExpectation}</p>}
-                    <p style={{ whiteSpace: 'pre-wrap', color: '#cbd5e1' }}>{item.description}</p>
+                    <p style={{ whiteSpace: 'pre-wrap', color: '#5f6b7a' }}>{item.description}</p>
                     {item.integrations && <p>Entegrasyonlar: {item.integrations}</p>}
 
                     <div className="flex items-center gap-2 pt-2">
                       <button
                         onClick={() => toggleRead(item)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg hover:bg-white/5"
-                        style={{ color: '#94a3b8', border: '1px solid rgba(255,255,255,0.08)' }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg hover:bg-black/5"
+                        style={{ color: '#5f6b7a', border: '1px solid rgba(0,0,0,0.08)' }}
                       >
                         {item.isRead ? <Mail size={13} /> : <MailOpen size={13} />}
                         {item.isRead ? 'Okunmadı yap' : 'Okundu yap'}
@@ -170,14 +170,14 @@ export default function AdminQuotesPage() {
                           <button
                             onClick={() => remove(item.id)}
                             className="px-3 py-1.5 text-xs font-semibold rounded-lg"
-                            style={{ background: '#ef4444', color: '#fff' }}
+                            style={{ background: '#dc2626', color: '#fff' }}
                           >
                             Evet, sil
                           </button>
                           <button
                             onClick={() => setConfirmId(null)}
                             className="px-3 py-1.5 text-xs rounded-lg"
-                            style={{ color: '#64748b' }}
+                            style={{ color: '#4b5563' }}
                           >
                             Vazgeç
                           </button>
@@ -185,8 +185,8 @@ export default function AdminQuotesPage() {
                       ) : (
                         <button
                           onClick={() => setConfirmId(item.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg hover:bg-white/5"
-                          style={{ color: '#ef4444', border: '1px solid rgba(239,68,68,0.25)' }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg hover:bg-black/5"
+                          style={{ color: '#b91c1c', border: '1px solid rgba(239,68,68,0.25)' }}
                         >
                           <Trash2 size={13} />
                           Sil

@@ -110,33 +110,33 @@ export default function AdminContactPage() {
                 >
                     <div
                         className="w-full max-w-sm rounded-xl p-6"
-                        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+                        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
                     >
                         <div
                             className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
                             style={{ background: "rgba(239,68,68,0.1)" }}
                         >
-                            <Trash2 size={20} style={{ color: "#ef4444" }} />
+                            <Trash2 size={20} style={{ color: "#b91c1c" }} />
                         </div>
-                        <h3 className="text-base font-semibold mb-2" style={{ color: "#f1f5f9" }}>
+                        <h3 className="text-base font-semibold mb-2" style={{ color: "#101010" }}>
                             Mesajı Sil
                         </h3>
-                        <p className="text-sm mb-6" style={{ color: "#64748b" }}>
-                            <span style={{ color: "#94a3b8" }}>{deleteTarget.fullName}</span>{" "}
+                        <p className="text-sm mb-6" style={{ color: "#4b5563" }}>
+                            <span style={{ color: "#5f6b7a" }}>{deleteTarget.fullName}</span>{" "}
                             kişisinden gelen mesaj silinecek. Bu işlem geri alınamaz.
                         </p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setDeleteTarget(null)}
-                                className="flex-1 py-2 text-sm rounded-lg hover:bg-white/5 transition-colors"
-                                style={{ color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }}
+                                className="flex-1 py-2 text-sm rounded-lg hover:bg-black/5 transition-colors"
+                                style={{ color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }}
                             >
                                 İptal
                             </button>
                             <button
                                 onClick={confirmDelete}
                                 className="flex-1 py-2 text-sm font-semibold rounded-lg hover:opacity-90 transition-all"
-                                style={{ background: "#ef4444", color: "#fff" }}
+                                style={{ background: "#dc2626", color: "#fff" }}
                             >
                                 Sil
                             </button>
@@ -148,15 +148,15 @@ export default function AdminContactPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold" style={{ color: "#f1f5f9" }}>
+                    <h1 className="text-2xl font-bold" style={{ color: "#101010" }}>
                         İletişim Mesajları
                     </h1>
-                    <p className="text-sm mt-1" style={{ color: "#64748b" }}>
+                    <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
                         {messages.length} mesaj
                         {unreadCount > 0 && (
                             <span
                                 className="ml-2 px-2 py-0.5 rounded-full text-xs font-semibold"
-                                style={{ background: "rgba(6,182,212,0.15)", color: "#22d3ee", border: "1px solid rgba(6,182,212,0.25)" }}
+                                style={{ background: "rgba(0,0,0,0.05)", color: "#0e7490", border: "1px solid rgba(0,0,0,0.05)" }}
                             >
                                 {unreadCount} okunmamış
                             </span>
@@ -169,7 +169,7 @@ export default function AdminContactPage() {
             {/* Toolbar */}
             <div
                 className="flex flex-col sm:flex-row gap-3 p-4 rounded-xl"
-                style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)" }}
+                style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)" }}
             >
                 {/* Search */}
                 <div className="relative flex-1">
@@ -184,16 +184,16 @@ export default function AdminContactPage() {
                         placeholder="Ad, e-posta veya konu ara..."
                         className="w-full pl-9 pr-4 py-2 text-sm rounded-lg"
                         style={{
-                            background: "#08090d",
-                            border: "1px solid rgba(255,255,255,0.08)",
-                            color: "#f1f5f9",
+                            background: "#f7f7f7",
+                            border: "1px solid rgba(0,0,0,0.08)",
+                            color: "#101010",
                             outline: "none",
                         }}
                     />
                 </div>
 
                 {/* Filter tabs */}
-                <div className="flex gap-1 rounded-lg p-1" style={{ background: "#08090d", border: "1px solid rgba(0,0,0,0.05)" }}>
+                <div className="flex gap-1 rounded-lg p-1" style={{ background: "#f7f7f7", border: "1px solid rgba(0,0,0,0.05)" }}>
                     {(["all", "unread", "read"] as Filter[]).map((f) => {
                         const labels: Record<Filter, string> = { all: "Tümü", unread: "Okunmamış", read: "Okunmuş" };
                         return (
@@ -203,15 +203,15 @@ export default function AdminContactPage() {
                                 className="px-3 py-1.5 text-xs rounded-md transition-all"
                                 style={
                                     filter === f
-                                        ? { background: "rgba(124,58,237,0.2)", color: "#a78bfa", border: "1px solid rgba(124,58,237,0.3)" }
-                                        : { color: "#64748b" }
+                                        ? { background: "rgba(199,243,107,0.45)", color: "#101010", border: "1px solid rgba(199,243,107,0.45)" }
+                                        : { color: "#4b5563" }
                                 }
                             >
                                 {labels[f]}
                                 {f === "unread" && unreadCount > 0 && (
                                     <span
                                         className="ml-1.5 px-1.5 py-0.5 rounded-full text-xs"
-                                        style={{ background: "rgba(6,182,212,0.2)", color: "#22d3ee" }}
+                                        style={{ background: "rgba(0,0,0,0.05)", color: "#0e7490" }}
                                     >
                                         {unreadCount}
                                     </span>
@@ -226,7 +226,7 @@ export default function AdminContactPage() {
             {filtered.length === 0 ? (
                 <div
                     className="flex flex-col items-center justify-center py-20 rounded-xl"
-                    style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)" }}
+                    style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)" }}
                 >
                     <div
                         className="w-14 h-14 rounded-xl flex items-center justify-center mb-4"
@@ -247,7 +247,7 @@ export default function AdminContactPage() {
                 <div
                     className="rounded-xl overflow-hidden divide-y"
                     style={{
-                        background: "#111219",
+                        background: "#ffffff",
                         border: "1px solid rgba(0,0,0,0.05)",
                         borderColor: "rgba(0,0,0,0.05)",
                         // divide color via CSS:
@@ -273,13 +273,13 @@ export default function AdminContactPage() {
                                             style={
                                                 msg.isRead
                                                     ? { background: "rgba(0,0,0,0.04)" }
-                                                    : { background: "rgba(6,182,212,0.1)", border: "1px solid rgba(6,182,212,0.2)" }
+                                                    : { background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }
                                             }
                                         >
                                             {msg.isRead ? (
                                                 <MailOpen size={16} style={{ color: "#475569" }} />
                                             ) : (
-                                                <Mail size={16} style={{ color: "#22d3ee" }} />
+                                                <Mail size={16} style={{ color: "#0e7490" }} />
                                             )}
                                         </div>
                                         {!msg.isRead && (
@@ -295,7 +295,7 @@ export default function AdminContactPage() {
                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                                             <span
                                                 className="text-sm font-semibold"
-                                                style={{ color: msg.isRead ? "#94a3b8" : "#f1f5f9" }}
+                                                style={{ color: msg.isRead ? "#5f6b7a" : "#101010" }}
                                             >
                                                 {msg.fullName}
                                             </span>
@@ -317,7 +317,7 @@ export default function AdminContactPage() {
                                         </div>
                                         <p
                                             className="mt-1 text-sm font-medium"
-                                            style={{ color: msg.isRead ? "#64748b" : "#cbd5e1" }}
+                                            style={{ color: msg.isRead ? "#4b5563" : "#3d3d3a" }}
                                         >
                                             {msg.subject}
                                         </p>
@@ -342,7 +342,7 @@ export default function AdminContactPage() {
                                                 onClick={(e) => handleToggleRead(e, msg)}
                                                 disabled={isPending}
                                                 title={msg.isRead ? "Okunmamış işaretle" : "Okundu işaretle"}
-                                                className="p-1.5 rounded-lg hover:bg-white/5 transition-colors disabled:opacity-50"
+                                                className="p-1.5 rounded-lg hover:bg-black/5 transition-colors disabled:opacity-50"
                                                 style={{ color: "#475569" }}
                                             >
                                                 {msg.isRead ? <Mail size={13} /> : <MailOpen size={13} />}
@@ -352,7 +352,7 @@ export default function AdminContactPage() {
                                                 disabled={isPending}
                                                 title="Sil"
                                                 className="p-1.5 rounded-lg hover:bg-red-500/10 transition-colors disabled:opacity-50"
-                                                style={{ color: "#ef4444" }}
+                                                style={{ color: "#b91c1c" }}
                                             >
                                                 <Trash2 size={13} />
                                             </button>
@@ -371,36 +371,36 @@ export default function AdminContactPage() {
                                     >
                                         <div
                                             className="mt-4 rounded-xl p-5 space-y-4"
-                                            style={{ background: "#08090d", border: "1px solid rgba(0,0,0,0.05)" }}
+                                            style={{ background: "#f7f7f7", border: "1px solid rgba(0,0,0,0.05)" }}
                                         >
                                             {/* Meta row */}
-                                            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs" style={{ color: "#64748b" }}>
+                                            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs" style={{ color: "#4b5563" }}>
                                                 <span>
                                                     <span className="uppercase tracking-wider mr-1" style={{ color: "#475569" }}>E-posta:</span>
-                                                    <a href={`mailto:${msg.email}`} className="hover:text-cyan-400 transition-colors" style={{ color: "#94a3b8" }}>
+                                                    <a href={`mailto:${msg.email}`} className="hover:text-[#0e7490] transition-colors" style={{ color: "#5f6b7a" }}>
                                                         {msg.email}
                                                     </a>
                                                 </span>
                                                 {msg.phone && (
                                                     <span>
                                                         <span className="uppercase tracking-wider mr-1" style={{ color: "#475569" }}>Tel:</span>
-                                                        <span style={{ color: "#94a3b8" }}>{msg.phone}</span>
+                                                        <span style={{ color: "#5f6b7a" }}>{msg.phone}</span>
                                                     </span>
                                                 )}
                                                 {msg.company && (
                                                     <span>
                                                         <span className="uppercase tracking-wider mr-1" style={{ color: "#475569" }}>Şirket:</span>
-                                                        <span style={{ color: "#94a3b8" }}>{msg.company}</span>
+                                                        <span style={{ color: "#5f6b7a" }}>{msg.company}</span>
                                                     </span>
                                                 )}
                                                 <span>
                                                     <span className="uppercase tracking-wider mr-1" style={{ color: "#475569" }}>Tarih:</span>
-                                                    <span style={{ color: "#94a3b8" }}>{formatDate(msg.createdAt)}</span>
+                                                    <span style={{ color: "#5f6b7a" }}>{formatDate(msg.createdAt)}</span>
                                                 </span>
                                             </div>
 
                                             {/* Message body */}
-                                            <p className="text-sm leading-7 whitespace-pre-line" style={{ color: "#cbd5e1" }}>
+                                            <p className="text-sm leading-7 whitespace-pre-line" style={{ color: "#5f6b7a" }}>
                                                 {msg.message}
                                             </p>
 
@@ -408,7 +408,7 @@ export default function AdminContactPage() {
                                             <a
                                                 href={`mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}`}
                                                 className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg transition-all hover:opacity-90"
-                                                style={{ background: "linear-gradient(135deg, #7c3aed, #06b6d4)", color: "#fff" }}
+                                                style={{ background: "#101010", color: "#fff" }}
                                             >
                                                 <Mail size={12} />
                                                 Yanıtla

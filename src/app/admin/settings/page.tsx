@@ -61,10 +61,10 @@ const FIELD_META: {
 ];
 
 const inputBase: React.CSSProperties = {
-    background: "#08090d",
+    background: "#f7f7f7",
     border: "1px solid rgba(0,0,0,0.1)",
     borderRadius: 8,
-    color: "#f1f5f9",
+    color: "#101010",
     padding: "10px 14px",
     fontSize: 14,
     width: "100%",
@@ -110,10 +110,10 @@ export default function AdminSettingsPage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold" style={{ color: "#f1f5f9" }}>
+                    <h1 className="text-2xl font-bold" style={{ color: "#101010" }}>
                         Site Ayarları
                     </h1>
-                    <p className="text-sm mt-1" style={{ color: "#64748b" }}>
+                    <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
                         Ana sayfanın temel metin içeriklerini buradan düzenleyin.
                     </p>
                 </div>
@@ -123,7 +123,7 @@ export default function AdminSettingsPage() {
                     disabled={isPending || !form}
                     className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all hover:opacity-90 disabled:opacity-50 self-start sm:self-auto"
                     style={{
-                        background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+                        background: "#101010",
                         color: "#fff",
                     }}
                 >
@@ -136,7 +136,7 @@ export default function AdminSettingsPage() {
             {saved && (
                 <div
                     className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm"
-                    style={{ background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.3)", color: "#34d399" }}
+                    style={{ background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.3)", color: "#047857" }}
                 >
                     Değişiklikler kaydedildi ve ana sayfa güncellendi.
                 </div>
@@ -144,7 +144,7 @@ export default function AdminSettingsPage() {
             {error && (
                 <div
                     className="flex items-center gap-2 px-4 py-3 rounded-lg text-sm"
-                    style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#f87171" }}
+                    style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.3)", color: "#b91c1c" }}
                 >
                     Bir hata oluştu. Lütfen tekrar deneyin.
                 </div>
@@ -175,15 +175,15 @@ export default function AdminSettingsPage() {
                                 <ShieldCheck
                                     size={17}
                                     style={{
-                                        color: form.maintenanceModeEnabled ? "#fbbf24" : "#34d399",
+                                        color: form.maintenanceModeEnabled ? "#92400e" : "#047857",
                                     }}
                                 />
                             </div>
                             <div>
-                                <h2 className="text-base font-semibold" style={{ color: "#f8fafc" }}>
+                                <h2 className="text-base font-semibold" style={{ color: "#101010" }}>
                                     Geliştirme / Bakım Modu
                                 </h2>
-                                <p className="text-sm mt-1" style={{ color: "#94a3b8" }}>
+                                <p className="text-sm mt-1" style={{ color: "#5f6b7a" }}>
                                     Açıkken public ziyaretçiler bakım ekranını görür; admin oturumu olan kullanıcı siteyi normal görüntüler.
                                 </p>
                             </div>
@@ -214,12 +214,12 @@ export default function AdminSettingsPage() {
             {/* Gradient hint banner */}
             <div
                 className="flex items-start gap-3 px-4 py-3 rounded-xl text-sm"
-                style={{ background: "rgba(124,58,237,0.08)", border: "1px solid rgba(124,58,237,0.2)", color: "#a78bfa" }}
+                style={{ background: "rgba(199,243,107,0.45)", border: "1px solid rgba(199,243,107,0.45)", color: "#101010" }}
             >
                 <Info size={15} className="mt-0.5 flex-shrink-0" />
                 <span>
-                    Başlıklarda gradient (renk geçişli) vurgu için <code className="px-1 py-0.5 rounded text-xs" style={{ background: "rgba(124,58,237,0.2)" }}>|</code> karakterini ayraç olarak kullanın.{" "}
-                    Örneğin: <code className="px-1 py-0.5 rounded text-xs" style={{ background: "rgba(124,58,237,0.2)" }}>Başlık Metni|Vurgulanan Kısım</code>
+                    Başlıklarda gradient (renk geçişli) vurgu için <code className="px-1 py-0.5 rounded text-xs" style={{ background: "rgba(199,243,107,0.45)" }}>|</code> karakterini ayraç olarak kullanın.{" "}
+                    Örneğin: <code className="px-1 py-0.5 rounded text-xs" style={{ background: "rgba(199,243,107,0.45)" }}>Başlık Metni|Vurgulanan Kısım</code>
                 </span>
             </div>
 
@@ -227,7 +227,7 @@ export default function AdminSettingsPage() {
             {!form ? (
                 <div
                     className="rounded-xl py-16 text-center text-sm"
-                    style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.05)", color: "#475569" }}
+                    style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.05)", color: "#475569" }}
                 >
                     Yükleniyor...
                 </div>
@@ -235,7 +235,7 @@ export default function AdminSettingsPage() {
                 <div
                     className="rounded-xl divide-y"
                     style={{
-                        background: "#111219",
+                        background: "#ffffff",
                         border: "1px solid rgba(0,0,0,0.05)",
                         borderColor: "rgba(0,0,0,0.05)",
                     }}
@@ -251,7 +251,7 @@ export default function AdminSettingsPage() {
                                     <label
                                         htmlFor={key}
                                         className="block text-sm font-medium"
-                                        style={{ color: "#e2e8f0" }}
+                                        style={{ color: "#101010" }}
                                     >
                                         {label}
                                     </label>
@@ -263,9 +263,9 @@ export default function AdminSettingsPage() {
                                 </div>
                                 <div
                                     className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"
-                                    style={{ background: "rgba(124,58,237,0.1)" }}
+                                    style={{ background: "rgba(199,243,107,0.45)" }}
                                 >
-                                    <Settings size={13} style={{ color: "#a78bfa" }} />
+                                    <Settings size={13} style={{ color: "#101010" }} />
                                 </div>
                             </div>
 
@@ -276,7 +276,7 @@ export default function AdminSettingsPage() {
                                     onChange={(e) => setField(key, e.target.value)}
                                     rows={3}
                                     style={{ ...inputBase, resize: "vertical" }}
-                                    onFocus={(e) => (e.target.style.borderColor = "rgba(124,58,237,0.5)")}
+                                    onFocus={(e) => (e.target.style.borderColor = "rgba(199,243,107,0.45)")}
                                     onBlur={(e) => (e.target.style.borderColor = "rgba(0,0,0,0.1)")}
                                 />
                             ) : (
@@ -286,7 +286,7 @@ export default function AdminSettingsPage() {
                                     value={form[key]}
                                     onChange={(e) => setField(key, e.target.value)}
                                     style={inputBase}
-                                    onFocus={(e) => (e.target.style.borderColor = "rgba(124,58,237,0.5)")}
+                                    onFocus={(e) => (e.target.style.borderColor = "rgba(199,243,107,0.45)")}
                                     onBlur={(e) => (e.target.style.borderColor = "rgba(0,0,0,0.1)")}
                                 />
                             )}
@@ -303,7 +303,7 @@ export default function AdminSettingsPage() {
                         disabled={isPending}
                         className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg transition-all hover:opacity-90 disabled:opacity-50"
                         style={{
-                            background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+                            background: "#101010",
                             color: "#fff",
                         }}
                     >

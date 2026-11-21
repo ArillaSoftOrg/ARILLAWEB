@@ -40,16 +40,16 @@ export default function AdminProjectsPage() {
                 >
                     <div
                         className="rounded-xl p-6"
-                        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+                        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
                     >
-                        <p className="mb-4 text-white">
+                        <p className="mb-4 text-[#101010]">
                             &quot;{deleteTarget.title}&quot; silinsin mi?
                         </p>
 
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setDeleteTarget(null)}
-                                className="px-4 py-2 bg-slate-200 text-white rounded"
+                                className="px-4 py-2 bg-slate-200 text-[#101010] rounded"
                             >
                                 İptal
                             </button>
@@ -68,15 +68,15 @@ export default function AdminProjectsPage() {
             <div className="space-y-8">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h1 className="text-3xl font-bold tracking-tight text-white">Proje Yönetimi</h1>
-                        <p className="mt-2 text-sm text-slate-600">
+                        <h1 className="text-3xl font-bold tracking-tight text-[#101010]">Proje Yönetimi</h1>
+                        <p className="mt-2 text-sm text-[#4b5563]">
                             {projects.length} proje • {projects.length} gösteriliyor
                         </p>
                     </div>
 
                     <Link
                         href="/admin/projects/new"
-                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-3 text-sm font-medium text-white shadow-lg shadow-violet-500/20 transition hover:opacity-90"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#101010] hover:bg-[#2a2a28] px-4 py-3 text-sm font-medium text-white  transition hover:opacity-90"
                     >
                         <Plus className="h-4 w-4" />
                         Yeni Proje
@@ -84,7 +84,7 @@ export default function AdminProjectsPage() {
                 </div>
 
                 <div className="rounded-2xl border border-slate-200 bg-white/[0.03] p-4">
-                    <div className="grid grid-cols-12 gap-4 border-b border-slate-200 px-4 py-3 text-xs uppercase tracking-wider text-slate-500">
+                    <div className="grid grid-cols-12 gap-4 border-b border-slate-200 px-4 py-3 text-xs uppercase tracking-wider text-[#4b5563]">
                         <div className="col-span-6">Başlık</div>
                         <div className="col-span-2">Durum</div>
                         <div className="col-span-2">Tarih</div>
@@ -95,17 +95,17 @@ export default function AdminProjectsPage() {
                         {projects.length === 0 ? (
                             <div className="flex flex-col items-center justify-center gap-4 px-6 py-16 text-center">
                                 <div className="rounded-2xl border border-slate-200 bg-white/[0.03] p-4">
-                                    <FolderKanban className="h-8 w-8 text-slate-600" />
+                                    <FolderKanban className="h-8 w-8 text-[#4b5563]" />
                                 </div>
                                 <div>
-                                    <h2 className="text-lg font-semibold text-white">Henüz proje yok</h2>
-                                    <p className="mt-1 text-sm text-slate-600">
+                                    <h2 className="text-lg font-semibold text-[#101010]">Henüz proje yok</h2>
+                                    <p className="mt-1 text-sm text-[#4b5563]">
                                         İlk projeni ekleyerek başlayabilirsin.
                                     </p>
                                 </div>
                                 <Link
                                     href="/admin/projects/new"
-                                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 px-4 py-3 text-sm font-medium text-white"
+                                    className="inline-flex items-center gap-2 rounded-xl bg-[#101010] hover:bg-[#2a2a28] px-4 py-3 text-sm font-medium text-white"
                                 >
                                     <Plus className="h-4 w-4" />
                                     Yeni Proje Ekle
@@ -115,26 +115,26 @@ export default function AdminProjectsPage() {
                             projects.map((project) => (
                                 <div
                                     key={project.id}
-                                    className="grid grid-cols-12 gap-4 px-4 py-5 text-sm text-slate-300"
+                                    className="grid grid-cols-12 gap-4 px-4 py-5 text-sm text-[#3d3d3a]"
                                 >
                                     <div className="col-span-6 flex items-start gap-4">
-                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10">
-                                            <FolderKanban className="h-5 w-5 text-cyan-300" />
+                                        <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-black/15 bg-black/5">
+                                            <FolderKanban className="h-5 w-5 text-[#0e7490]" />
                                         </div>
 
                                         <div className="min-w-0">
                                             <div className="flex items-center gap-2">
-                                                <h3 className="truncate text-base font-semibold text-white">
+                                                <h3 className="truncate text-base font-semibold text-[#101010]">
                                                     {project.title}
                                                 </h3>
                                                 {project.isFeatured && (
-                                                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-300">
+                                                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-600/40 bg-amber-500/10 px-2 py-0.5 text-xs text-amber-800">
                                                         <Star className="h-3 w-3" />
                                                         Öne Çıkan
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="mt-1 line-clamp-2 text-sm text-slate-600">
+                                            <p className="mt-1 line-clamp-2 text-sm text-[#4b5563]">
                                                 {project.summary}
                                             </p>
                                             {project.designCode && (
@@ -151,20 +151,20 @@ export default function AdminProjectsPage() {
                                                 Yayında
                                             </span>
                                         ) : (
-                                            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+                                            <span className="rounded-full border border-amber-600/40 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800">
                                                 Taslak
                                             </span>
                                         )}
                                     </div>
 
-                                    <div className="col-span-2 flex items-center text-slate-600">
+                                    <div className="col-span-2 flex items-center text-[#4b5563]">
                                         {new Date(project.createdAt).toLocaleDateString("tr-TR")}
                                     </div>
 
                                     <div className="col-span-2 flex items-center justify-end gap-2">
                                         <Link
                                             href={`/admin/projects/${project.id}/edit`}
-                                            className="inline-flex items-center gap-2 rounded-xl border border-violet-500/30 bg-violet-500/10 px-3 py-2 text-xs font-medium text-violet-300 transition hover:bg-violet-500/20"
+                                            className="inline-flex items-center gap-2 rounded-xl border border-black/20 bg-[#C7F36B]/40 px-3 py-2 text-xs font-medium text-[#101010] transition hover:bg-violet-500/20"
                                         >
                                             <Pencil className="h-3.5 w-3.5" />
                                             Düzenle

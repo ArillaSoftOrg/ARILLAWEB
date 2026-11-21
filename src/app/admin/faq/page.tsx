@@ -66,10 +66,10 @@ function FaqModal({
   const inputStyle: React.CSSProperties = {
     width: "100%",
     background: "#1a1d27",
-    border: "1px solid rgba(255,255,255,0.08)",
+    border: "1px solid rgba(0,0,0,0.08)",
     borderRadius: "8px",
     padding: "10px 12px",
-    color: "#f1f5f9",
+    color: "#101010",
     fontSize: "14px",
     outline: "none",
   };
@@ -90,8 +90,8 @@ function FaqModal({
     >
       <div
         style={{
-          background: "#111219",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "#ffffff",
+          border: "1px solid rgba(0,0,0,0.08)",
           borderRadius: "16px",
           padding: "28px",
           width: "100%",
@@ -100,14 +100,14 @@ function FaqModal({
           overflowY: "auto",
         }}
       >
-        <h2 style={{ fontSize: "18px", fontWeight: 700, color: "#f1f5f9", marginBottom: "24px" }}>
+        <h2 style={{ fontSize: "18px", fontWeight: 700, color: "#101010", marginBottom: "24px" }}>
           {faq ? "SSS Düzenle" : "Yeni SSS"}
         </h2>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {/* Sayfa */}
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#94a3b8", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#5f6b7a", marginBottom: "6px" }}>
               Sayfa
             </label>
             <select
@@ -125,7 +125,7 @@ function FaqModal({
 
           {/* Soru */}
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#94a3b8", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#5f6b7a", marginBottom: "6px" }}>
               Soru
             </label>
             <input
@@ -138,7 +138,7 @@ function FaqModal({
 
           {/* Cevap */}
           <div>
-            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#94a3b8", marginBottom: "6px" }}>
+            <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#5f6b7a", marginBottom: "6px" }}>
               Cevap
             </label>
             <textarea
@@ -153,7 +153,7 @@ function FaqModal({
           {/* Sıralama + Durum */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#94a3b8", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#5f6b7a", marginBottom: "6px" }}>
                 Sıralama
               </label>
               <input
@@ -164,7 +164,7 @@ function FaqModal({
               />
             </div>
             <div>
-              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#94a3b8", marginBottom: "6px" }}>
+              <label style={{ display: "block", fontSize: "12px", fontWeight: 600, color: "#5f6b7a", marginBottom: "6px" }}>
                 Durum
               </label>
               <button
@@ -173,8 +173,8 @@ function FaqModal({
                   width: "100%",
                   padding: "10px 12px",
                   borderRadius: "8px",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  background: draft.isActive ? "rgba(34,197,94,0.12)" : "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(0,0,0,0.08)",
+                  background: draft.isActive ? "rgba(34,197,94,0.12)" : "rgba(0,0,0,0.04)",
                   color: draft.isActive ? "#4ade80" : "#64748b",
                   fontSize: "13px",
                   fontWeight: 600,
@@ -192,7 +192,7 @@ function FaqModal({
           </div>
 
           {error && (
-            <p style={{ fontSize: "13px", color: "#f87171" }}>{error}</p>
+            <p style={{ fontSize: "13px", color: "#b91c1c" }}>{error}</p>
           )}
         </div>
 
@@ -202,9 +202,9 @@ function FaqModal({
             style={{
               padding: "9px 18px",
               borderRadius: "8px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              border: "1px solid rgba(0,0,0,0.08)",
               background: "transparent",
-              color: "#94a3b8",
+              color: "#5f6b7a",
               fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",
@@ -219,7 +219,7 @@ function FaqModal({
               padding: "9px 18px",
               borderRadius: "8px",
               border: "none",
-              background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+              background: "#101010",
               color: "#fff",
               fontSize: "13px",
               fontWeight: 700,
@@ -261,18 +261,18 @@ function DeleteDialog({
     >
       <div
         style={{
-          background: "#111219",
-          border: "1px solid rgba(255,255,255,0.08)",
+          background: "#ffffff",
+          border: "1px solid rgba(0,0,0,0.08)",
           borderRadius: "16px",
           padding: "28px",
           maxWidth: "420px",
           width: "100%",
         }}
       >
-        <h3 style={{ fontSize: "16px", fontWeight: 700, color: "#f1f5f9", marginBottom: "12px" }}>
+        <h3 style={{ fontSize: "16px", fontWeight: 700, color: "#101010", marginBottom: "12px" }}>
           SSS Silinsin mi?
         </h3>
-        <p style={{ fontSize: "14px", color: "#94a3b8", marginBottom: "24px" }}>
+        <p style={{ fontSize: "14px", color: "#5f6b7a", marginBottom: "24px" }}>
           &ldquo;{faq.question}&rdquo; sorusu kalıcı olarak silinecek.
         </p>
         <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
@@ -281,9 +281,9 @@ function DeleteDialog({
             style={{
               padding: "9px 18px",
               borderRadius: "8px",
-              border: "1px solid rgba(255,255,255,0.08)",
+              border: "1px solid rgba(0,0,0,0.08)",
               background: "transparent",
-              color: "#94a3b8",
+              color: "#5f6b7a",
               fontSize: "13px",
               fontWeight: 600,
               cursor: "pointer",
@@ -341,12 +341,12 @@ export default function AdminFaqPage() {
   }, {});
 
   return (
-    <div style={{ padding: "32px", background: "#08090d", minHeight: "100vh", color: "#f1f5f9" }}>
+    <div style={{ padding: "32px", background: "#f7f7f7", minHeight: "100vh", color: "#101010" }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "28px" }}>
         <div>
           <h1 style={{ fontSize: "22px", fontWeight: 800, margin: 0 }}>SSS Yönetimi</h1>
-          <p style={{ fontSize: "13px", color: "#64748b", marginTop: "4px" }}>
+          <p style={{ fontSize: "13px", color: "#4b5563", marginTop: "4px" }}>
             {faqs.length} soru · {faqs.filter((f) => f.isActive).length} aktif
           </p>
         </div>
@@ -359,7 +359,7 @@ export default function AdminFaqPage() {
             padding: "10px 18px",
             borderRadius: "10px",
             border: "none",
-            background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+            background: "#101010",
             color: "#fff",
             fontSize: "13px",
             fontWeight: 700,
@@ -381,9 +381,9 @@ export default function AdminFaqPage() {
               padding: "6px 14px",
               borderRadius: "999px",
               border: "1px solid",
-              borderColor: filterPage === p.value ? "#7c3aed" : "rgba(255,255,255,0.08)",
-              background: filterPage === p.value ? "rgba(124,58,237,0.15)" : "transparent",
-              color: filterPage === p.value ? "#a78bfa" : "#64748b",
+              borderColor: filterPage === p.value ? "#101010" : "rgba(0,0,0,0.08)",
+              background: filterPage === p.value ? "rgba(199,243,107,0.45)" : "transparent",
+              color: filterPage === p.value ? "#101010" : "#4b5563",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -396,16 +396,16 @@ export default function AdminFaqPage() {
 
       {/* Content */}
       {loading ? (
-        <p style={{ color: "#64748b" }}>Yükleniyor...</p>
+        <p style={{ color: "#4b5563" }}>Yükleniyor...</p>
       ) : visible.length === 0 ? (
         <div
           style={{
-            background: "#111219",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "#ffffff",
+            border: "1px solid rgba(0,0,0,0.06)",
             borderRadius: "14px",
             padding: "48px 24px",
             textAlign: "center",
-            color: "#64748b",
+            color: "#4b5563",
           }}
         >
           Bu filtre için SSS bulunamadı.
@@ -430,8 +430,8 @@ export default function AdminFaqPage() {
                 <div
                   key={faq.id}
                   style={{
-                    background: "#111219",
-                    border: "1px solid rgba(255,255,255,0.06)",
+                    background: "#ffffff",
+                    border: "1px solid rgba(0,0,0,0.06)",
                     borderRadius: "12px",
                     padding: "16px 20px",
                     display: "flex",
@@ -460,7 +460,7 @@ export default function AdminFaqPage() {
                   {/* Content */}
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
-                      <p style={{ fontSize: "14px", fontWeight: 600, color: "#f1f5f9", margin: 0 }}>
+                      <p style={{ fontSize: "14px", fontWeight: 600, color: "#101010", margin: 0 }}>
                         {faq.question}
                       </p>
                       {!faq.isActive && (
@@ -471,14 +471,14 @@ export default function AdminFaqPage() {
                             padding: "2px 7px",
                             borderRadius: "999px",
                             background: "rgba(100,116,139,0.15)",
-                            color: "#64748b",
+                            color: "#4b5563",
                           }}
                         >
                           Pasif
                         </span>
                       )}
                     </div>
-                    <p style={{ fontSize: "13px", color: "#64748b", margin: 0, lineHeight: 1.6 }}>
+                    <p style={{ fontSize: "13px", color: "#4b5563", margin: 0, lineHeight: 1.6 }}>
                       {faq.answer.length > 120 ? faq.answer.slice(0, 120) + "…" : faq.answer}
                     </p>
                   </div>
@@ -490,9 +490,9 @@ export default function AdminFaqPage() {
                       style={{
                         padding: "7px",
                         borderRadius: "8px",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        border: "1px solid rgba(0,0,0,0.06)",
                         background: "transparent",
-                        color: "#64748b",
+                        color: "#4b5563",
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",
@@ -505,9 +505,9 @@ export default function AdminFaqPage() {
                       style={{
                         padding: "7px",
                         borderRadius: "8px",
-                        border: "1px solid rgba(255,255,255,0.06)",
+                        border: "1px solid rgba(0,0,0,0.06)",
                         background: "transparent",
-                        color: "#f87171",
+                        color: "#b91c1c",
                         cursor: "pointer",
                         display: "flex",
                         alignItems: "center",

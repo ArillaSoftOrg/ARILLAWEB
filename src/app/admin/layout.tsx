@@ -157,16 +157,17 @@ export default function AdminLayout({
           <div
             className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold"
             style={{
-              background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+              background: "#101010",
+              color: "#C7F36B",
             }}
           >
             A
           </div>
           <div>
             <p className="text-sm font-bold" style={{ color: "#0f172a" }}>
-              ArilaSoft
+              Arillasoft
             </p>
-            <p className="text-xs" style={{ color: "#94a3b8" }}>
+            <p className="text-xs" style={{ color: "#5f6b7a" }}>
               Yönetim Paneli
             </p>
           </div>
@@ -176,7 +177,7 @@ export default function AdminLayout({
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
           <p
             className="text-xs font-semibold uppercase tracking-wider px-3 mb-3"
-            style={{ color: "#cbd5e1" }}
+            style={{ color: "#5f6b7a" }}
           >
             Navigasyon
           </p>
@@ -188,7 +189,7 @@ export default function AdminLayout({
                 {item.disabled ? (
                   <div
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-not-allowed select-none"
-                    style={{ color: "#9ca3af" }}
+                    style={{ color: "#5f6b7a" }}
                   >
                     <Icon size={16} />
                     <span className="text-sm">{item.label}</span>
@@ -196,7 +197,7 @@ export default function AdminLayout({
                       className="ml-auto text-xs px-1.5 py-0.5 rounded"
                       style={{
                         background: "rgba(0,0,0,0.04)",
-                        color: "#cbd5e1",
+                        color: "#5f6b7a",
                         border: "1px solid rgba(0,0,0,0.06)",
                       }}
                     >
@@ -212,9 +213,9 @@ export default function AdminLayout({
                       active
                         ? {
                           background:
-                            "linear-gradient(135deg, rgba(124,58,237,0.1), rgba(6,182,212,0.08))",
-                          color: "#7c3aed",
-                          border: "1px solid rgba(124,58,237,0.2)",
+                            "rgba(199,243,107,0.45)",
+                          color: "#101010",
+                          border: "1px solid rgba(199,243,107,0.45)",
                         }
                         : {
                           color: "#475569",
@@ -223,14 +224,14 @@ export default function AdminLayout({
                   >
                     <Icon
                       size={16}
-                      style={active ? { color: "#7c3aed" } : undefined}
+                      style={active ? { color: "#101010" } : undefined}
                     />
                     <span className="text-sm font-medium">{item.label}</span>
                     {active && (
                       <ChevronRight
                         size={14}
                         className="ml-auto"
-                        style={{ color: "#7c3aed" }}
+                        style={{ color: "#101010" }}
                       />
                     )}
                   </Link>
@@ -248,7 +249,7 @@ export default function AdminLayout({
           <div className="flex items-center gap-3 px-3 py-2">
             <div
               className="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold"
-              style={{ background: "rgba(124,58,237,0.1)", color: "#7c3aed" }}
+              style={{ background: "rgba(199,243,107,0.45)", color: "#101010" }}
             >
               A
             </div>

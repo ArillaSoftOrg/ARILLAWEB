@@ -90,7 +90,7 @@ export default function CloudinaryUpload({ value, onChange }: Props) {
             />
 
             {value ? (
-                <div className="relative overflow-hidden rounded-xl border border-white/10">
+                <div className="relative overflow-hidden rounded-xl border border-slate-200">
                     <div className="relative h-48 w-full">
                         <Image
                             src={value}
@@ -104,7 +104,7 @@ export default function CloudinaryUpload({ value, onChange }: Props) {
                         <button
                             type="button"
                             onClick={() => inputRef.current?.click()}
-                            className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-white backdrop-blur-sm transition hover:bg-white/20"
+                            className="rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-xs text-[#101010] backdrop-blur-sm transition hover:bg-white/20"
                         >
                             Değiştir
                         </button>
@@ -127,8 +127,8 @@ export default function CloudinaryUpload({ value, onChange }: Props) {
                     className={[
                         "flex h-40 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed transition",
                         dragging
-                            ? "border-violet-500 bg-violet-500/10"
-                            : "border-white/10 bg-[#0b0d12] hover:border-violet-500/50 hover:bg-violet-500/5",
+                            ? "border-[#101010] bg-[#C7F36B]/40"
+                            : "border-slate-200 bg-white hover:border-black/30 hover:bg-[#C7F36B]/20",
                         uploading ? "cursor-wait" : "",
                     ]
                         .filter(Boolean)
@@ -136,20 +136,20 @@ export default function CloudinaryUpload({ value, onChange }: Props) {
                 >
                     {uploading ? (
                         <>
-                            <Loader2 className="h-7 w-7 animate-spin text-violet-400" />
-                            <p className="text-sm text-slate-400">Yükleniyor...</p>
+                            <Loader2 className="h-7 w-7 animate-spin text-[#101010]" />
+                            <p className="text-sm text-[#5f6b7a]">Yükleniyor...</p>
                         </>
                     ) : (
                         <>
-                            <div className="rounded-xl border border-violet-500/30 bg-violet-500/10 p-3">
-                                <ImagePlus className="h-6 w-6 text-violet-400" />
+                            <div className="rounded-xl border border-black/20 bg-[#C7F36B]/40 p-3">
+                                <ImagePlus className="h-6 w-6 text-[#101010]" />
                             </div>
                             <div className="text-center">
-                                <p className="text-sm font-medium text-slate-300">
+                                <p className="text-sm font-medium text-[#3d3d3a]">
                                     Görseli buraya sürükle veya{" "}
-                                    <span className="text-violet-400">tıkla</span>
+                                    <span className="text-[#101010]">tıkla</span>
                                 </p>
-                                <p className="mt-1 text-xs text-slate-500">
+                                <p className="mt-1 text-xs text-[#4b5563]">
                                     PNG, JPG, WEBP — maks. 10 MB
                                 </p>
                             </div>

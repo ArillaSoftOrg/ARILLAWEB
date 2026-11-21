@@ -40,7 +40,7 @@ function DayRow({ dayNum, rule, onSave }: DayRowProps) {
             onChange={(e) => setIsOpen(e.target.checked)}
             style={{ cursor: 'pointer' }}
           />
-          <span style={{ color: isOpen ? '#10b981' : '#ef5350' }}>
+          <span style={{ color: isOpen ? '#047857' : '#b91c1c' }}>
             {isOpen ? 'Açık' : 'Kapalı'}
           </span>
         </label>
@@ -100,7 +100,7 @@ function DayRow({ dayNum, rule, onSave }: DayRowProps) {
         <button
           onClick={() => onSave(dayNum, isOpen, startTime, endTime, slotDuration)}
           className="px-3 py-1 rounded text-sm font-semibold"
-          style={{ background: '#3b82f6', color: '#fff' }}
+          style={{ background: '#101010', color: '#fff' }}
         >
           Kaydet
         </button>
@@ -260,7 +260,7 @@ export default function AvailabilityPage() {
         {error && (
           <div
             className="p-4 rounded-lg"
-            style={{ background: 'rgba(220,38,38,0.05)', color: '#dc2626', border: '1px solid rgba(220,38,38,0.2)' }}
+            style={{ background: 'rgba(220,38,38,0.05)', color: '#b91c1c', border: '1px solid rgba(220,38,38,0.2)' }}
           >
             {error}
           </div>
@@ -278,7 +278,7 @@ export default function AvailabilityPage() {
             <button
               onClick={handleInitializeDefaults}
               className="px-4 py-2 rounded-lg font-semibold transition-colors"
-              style={{ background: '#3b82f6', color: '#fff' }}
+              style={{ background: '#101010', color: '#fff' }}
             >
               Varsayılanları Başlat
             </button>
@@ -382,7 +382,7 @@ export default function AvailabilityPage() {
               <button
                 onClick={handleBlockDate}
                 className="w-full px-4 py-2 rounded-lg font-semibold"
-                style={{ background: '#ef5350', color: '#fff' }}
+                style={{ background: '#dc2626', color: '#fff' }}
               >
                 Günü Engelle
               </button>
@@ -408,7 +408,7 @@ export default function AvailabilityPage() {
                     <button
                       onClick={() => handleUnblockDate(bd.id)}
                       className="px-3 py-1 rounded text-sm"
-                      style={{ background: 'rgba(0,0,0,0.05)', color: '#ef5350' }}
+                      style={{ background: 'rgba(0,0,0,0.05)', color: '#b91c1c' }}
                     >
                       Engeli Kaldır
                     </button>
@@ -476,7 +476,7 @@ export default function AvailabilityPage() {
               <button
                 onClick={handleBlockSlot}
                 className="w-full px-4 py-2 rounded-lg font-semibold"
-                style={{ background: '#ef5350', color: '#fff' }}
+                style={{ background: '#dc2626', color: '#fff' }}
               >
                 Saati Engelle
               </button>
@@ -502,7 +502,7 @@ export default function AvailabilityPage() {
                     <button
                       onClick={() => handleUnblockSlot(bs.id)}
                       className="px-3 py-1 rounded text-sm"
-                      style={{ background: 'rgba(0,0,0,0.05)', color: '#ef5350' }}
+                      style={{ background: 'rgba(0,0,0,0.05)', color: '#b91c1c' }}
                     >
                       Engeli Kaldır
                     </button>

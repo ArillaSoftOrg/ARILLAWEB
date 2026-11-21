@@ -141,8 +141,8 @@ export default function AnnouncementsPage() {
           </div>
           <button
             onClick={() => goToForm(null)}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-white transition-opacity hover:opacity-90"
-            style={{ background: '#7c3aed' }}
+            className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-[#101010] transition-opacity hover:opacity-90"
+            style={{ background: '#101010' }}
           >
             <Plus size={18} />
             Yeni Kampanya
@@ -151,17 +151,17 @@ export default function AnnouncementsPage() {
 
         {/* Campaign list */}
         {loadingList ? (
-          <div className="p-8 text-center rounded-lg" style={{ background: '#ffffff', border: '1px solid #e2e8f0', color: '#64748b' }}>
+          <div className="p-8 text-center rounded-lg" style={{ background: '#ffffff', border: '1px solid #e2e8f0', color: '#4b5563' }}>
             Yükleniyor...
           </div>
         ) : bars.length === 0 ? (
           <div className="p-12 text-center rounded-lg" style={{ background: '#ffffff', border: '1px solid #e2e8f0' }}>
             <p className="text-lg font-medium mb-2" style={{ color: '#0f172a' }}>Henüz kampanya yok</p>
-            <p className="mb-6" style={{ color: '#64748b' }}>İlk kampanya çubuğunuzu oluşturmak için &quot;Yeni Kampanya&quot; butonuna tıklayın.</p>
+            <p className="mb-6" style={{ color: '#4b5563' }}>İlk kampanya çubuğunuzu oluşturmak için &quot;Yeni Kampanya&quot; butonuna tıklayın.</p>
             <button
               onClick={() => goToForm(null)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-white mx-auto transition-opacity hover:opacity-90"
-              style={{ background: '#7c3aed' }}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-[#101010] mx-auto transition-opacity hover:opacity-90"
+              style={{ background: '#101010' }}
             >
               <Plus size={18} />
               Yeni Kampanya
@@ -197,7 +197,7 @@ export default function AnnouncementsPage() {
                           onClick={() => handleToggle(bar.id, bar.enabled)}
                           disabled={togglingId === bar.id || isPendingToggle}
                           className="relative inline-flex items-center w-11 h-6 rounded-full transition-colors focus:outline-none disabled:opacity-60"
-                          style={{ background: bar.enabled ? '#7c3aed' : '#cbd5e1' }}
+                          style={{ background: bar.enabled ? '#101010' : '#cbd5e1' }}
                           title={bar.enabled ? 'Aktif — kapat' : 'Pasif — aç'}
                         >
                           <span
@@ -210,10 +210,10 @@ export default function AnnouncementsPage() {
                         <span className="text-sm font-mono" style={{ color: '#475569' }}>{bar.priority}</span>
                       </td>
                       <td className="px-4 py-4 hidden lg:table-cell">
-                        <span className="text-sm" style={{ color: '#64748b' }}>{formatDate(bar.startsAt)}</span>
+                        <span className="text-sm" style={{ color: '#4b5563' }}>{formatDate(bar.startsAt)}</span>
                       </td>
                       <td className="px-4 py-4 hidden lg:table-cell">
-                        <span className="text-sm" style={{ color: '#64748b' }}>{formatDate(bar.expiresAt)}</span>
+                        <span className="text-sm" style={{ color: '#4b5563' }}>{formatDate(bar.expiresAt)}</span>
                       </td>
                       <td className="px-5 py-4">
                         <div className="flex items-center justify-end gap-2">
@@ -228,7 +228,7 @@ export default function AnnouncementsPage() {
                           <button
                             onClick={() => setDeleteConfirm(bar.id)}
                             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors hover:opacity-80"
-                            style={{ background: '#fee2e2', color: '#dc2626' }}
+                            style={{ background: '#fee2e2', color: '#b91c1c' }}
                           >
                             <Trash2 size={14} />
                             Sil
@@ -256,7 +256,7 @@ export default function AnnouncementsPage() {
                               <button
                                 onClick={() => handleDeleteConfirm(bar.id)}
                                 disabled={isPendingDelete}
-                                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-white disabled:opacity-60"
+                                className="px-3 py-1.5 rounded-lg text-sm font-semibold text-[#101010] disabled:opacity-60"
                                 style={{ background: '#dc2626' }}
                               >
                                 {isPendingDelete ? 'Siliniyor...' : 'Sil'}
@@ -377,7 +377,7 @@ function CampaignForm({
 
   const inputStyle = (field: string) => ({
     borderColor: getFieldError(field) ? '#ef4444' : '#e2e8f0',
-    '--tw-ring-color': '#7c3aed',
+    '--tw-ring-color': '#101010',
   } as React.CSSProperties);
 
   // ── Render ─────────────────────────────────────────────────────────────────
@@ -390,7 +390,7 @@ function CampaignForm({
           <button
             onClick={onCancel}
             className="flex items-center gap-1.5 text-sm mb-4 hover:opacity-70 transition-opacity"
-            style={{ color: '#7c3aed' }}
+            style={{ color: '#101010' }}
           >
             <ChevronLeft size={16} />
             Kampanya listesine dön
@@ -434,7 +434,7 @@ function CampaignForm({
                     placeholder="Örn: Yaz İndirimi 2026"
                   />
                   {getFieldError('name') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('name')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('name')}</p>
                   )}
                 </div>
 
@@ -451,11 +451,11 @@ function CampaignForm({
                     className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"
                     style={inputStyle('priority')}
                   />
-                  <p className="text-xs mt-1" style={{ color: '#64748b' }}>
+                  <p className="text-xs mt-1" style={{ color: '#4b5563' }}>
                     Yüksek sayı = daha öncelikli gösterim. Birden fazla kampanya aynı sayfayı hedefliyorsa en yüksek öncelikli gösterilir.
                   </p>
                   {getFieldError('priority') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('priority')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('priority')}</p>
                   )}
                 </div>
               </div>
@@ -492,7 +492,7 @@ function CampaignForm({
                     placeholder="Örn: Yeni yıl %20 indirim kampanyası!"
                   />
                   {getFieldError('text') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('text')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('text')}</p>
                   )}
                 </div>
 
@@ -539,7 +539,7 @@ function CampaignForm({
                     />
                   </div>
                   {getFieldError('backgroundColor') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('backgroundColor')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('backgroundColor')}</p>
                   )}
                 </div>
 
@@ -564,7 +564,7 @@ function CampaignForm({
                     />
                   </div>
                   {getFieldError('textColor') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('textColor')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('textColor')}</p>
                   )}
                 </div>
               </div>
@@ -586,7 +586,7 @@ function CampaignForm({
                     />
                     <span style={{ color: '#475569' }}>Metni kaydırma olarak göster</span>
                   </label>
-                  <p className="text-xs mt-2" style={{ color: '#64748b' }}>
+                  <p className="text-xs mt-2" style={{ color: '#4b5563' }}>
                     Kaydırma aktifken metin, açıklama ve geri sayım birlikte kayar.
                   </p>
                 </div>
@@ -657,11 +657,11 @@ function CampaignForm({
                         className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2"
                         style={inputStyle('startsAt')}
                       />
-                      <p className="text-xs mt-1" style={{ color: '#64748b' }}>
+                      <p className="text-xs mt-1" style={{ color: '#4b5563' }}>
                         Tarihler yerel saatinize göre girilir
                       </p>
                       {getFieldError('startsAt') && (
-                        <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('startsAt')}</p>
+                        <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('startsAt')}</p>
                       )}
                     </div>
 
@@ -677,12 +677,12 @@ function CampaignForm({
                         style={inputStyle('expiresAt')}
                       />
                       {form.countdownMode === 'daily' && (
-                        <p className="text-xs mt-1" style={{ color: '#64748b' }}>
+                        <p className="text-xs mt-1" style={{ color: '#4b5563' }}>
                           Günlük modu için isteğe bağlı: Son kampanya bitiş tarihi
                         </p>
                       )}
                       {getFieldError('expiresAt') && (
-                        <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('expiresAt')}</p>
+                        <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('expiresAt')}</p>
                       )}
                     </div>
 
@@ -702,7 +702,7 @@ function CampaignForm({
                             style={inputStyle('dailyResetHour')}
                           />
                           {getFieldError('dailyResetHour') && (
-                            <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('dailyResetHour')}</p>
+                            <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('dailyResetHour')}</p>
                           )}
                         </div>
                         <div>
@@ -719,7 +719,7 @@ function CampaignForm({
                             style={inputStyle('dailyResetMinute')}
                           />
                           {getFieldError('dailyResetMinute') && (
-                            <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('dailyResetMinute')}</p>
+                            <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('dailyResetMinute')}</p>
                           )}
                         </div>
                       </div>
@@ -757,7 +757,7 @@ function CampaignForm({
                     <option value="exclude">Seçilen sayfalar hariç</option>
                   </select>
                   {getFieldError('targetMode') && (
-                    <p className="mt-1 text-xs" style={{ color: '#ef4444' }}>{getFieldError('targetMode')}</p>
+                    <p className="mt-1 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('targetMode')}</p>
                   )}
                 </div>
 
@@ -790,7 +790,7 @@ function CampaignForm({
                             input.value = '';
                           }}
                           className="px-4 py-2 rounded-lg font-medium transition-colors"
-                          style={{ background: '#7c3aed', color: '#ffffff' }}
+                          style={{ background: '#101010', color: '#ffffff' }}
                         >
                           Ekle
                         </button>
@@ -807,7 +807,7 @@ function CampaignForm({
                             <button
                               onClick={() => handleTargetRouteRemove(idx)}
                               className="flex-shrink-0 hover:opacity-70"
-                              style={{ color: '#a78bfa' }}
+                              style={{ color: '#101010' }}
                             >
                               ×
                             </button>
@@ -816,7 +816,7 @@ function CampaignForm({
                       </div>
                     </div>
                     {getFieldError('targetRoutes') && (
-                      <p className="mt-2 text-xs" style={{ color: '#ef4444' }}>{getFieldError('targetRoutes')}</p>
+                      <p className="mt-2 text-xs" style={{ color: '#b91c1c' }}>{getFieldError('targetRoutes')}</p>
                     )}
                   </div>
                 )}
@@ -853,8 +853,8 @@ function CampaignForm({
               <button
                 onClick={handleSave}
                 disabled={isPending}
-                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-white transition-opacity disabled:opacity-50"
-                style={{ background: '#7c3aed' }}
+                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-[#101010] transition-opacity disabled:opacity-50"
+                style={{ background: '#101010' }}
               >
                 <Save size={18} />
                 {isPending ? 'Kaydediliyor...' : 'Kaydet'}
@@ -862,7 +862,7 @@ function CampaignForm({
             </div>
           </div>
         ) : (
-          <div className="p-8 text-center" style={{ color: '#64748b' }}>Form yükleniyor...</div>
+          <div className="p-8 text-center" style={{ color: '#4b5563' }}>Form yükleniyor...</div>
         )}
       </div>
     </div>

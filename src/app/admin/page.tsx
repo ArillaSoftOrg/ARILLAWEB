@@ -19,13 +19,13 @@ import {
 } from "@/lib/dashboard-actions";
 
 const CATEGORY_META: Record<string, { color: string; bg: string; border: string }> = {
-  "QR Menü": { color: "#7c3aed", bg: "rgba(124,58,237,0.12)", border: "rgba(124,58,237,0.25)" },
-  "Yazılım": { color: "#06b6d4", bg: "rgba(6,182,212,0.1)", border: "rgba(6,182,212,0.25)" },
-  "Tasarım": { color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.25)" },
-  "Yapay Zeka": { color: "#f59e0b", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.25)" },
+  "QR Menü": { color: "#101010", bg: "rgba(199,243,107,0.45)", border: "rgba(199,243,107,0.45)" },
+  "Yazılım": { color: "#0e7490", bg: "rgba(0,0,0,0.05)", border: "rgba(0,0,0,0.05)" },
+  "Tasarım": { color: "#047857", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.25)" },
+  "Yapay Zeka": { color: "#92400e", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.25)" },
   "SEO": { color: "#ec4899", bg: "rgba(236,72,153,0.1)", border: "rgba(236,72,153,0.25)" },
-  "Mobil": { color: "#8b5cf6", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.25)" },
-  "Genel": { color: "#64748b", bg: "rgba(100,116,139,0.1)", border: "rgba(100,116,139,0.25)" },
+  "Mobil": { color: "#101010", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.25)" },
+  "Genel": { color: "#4b5563", bg: "rgba(100,116,139,0.1)", border: "rgba(100,116,139,0.25)" },
 };
 
 type PostDisplay = {
@@ -58,24 +58,24 @@ const quickActions = [
     desc: "Blog yönetimine git ve yeni içerik ekle",
     href: "/admin/blog",
     icon: PenSquare,
-    color: "#7c3aed",
-    bg: "rgba(124,58,237,0.12)",
+    color: "#101010",
+    bg: "rgba(199,243,107,0.45)",
   },
   {
     label: "Servisler",
     desc: "Servisleri yönet ve düzenle",
     href: "/admin/services",
     icon: Wrench,
-    color: "#22d3ee",
-    bg: "rgba(6,182,212,0.1)",
+    color: "#0e7490",
+    bg: "rgba(0,0,0,0.05)",
   },
   {
     label: "İletişim Mesajları",
     desc: "Gelen mesajları görüntüle ve yanıtla",
     href: "/admin/contact",
     icon: Mail,
-    color: "#a78bfa",
-    bg: "rgba(124,58,237,0.12)",
+    color: "#101010",
+    bg: "rgba(199,243,107,0.45)",
   },
 ];
 
@@ -120,23 +120,23 @@ export default function AdminDashboard() {
       label: "Blog Yazıları",
       value: stats.blogCount.toString(),
       icon: FileText,
-      color: "#7c3aed",
-      bg: "rgba(124,58,237,0.12)",
-      border: "rgba(124,58,237,0.2)",
+      color: "#101010",
+      bg: "rgba(199,243,107,0.45)",
+      border: "rgba(199,243,107,0.45)",
     },
     {
       label: "Servisler",
       value: stats.serviceCount.toString(),
       icon: Wrench,
-      color: "#06b6d4",
-      bg: "rgba(6,182,212,0.1)",
-      border: "rgba(6,182,212,0.2)",
+      color: "#0e7490",
+      bg: "rgba(0,0,0,0.05)",
+      border: "rgba(0,0,0,0.05)",
     },
     {
       label: "Projeler",
       value: stats.projectCount.toString(),
       icon: FolderKanban,
-      color: "#10b981",
+      color: "#047857",
       bg: "rgba(16,185,129,0.1)",
       border: "rgba(16,185,129,0.2)",
     },
@@ -144,7 +144,7 @@ export default function AdminDashboard() {
       label: "Okunmamış Mesaj",
       value: stats.unreadMessages.toString(),
       icon: Mail,
-      color: "#f59e0b",
+      color: "#92400e",
       bg: "rgba(245,158,11,0.1)",
       border: "rgba(245,158,11,0.2)",
     },
@@ -152,7 +152,7 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="p-6 text-center text-slate-600">
+      <div className="p-6 text-center text-[#4b5563]">
         Yükleniyor...
       </div>
     );
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
           <h1 className="text-2xl font-bold" style={{ color: "#0f172a" }}>
             Dashboard
           </h1>
-          <p className="text-sm mt-1" style={{ color: "#64748b" }}>
+          <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
             Hoş geldiniz. İçeriklerinizi buradan yönetin.
           </p>
         </div>
@@ -207,7 +207,7 @@ export default function AdminDashboard() {
               <p className="text-3xl font-bold mb-1" style={{ color: "#0f172a" }}>
                 {stat.value}
               </p>
-              <p className="text-sm" style={{ color: "#64748b" }}>
+              <p className="text-sm" style={{ color: "#4b5563" }}>
                 {stat.label}
               </p>
             </div>
@@ -235,7 +235,7 @@ export default function AdminDashboard() {
             <Link
               href="/admin/blog"
               className="text-xs flex items-center gap-1 hover:opacity-80 transition-opacity"
-              style={{ color: "#a78bfa" }}
+              style={{ color: "#101010" }}
             >
               Tümünü gör <ArrowRight size={12} />
             </Link>
@@ -356,7 +356,7 @@ export default function AdminDashboard() {
               <Link
                 href="/admin/contact"
                 className="text-xs flex items-center gap-1 hover:opacity-80 transition-opacity"
-                style={{ color: "#a78bfa" }}
+                style={{ color: "#101010" }}
               >
                 Tümünü gör <ArrowRight size={12} />
               </Link>
@@ -379,20 +379,20 @@ export default function AdminDashboard() {
                       style={
                         msg.isRead
                           ? { background: "rgba(0,0,0,0.04)" }
-                          : { background: "rgba(6,182,212,0.1)", border: "1px solid rgba(6,182,212,0.2)" }
+                          : { background: "rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }
                       }
                     >
                       {msg.isRead ? (
                         <MailOpen size={14} style={{ color: "#475569" }} />
                       ) : (
-                        <Mail size={14} style={{ color: "#22d3ee" }} />
+                        <Mail size={14} style={{ color: "#0e7490" }} />
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <p
                           className="text-xs font-semibold truncate"
-                          style={{ color: msg.isRead ? "#9ca3af" : "#0f172a" }}
+                          style={{ color: msg.isRead ? "#5f6b7a" : "#101010" }}
                         >
                           {msg.fullName}
                         </p>
@@ -406,7 +406,7 @@ export default function AdminDashboard() {
                       <p className="text-xs mt-0.5 truncate" style={{ color: "#475569" }}>
                         {msg.subject}
                       </p>
-                      <p className="text-xs mt-0.5" style={{ color: "#cbd5e1" }}>
+                      <p className="text-xs mt-0.5" style={{ color: "#5f6b7a" }}>
                         {new Date(msg.createdAt).toLocaleDateString("tr-TR", {
                           day: "numeric",
                           month: "short",

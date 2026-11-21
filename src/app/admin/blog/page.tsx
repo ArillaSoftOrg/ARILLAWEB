@@ -37,13 +37,13 @@ function slugify(text: string): string {
 
 /* ─── Category Options ───────────────────────── */
 const CATEGORY_OPTIONS = [
-  { label: "QR Menü", color: "#7c3aed", bg: "rgba(124,58,237,0.12)", border: "rgba(124,58,237,0.25)" },
-  { label: "Yazılım", color: "#06b6d4", bg: "rgba(6,182,212,0.1)", border: "rgba(6,182,212,0.25)" },
-  { label: "Tasarım", color: "#10b981", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.25)" },
-  { label: "Yapay Zeka", color: "#f59e0b", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.25)" },
+  { label: "QR Menü", color: "#101010", bg: "rgba(199,243,107,0.45)", border: "rgba(199,243,107,0.45)" },
+  { label: "Yazılım", color: "#0e7490", bg: "rgba(0,0,0,0.05)", border: "rgba(0,0,0,0.05)" },
+  { label: "Tasarım", color: "#047857", bg: "rgba(16,185,129,0.1)", border: "rgba(16,185,129,0.25)" },
+  { label: "Yapay Zeka", color: "#92400e", bg: "rgba(245,158,11,0.1)", border: "rgba(245,158,11,0.25)" },
   { label: "SEO", color: "#ec4899", bg: "rgba(236,72,153,0.1)", border: "rgba(236,72,153,0.25)" },
-  { label: "Mobil", color: "#8b5cf6", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.25)" },
-  { label: "Genel", color: "#64748b", bg: "rgba(100,116,139,0.1)", border: "rgba(100,116,139,0.25)" },
+  { label: "Mobil", color: "#101010", bg: "rgba(139,92,246,0.1)", border: "rgba(139,92,246,0.25)" },
+  { label: "Genel", color: "#4b5563", bg: "rgba(100,116,139,0.1)", border: "rgba(100,116,139,0.25)" },
 ];
 
 /* ─── Post Display Type ──────────────────────── */
@@ -136,10 +136,10 @@ function PostModal({
   );
 
   const inputStyle: React.CSSProperties = {
-    background: "#08090d",
+    background: "#f7f7f7",
     border: "1px solid rgba(0,0,0,0.1)",
     borderRadius: 8,
-    color: "#f1f5f9",
+    color: "#101010",
     padding: "10px 14px",
     fontSize: 14,
     width: "100%",
@@ -147,21 +147,21 @@ function PostModal({
   };
 
   const errorBorder: React.CSSProperties = { borderColor: "rgba(248,113,113,0.55)" };
-  const errorText: React.CSSProperties = { color: "#f87171", fontSize: 11, marginTop: 5 };
+  const errorText: React.CSSProperties = { color: "#b91c1c", fontSize: 11, marginTop: 5 };
   const sectionLabel: React.CSSProperties = {
     display: "block",
     fontSize: 11,
     fontWeight: 700,
-    color: "#94a3b8",
+    color: "#5f6b7a",
     textTransform: "uppercase",
     letterSpacing: "0.06em",
     marginBottom: 10,
   };
   const btnSmall: React.CSSProperties = {
-    background: "rgba(255,255,255,0.05)",
+    background: "rgba(0,0,0,0.05)",
     border: "1px solid rgba(255,255,255,0.1)",
     borderRadius: 7,
-    color: "#94a3b8",
+    color: "#5f6b7a",
     fontSize: 12,
     fontWeight: 600,
     padding: "6px 12px",
@@ -276,8 +276,8 @@ function PostModal({
     return condition ? "pass" : "warn";
   }
   const checkIcon = (s: CheckStatus): { sym: string; color: string } => {
-    if (s === "pass") return { sym: "✓", color: "#34d399" };
-    if (s === "warn") return { sym: "·", color: "#fbbf24" };
+    if (s === "pass") return { sym: "✓", color: "#047857" };
+    if (s === "warn") return { sym: "·", color: "#92400e" };
     return { sym: "—", color: "#475569" };
   };
 
@@ -295,10 +295,10 @@ function PostModal({
   ];
 
   const blockMeta: Record<BlogSection["type"], { label: string; color: string }> = {
-    paragraph: { label: "¶", color: "#64748b" },
-    heading2:  { label: "H2", color: "#a78bfa" },
-    heading3:  { label: "H3", color: "#22d3ee" },
-    list:      { label: "≡", color: "#34d399" },
+    paragraph: { label: "¶", color: "#4b5563" },
+    heading2:  { label: "H2", color: "#101010" },
+    heading3:  { label: "H3", color: "#0e7490" },
+    list:      { label: "≡", color: "#047857" },
   };
 
   const secondaryChips = secondaryKeywordsRaw.split(",").map(s => s.trim()).filter(Boolean);
@@ -314,8 +314,8 @@ function PostModal({
     flex: 1,
     padding: "9px 10px",
     borderRadius: 8,
-    border: id === activeTab ? "1px solid rgba(124,58,237,0.42)" : "1px solid rgba(255,255,255,0.07)",
-    background: id === activeTab ? "rgba(124,58,237,0.18)" : "rgba(255,255,255,0.03)",
+    border: id === activeTab ? "1px solid rgba(199,243,107,0.45)" : "1px solid rgba(0,0,0,0.07)",
+    background: id === activeTab ? "rgba(199,243,107,0.45)" : "rgba(0,0,0,0.03)",
     color: id === activeTab ? "#ddd6fe" : "#64748b",
     fontSize: 12,
     fontWeight: 700,
@@ -326,7 +326,7 @@ function PostModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)" }}>
       <div
         className="w-full max-w-lg rounded-xl shadow-2xl flex flex-col max-h-[90vh]"
-        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
       >
         {/* Header */}
         <div
@@ -334,12 +334,12 @@ function PostModal({
           style={{ borderBottom: "1px solid rgba(0,0,0,0.05)" }}
         >
           <div className="flex items-center gap-2">
-            <FileText size={16} style={{ color: "#a78bfa" }} />
-            <h2 className="text-base font-semibold" style={{ color: "#f1f5f9" }}>
+            <FileText size={16} style={{ color: "#101010" }} />
+            <h2 className="text-base font-semibold" style={{ color: "#101010" }}>
               {mode === "new" ? "Yeni Blog Yazısı" : "Blog Yazısını Düzenle"}
             </h2>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/5 transition-colors" style={{ color: "#64748b" }}>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-black/5 transition-colors" style={{ color: "#4b5563" }}>
             <X size={18} />
           </button>
         </div>
@@ -347,7 +347,7 @@ function PostModal({
         {/* Body */}
         <div className="overflow-y-auto flex-1 px-6 py-5 space-y-4">
 
-          <div style={{ display: "flex", gap: 8, position: "sticky", top: -20, zIndex: 2, paddingBottom: 10, background: "#111219" }}>
+          <div style={{ display: "flex", gap: 8, position: "sticky", top: -20, zIndex: 2, paddingBottom: 10, background: "#ffffff" }}>
             {tabs.map((tab) => (
               <button key={tab.id} type="button" onClick={() => setActiveTab(tab.id)} style={tabButtonStyle(tab.id)}>
                 {tab.label}
@@ -360,11 +360,11 @@ function PostModal({
           {/* Emoji + Title */}
           <div className="flex gap-3">
             <div className="flex-shrink-0">
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Emoji</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Emoji</label>
               <input value={draft.emoji} onChange={set("emoji")} maxLength={2} style={{ ...inputStyle, width: 56, textAlign: "center", fontSize: 20 }} />
             </div>
             <div className="flex-1">
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Başlık *</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Başlık *</label>
               <input value={draft.title} onChange={handleTitleChange} placeholder="Blog yazısı başlığı..." style={{ ...inputStyle, ...(errors.title ? errorBorder : {}) }} />
               {errors.title && <p style={errorText}>{errors.title}</p>}
             </div>
@@ -372,7 +372,7 @@ function PostModal({
 
           {/* Slug */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
               Slug{mode === "new" && <span style={{ color: "#334155", fontWeight: 400 }}> (başlıktan otomatik)</span>}
             </label>
             <input
@@ -384,7 +384,7 @@ function PostModal({
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Açıklama *</label>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Açıklama *</label>
             <textarea value={draft.description} onChange={set("description")} placeholder="Kısa bir açıklama yazın..." rows={3} style={{ ...inputStyle, resize: "none", ...(errors.description ? errorBorder : {}) }} />
             {errors.description && <p style={errorText}>{errors.description}</p>}
           </div>
@@ -395,7 +395,7 @@ function PostModal({
           {activeTab === "content" && (
           <>
           {/* ── Content Blocks ─────────────────── */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+          <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 16 }}>
             <span style={sectionLabel}>İçerik Blokları</span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 12 }}>
               {(["paragraph", "heading2", "heading3", "list"] as BlogSection["type"][]).map((type) => {
@@ -414,7 +414,7 @@ function PostModal({
               {sections.map((section, idx) => {
                 const bm = blockMeta[section.type];
                 return (
-                  <div key={idx} style={{ background: "#08090d", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "10px 12px" }}>
+                  <div key={idx} style={{ background: "#f7f7f7", border: "1px solid rgba(0,0,0,0.06)", borderRadius: 10, padding: "10px 12px" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
                       <span style={{ fontSize: 11, fontWeight: 700, color: bm.color, background: `${bm.color}18`, border: `1px solid ${bm.color}40`, borderRadius: 5, padding: "2px 8px", flexShrink: 0 }}>
                         {bm.label}
@@ -422,7 +422,7 @@ function PostModal({
                       <div style={{ flex: 1 }} />
                       <button onClick={() => moveBlock(idx, "up")} disabled={idx === 0} style={{ ...iconBtn, opacity: idx === 0 ? 0.3 : 1 }} title="Yukarı">↑</button>
                       <button onClick={() => moveBlock(idx, "down")} disabled={idx === sections.length - 1} style={{ ...iconBtn, opacity: idx === sections.length - 1 ? 0.3 : 1 }} title="Aşağı">↓</button>
-                      <button onClick={() => removeBlock(idx)} style={{ ...iconBtn, color: "#f87171" }} title="Sil">×</button>
+                      <button onClick={() => removeBlock(idx)} style={{ ...iconBtn, color: "#b91c1c" }} title="Sil">×</button>
                     </div>
                     {section.type !== "list" ? (
                       <textarea
@@ -430,15 +430,15 @@ function PostModal({
                         onChange={(e) => updateBlockText(idx, e.target.value)}
                         placeholder={section.type === "paragraph" ? "Paragraf metni..." : section.type === "heading2" ? "H2 başlık..." : "H3 başlık..."}
                         rows={section.type === "paragraph" ? 3 : 2}
-                        style={{ ...inputStyle, resize: "vertical", background: "transparent", border: "1px solid rgba(255,255,255,0.06)", padding: "8px 10px", fontSize: section.type === "paragraph" ? 14 : 15, fontWeight: section.type === "paragraph" ? 400 : 600 }}
+                        style={{ ...inputStyle, resize: "vertical", background: "transparent", border: "1px solid rgba(0,0,0,0.06)", padding: "8px 10px", fontSize: section.type === "paragraph" ? 14 : 15, fontWeight: section.type === "paragraph" ? 400 : 600 }}
                       />
                     ) : (
                       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                         {(section.items ?? []).map((item, itemIdx) => (
                           <div key={itemIdx} style={{ display: "flex", gap: 6, alignItems: "center" }}>
-                            <span style={{ color: "#34d399", fontSize: 12, flexShrink: 0 }}>•</span>
-                            <input value={item} onChange={(e) => updateListItem(idx, itemIdx, e.target.value)} placeholder="Liste öğesi..." style={{ ...inputStyle, flex: 1, background: "transparent", border: "1px solid rgba(255,255,255,0.06)", padding: "7px 10px" }} />
-                            <button onClick={() => removeListItem(idx, itemIdx)} style={{ ...iconBtn, color: "#f87171", flexShrink: 0 }} title="Satırı sil">×</button>
+                            <span style={{ color: "#047857", fontSize: 12, flexShrink: 0 }}>•</span>
+                            <input value={item} onChange={(e) => updateListItem(idx, itemIdx, e.target.value)} placeholder="Liste öğesi..." style={{ ...inputStyle, flex: 1, background: "transparent", border: "1px solid rgba(0,0,0,0.06)", padding: "7px 10px" }} />
+                            <button onClick={() => removeListItem(idx, itemIdx)} style={{ ...iconBtn, color: "#b91c1c", flexShrink: 0 }} title="Satırı sil">×</button>
                           </div>
                         ))}
                         <button onClick={() => addListItem(idx)} style={{ ...btnSmall, fontSize: 11, alignSelf: "flex-start", marginTop: 2 }}>+ Satır Ekle</button>
@@ -456,8 +456,8 @@ function PostModal({
           {activeTab === "media" && (
           <>
           {/* Media Gallery */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Medya Galerisi</label>
+          <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 16 }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Medya Galerisi</label>
             <CloudinaryGalleryUpload
               value={draft.mediaItems}
               mediaMode="media"
@@ -479,21 +479,21 @@ function PostModal({
           {/* Category + automatic read time */}
           <div className="flex gap-3">
             <div className="flex-1">
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Kategori</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Kategori</label>
               <select value={draft.category} onChange={set("category")} style={inputStyle}>
                 {CATEGORY_OPTIONS.map((c) => <option key={c.label} value={c.label}>{c.label}</option>)}
               </select>
             </div>
             <div style={{ width: 150 }}>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Okuma Süresi</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Okuma Süresi</label>
               <div
                 style={{
                   ...inputStyle,
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  color: "#94a3b8",
-                  background: "rgba(255,255,255,0.03)",
+                  color: "#5f6b7a",
+                  background: "rgba(0,0,0,0.03)",
                 }}
                 aria-live="polite"
               >
@@ -504,7 +504,7 @@ function PostModal({
           </div>
 
           <div>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Yayın Tarihi</label>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Yayın Tarihi</label>
             <input type="date" value={draft.publishDate} onChange={set("publishDate")} style={inputStyle} />
           </div>
 
@@ -524,48 +524,48 @@ function PostModal({
           {activeTab === "seo" && (
           <>
           {/* ── SEO ──────────────────────────── */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
+          <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 16 }}>
             <span style={sectionLabel}>SEO</span>
 
             <div style={{ marginBottom: 12 }}>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Odak Anahtar Kelime</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Odak Anahtar Kelime</label>
               <input value={focusKeyword} onChange={(e) => setFocusKeyword(e.target.value)} placeholder="örn. GitHub Copilot app" style={inputStyle} />
             </div>
 
             <div style={{ marginBottom: 12 }}>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>
                 İkincil Anahtar Kelimeler <span style={{ color: "#334155", fontWeight: 400 }}>(virgülle ayırın)</span>
               </label>
               <input value={secondaryKeywordsRaw} onChange={(e) => setSecondaryKeywordsRaw(e.target.value)} placeholder="örn. AI agent, agentic development, yapay zeka" style={inputStyle} />
               {secondaryChips.length > 0 && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 7 }}>
                   {secondaryChips.map((chip, i) => (
-                    <span key={i} style={{ fontSize: 11, padding: "2px 8px", borderRadius: 100, background: "rgba(100,116,139,0.12)", color: "#94a3b8", border: "1px solid rgba(100,116,139,0.2)" }}>{chip}</span>
+                    <span key={i} style={{ fontSize: 11, padding: "2px 8px", borderRadius: 100, background: "rgba(100,116,139,0.12)", color: "#5f6b7a", border: "1px solid rgba(100,116,139,0.2)" }}>{chip}</span>
                   ))}
                 </div>
               )}
             </div>
 
             <div style={{ marginBottom: 12 }}>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>SEO Başlığı</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>SEO Başlığı</label>
               <input value={seoTitle} onChange={(e) => setSeoTitle(e.target.value)} placeholder="Varsayılan: yazı başlığı" style={inputStyle} />
-              <p style={{ fontSize: 11, marginTop: 5, color: seoTitle.length > 60 ? "#fbbf24" : "#475569" }}>
+              <p style={{ fontSize: 11, marginTop: 5, color: seoTitle.length > 60 ? "#b45309" : "#475569" }}>
                 {seoTitle.length}/60{seoTitle.length > 60 ? " — kısaltmayı düşünün" : ""}
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>SEO Açıklaması</label>
+              <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>SEO Açıklaması</label>
               <textarea value={seoDescription} onChange={(e) => setSeoDescription(e.target.value)} placeholder="Varsayılan: kısa açıklama" rows={3} style={{ ...inputStyle, resize: "none" }} />
-              <p style={{ fontSize: 11, marginTop: 5, color: seoDescription.length > 160 ? "#fbbf24" : "#475569" }}>
+              <p style={{ fontSize: 11, marginTop: 5, color: seoDescription.length > 160 ? "#b45309" : "#475569" }}>
                 {seoDescription.length}/160{seoDescription.length > 160 ? " — kısaltmayı düşünün" : ""}
               </p>
             </div>
           </div>
 
           {/* ── SEO Guidance ─────────────────── */}
-          <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 10, padding: "12px 14px" }}>
-            <p style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>SEO Kontrol</p>
+          <div style={{ background: "rgba(0,0,0,0.02)", border: "1px solid rgba(0,0,0,0.06)", borderRadius: 10, padding: "12px 14px" }}>
+            <p style={{ fontSize: 11, fontWeight: 700, color: "#5f6b7a", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: 2 }}>SEO Kontrol</p>
             <p style={{ fontSize: 11, color: "#334155", marginBottom: 10 }}>Zorunlu değil — yol gösterici ipuçları.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
               {seoChecks.map((c, i) => {
@@ -573,7 +573,7 @@ function PostModal({
                 return (
                   <div key={i} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 13, color: ic.color, width: 14, flexShrink: 0, fontWeight: 700 }}>{ic.sym}</span>
-                    <span style={{ fontSize: 12, color: c.status === "pass" ? "#cbd5e1" : "#64748b" }}>{c.label}</span>
+                    <span style={{ fontSize: 12, color: c.status === "pass" ? "#3d3d3a" : "#4b5563" }}>{c.label}</span>
                   </div>
                 );
               })}
@@ -586,15 +586,15 @@ function PostModal({
           {activeTab === "basic" && (
           <>
           {/* Status toggle */}
-          <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 16 }}>
-            <label className="block text-xs font-medium mb-1.5" style={{ color: "#64748b" }}>Durum</label>
+          <div style={{ borderTop: "1px solid rgba(0,0,0,0.06)", paddingTop: 16 }}>
+            <label className="block text-xs font-medium mb-1.5" style={{ color: "#4b5563" }}>Durum</label>
             <div className="flex gap-2">
               <button type="button" onClick={() => setDraft((prev) => ({ ...prev, published: true }))} className="flex-1 py-2 text-xs rounded-lg transition-all"
-                style={draft.published ? { background: "rgba(16,185,129,0.15)", color: "#34d399", border: "1px solid rgba(16,185,129,0.35)" } : { background: "rgba(255,255,255,0.03)", color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }}>
+                style={draft.published ? { background: "rgba(16,185,129,0.15)", color: "#047857", border: "1px solid rgba(16,185,129,0.35)" } : { background: "rgba(0,0,0,0.03)", color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }}>
                 Yayında
               </button>
               <button type="button" onClick={() => setDraft((prev) => ({ ...prev, published: false }))} className="flex-1 py-2 text-xs rounded-lg transition-all"
-                style={!draft.published ? { background: "rgba(245,158,11,0.15)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.35)" } : { background: "rgba(255,255,255,0.03)", color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }}>
+                style={!draft.published ? { background: "rgba(245,158,11,0.15)", color: "#92400e", border: "1px solid rgba(245,158,11,0.35)" } : { background: "rgba(0,0,0,0.03)", color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }}>
                 Taslak
               </button>
             </div>
@@ -605,7 +605,7 @@ function PostModal({
         </div>
         {/* Footer */}
         <div className="flex items-center justify-end gap-3 px-6 py-4 flex-shrink-0" style={{ borderTop: "1px solid rgba(0,0,0,0.05)" }}>
-          <button onClick={onClose} className="px-4 py-2 text-sm rounded-lg transition-colors hover:bg-white/5" style={{ color: "#64748b" }}>İptal</button>
+          <button onClick={onClose} className="px-4 py-2 text-sm rounded-lg transition-colors hover:bg-black/5" style={{ color: "#4b5563" }}>İptal</button>
           <button
             onClick={() => {
               if (validate()) {
@@ -620,7 +620,7 @@ function PostModal({
               }
             }}
             className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all hover:opacity-90"
-            style={{ background: "linear-gradient(135deg, #7c3aed, #06b6d4)", color: "#fff" }}
+            style={{ background: "#101010", color: "#fff" }}
           >
             <Save size={14} />
             {mode === "new" ? "Yayınla" : "Kaydet"}
@@ -645,32 +645,32 @@ function DeleteDialog({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: "rgba(0,0,0,0.7)" }}>
       <div
         className="w-full max-w-sm rounded-xl p-6"
-        style={{ background: "#111219", border: "1px solid rgba(0,0,0,0.1)" }}
+        style={{ background: "#ffffff", border: "1px solid rgba(0,0,0,0.1)" }}
       >
         <div
           className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
           style={{ background: "rgba(239,68,68,0.1)" }}
         >
-          <Trash2 size={20} style={{ color: "#ef4444" }} />
+          <Trash2 size={20} style={{ color: "#b91c1c" }} />
         </div>
-        <h3 className="text-base font-semibold mb-2" style={{ color: "#f1f5f9" }}>
+        <h3 className="text-base font-semibold mb-2" style={{ color: "#101010" }}>
           Blog Yazısını Sil
         </h3>
-        <p className="text-sm mb-6" style={{ color: "#64748b" }}>
-          <span style={{ color: "#94a3b8" }}>&quot;{title}&quot;</span> yazısını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
+        <p className="text-sm mb-6" style={{ color: "#4b5563" }}>
+          <span style={{ color: "#5f6b7a" }}>&quot;{title}&quot;</span> yazısını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
         </p>
         <div className="flex gap-3">
           <button
             onClick={onCancel}
-            className="flex-1 py-2 text-sm rounded-lg transition-colors hover:bg-white/5"
-            style={{ color: "#64748b", border: "1px solid rgba(255,255,255,0.08)" }}
+            className="flex-1 py-2 text-sm rounded-lg transition-colors hover:bg-black/5"
+            style={{ color: "#4b5563", border: "1px solid rgba(0,0,0,0.08)" }}
           >
             İptal
           </button>
           <button
             onClick={onConfirm}
             className="flex-1 py-2 text-sm font-semibold rounded-lg transition-all hover:opacity-90"
-            style={{ background: "#ef4444", color: "#fff" }}
+            style={{ background: "#dc2626", color: "#fff" }}
           >
             Sil
           </button>
@@ -821,9 +821,9 @@ export default function AdminBlogPage() {
           style={{
             background:
               toast.type === "success"
-                ? "rgba(16,185,129,0.15)"
-                : "rgba(239,68,68,0.15)",
-            color: toast.type === "success" ? "#34d399" : "#f87171",
+                ? "#ecfdf5"
+                : "#fef2f2",
+            color: toast.type === "success" ? "#047857" : "#b91c1c",
             border:
               toast.type === "success"
                 ? "1px solid rgba(16,185,129,0.3)"
@@ -856,10 +856,10 @@ export default function AdminBlogPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: "#f1f5f9" }}>
+          <h1 className="text-2xl font-bold" style={{ color: "#101010" }}>
             Blog Yönetimi
           </h1>
-          <p className="text-sm mt-1" style={{ color: "#64748b" }}>
+          <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
             {posts.length} yazı &middot; {filtered.length} gösteriliyor
             {isPending && " · Kaydediliyor..."}
           </p>
@@ -869,7 +869,7 @@ export default function AdminBlogPage() {
           disabled={isPending}
           className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg transition-all hover:opacity-90 self-start sm:self-auto disabled:opacity-50"
           style={{
-            background: "linear-gradient(135deg, #7c3aed, #06b6d4)",
+            background: "#101010",
             color: "#fff",
           }}
         >
@@ -882,7 +882,7 @@ export default function AdminBlogPage() {
       <div
         className="flex flex-col sm:flex-row gap-3 p-4 rounded-xl"
         style={{
-          background: "#111219",
+          background: "#ffffff",
           border: "1px solid rgba(0,0,0,0.05)",
         }}
       >
@@ -898,9 +898,9 @@ export default function AdminBlogPage() {
             placeholder="Başlık, açıklama veya kategori ara..."
             className="w-full pl-9 pr-4 py-2 text-sm rounded-lg"
             style={{
-              background: "#08090d",
-              border: "1px solid rgba(255,255,255,0.08)",
-              color: "#f1f5f9",
+              background: "#f7f7f7",
+              border: "1px solid rgba(0,0,0,0.08)",
+              color: "#101010",
               outline: "none",
             }}
           />
@@ -916,13 +916,13 @@ export default function AdminBlogPage() {
               style={
                 filterCat === cat
                   ? {
-                    background: "linear-gradient(135deg, rgba(124,58,237,0.25), rgba(6,182,212,0.15))",
-                    color: "#a78bfa",
-                    border: "1px solid rgba(124,58,237,0.3)",
+                    background: "rgba(199,243,107,0.45)",
+                    color: "#101010",
+                    border: "1px solid rgba(199,243,107,0.45)",
                   }
                   : {
-                    background: "rgba(255,255,255,0.03)",
-                    color: "#64748b",
+                    background: "rgba(0,0,0,0.03)",
+                    color: "#4b5563",
                     border: "1px solid rgba(0,0,0,0.05)",
                   }
               }
@@ -938,7 +938,7 @@ export default function AdminBlogPage() {
         <div
           className="flex flex-col items-center justify-center py-20 rounded-xl"
           style={{
-            background: "#111219",
+            background: "#ffffff",
             border: "1px solid rgba(0,0,0,0.05)",
           }}
         >
@@ -959,7 +959,7 @@ export default function AdminBlogPage() {
         <div
           className="rounded-xl overflow-hidden"
           style={{
-            background: "#111219",
+            background: "#ffffff",
             border: "1px solid rgba(0,0,0,0.05)",
           }}
         >
@@ -969,7 +969,7 @@ export default function AdminBlogPage() {
             style={{
               color: "#475569",
               borderBottom: "1px solid rgba(0,0,0,0.05)",
-              background: "rgba(255,255,255,0.02)",
+              background: "rgba(0,0,0,0.02)",
             }}
           >
             <span />
@@ -996,7 +996,7 @@ export default function AdminBlogPage() {
 
                 {/* Title + desc */}
                 <div className="min-w-0">
-                  <p className="text-sm font-medium leading-snug" style={{ color: "#f1f5f9" }}>
+                  <p className="text-sm font-medium leading-snug" style={{ color: "#101010" }}>
                     {post.title}
                   </p>
                   <p className="text-xs mt-0.5 line-clamp-1" style={{ color: "#475569" }}>
@@ -1017,8 +1017,8 @@ export default function AdminBlogPage() {
                       className="text-xs px-2 py-0.5 rounded-full"
                       style={
                         post.published
-                          ? { background: "rgba(16,185,129,0.12)", color: "#34d399", border: "1px solid rgba(16,185,129,0.3)" }
-                          : { background: "rgba(245,158,11,0.12)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.3)" }
+                          ? { background: "rgba(16,185,129,0.12)", color: "#047857", border: "1px solid rgba(16,185,129,0.3)" }
+                          : { background: "rgba(245,158,11,0.12)", color: "#92400e", border: "1px solid rgba(245,158,11,0.3)" }
                       }
                     >
                       {post.published ? "Yayında" : "Taslak"}
@@ -1046,8 +1046,8 @@ export default function AdminBlogPage() {
                   className="hidden sm:inline-block text-xs px-2.5 py-1 rounded-full whitespace-nowrap"
                   style={
                     post.published
-                      ? { background: "rgba(16,185,129,0.12)", color: "#34d399", border: "1px solid rgba(16,185,129,0.3)" }
-                      : { background: "rgba(245,158,11,0.12)", color: "#fbbf24", border: "1px solid rgba(245,158,11,0.3)" }
+                      ? { background: "rgba(16,185,129,0.12)", color: "#047857", border: "1px solid rgba(16,185,129,0.3)" }
+                      : { background: "rgba(245,158,11,0.12)", color: "#92400e", border: "1px solid rgba(245,158,11,0.3)" }
                   }
                 >
                   {post.published ? "Yayında" : "Taslak"}
@@ -1068,9 +1068,9 @@ export default function AdminBlogPage() {
                     disabled={isPending}
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all hover:opacity-90 disabled:opacity-50"
                     style={{
-                      background: "rgba(124,58,237,0.12)",
-                      color: "#a78bfa",
-                      border: "1px solid rgba(124,58,237,0.2)",
+                      background: "rgba(199,243,107,0.45)",
+                      color: "#101010",
+                      border: "1px solid rgba(199,243,107,0.45)",
                     }}
                   >
                     <Pencil size={12} />
@@ -1082,7 +1082,7 @@ export default function AdminBlogPage() {
                     className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all hover:opacity-90 disabled:opacity-50"
                     style={{
                       background: "rgba(239,68,68,0.1)",
-                      color: "#f87171",
+                      color: "#b91c1c",
                       border: "1px solid rgba(239,68,68,0.2)",
                     }}
                   >
