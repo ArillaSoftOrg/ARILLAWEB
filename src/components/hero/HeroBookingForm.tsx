@@ -7,6 +7,7 @@ import { AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { getServiceLabel, SERVICE_SLUGS } from '@/lib/services';
 import { getTodayDateStr, type DayStatus, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
+import '@/lib/home-fonts';
 
 interface HeroBookingFormProps {
   defaultService?: string;
@@ -250,15 +251,16 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
   const cardBg = isDark ? 'rgba(255,255,255,0.04)' : '#fff';
   const cardBorder = isDark ? '1px solid rgba(255,255,255,0.08)' : 'none';
   const borderTop = '3px solid #C7F36B';
-  const labelColor = isDark ? '#cbd5e1' : '#475569';
-  const inputBg = isDark ? 'rgba(255,255,255,0.06)' : '#f8fafc';
-  const inputBorder = isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0';
-  const inputColor = isDark ? '#f8fafc' : '#0f172a';
+  const labelColor = isDark ? '#D4D3CE' : '#60605C';
+  const inputBg = isDark ? 'rgba(255,255,255,0.06)' : '#F7F7F7';
+  const inputBorder = isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #E8E7E3';
+  const inputColor = isDark ? '#F7F7F7' : '#101010';
   const buttonGradient = '#C7F36B';
   const errorColor = isDark ? '#fca5a5' : '#ef4444';
 
   return (
     <form
+      className="font-home-sans"
       onSubmit={handleSubmit}
       style={{
         background: cardBg,
@@ -374,14 +376,14 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
             // Determine styling based on day status
             if (isOverflow) {
               cellOpacity = dayStatus === 'past' ? 0.2 : 0.45;
-              cellColor = isDark ? 'rgba(255,255,255,0.35)' : '#94a3b8';
+              cellColor = isDark ? 'rgba(255,255,255,0.35)' : '#858580';
               cellCursor = isClickable ? 'pointer' : 'not-allowed';
             } else if (dayStatus === 'past') {
               cellOpacity = 0.3;
               cellCursor = 'not-allowed';
-              cellColor = isDark ? 'rgba(255,255,255,0.3)' : '#cbd5e1';
+              cellColor = isDark ? 'rgba(255,255,255,0.3)' : '#D4D3CE';
             } else if (dayStatus === 'closed') {
-              cellColor = isDark ? 'rgba(255,255,255,0.4)' : '#94a3b8';
+              cellColor = isDark ? 'rgba(255,255,255,0.4)' : '#858580';
               cellOpacity = 0.5;
               cellCursor = 'not-allowed';
               cellTitle = 'Kapalı';
@@ -393,7 +395,7 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
               cellBorder = isDark ? '1px solid rgba(248,113,113,0.28)' : '1px solid rgba(185,28,28,0.18)';
               cellTitle = 'Dolu';
             } else if (dayStatus === 'blocked') {
-              cellColor = isDark ? 'rgba(255,255,255,0.42)' : '#94a3b8';
+              cellColor = isDark ? 'rgba(255,255,255,0.42)' : '#858580';
               cellOpacity = 0.55;
               cellCursor = 'not-allowed';
               cellBg = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(148,163,184,0.08)';
@@ -406,10 +408,10 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
               cellBg = isDark ? 'rgba(199,243,107,0.08)' : 'rgba(199,243,107,0.05)';
               cellTitle = 'Bugün için kalan saat yok';
             } else if (dayStatus === 'loading' || dayStatus === 'unknown') {
-              cellColor = isDark ? 'rgba(255,255,255,0.58)' : '#64748b';
+              cellColor = isDark ? 'rgba(255,255,255,0.58)' : '#60605C';
               cellOpacity = 0.75;
               cellCursor = 'not-allowed';
-              cellBg = isDark ? 'rgba(255,255,255,0.04)' : '#f8fafc';
+              cellBg = isDark ? 'rgba(255,255,255,0.04)' : '#F7F7F7';
             }
 
             if (isToday && !isSelected && dayStatus !== 'past') {
@@ -444,7 +446,7 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
                   width: 'clamp(28px, 7vw, 32px)',
                   height: 'clamp(28px, 7vw, 32px)',
                   borderRadius: '50%',
-                  border: cellBorder || (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0'),
+                  border: cellBorder || (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #E8E7E3'),
                   background: cellBg,
                   color: cellColor,
                   fontSize: 'clamp(10px, 2vw, 12px)',
@@ -506,13 +508,13 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
 
                 let slotBg = inputBg;
                 let slotColor = inputColor;
-                let slotBorder = isDark ? 'rgba(255,255,255,0.1)' : '#e2e8f0';
+                let slotBorder = isDark ? 'rgba(255,255,255,0.1)' : '#E8E7E3';
                 let slotOpacity = 1;
                 let slotTextDecoration = 'none';
                 let slotTitle = '';
 
                 if (isPastSlot) {
-                  slotColor = isDark ? 'rgba(255,255,255,0.34)' : '#94a3b8';
+                  slotColor = isDark ? 'rgba(255,255,255,0.34)' : '#858580';
                   slotOpacity = 0.55;
                   slotTitle = 'Geçmiş saat';
                 } else if (isBookedSlot) {
@@ -523,7 +525,7 @@ export default function HeroBookingForm({ defaultService, theme = 'light' }: Her
                   slotTitle = 'Dolu';
                 } else if (isBlockedSlot) {
                   slotBg = isDark ? 'rgba(148,163,184,0.08)' : 'rgba(148,163,184,0.08)';
-                  slotColor = isDark ? 'rgba(255,255,255,0.42)' : '#94a3b8';
+                  slotColor = isDark ? 'rgba(255,255,255,0.42)' : '#858580';
                   slotOpacity = 0.75;
                   slotTextDecoration = 'line-through';
                   slotTitle = 'Bloke';

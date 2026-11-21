@@ -7,6 +7,7 @@ import FeatureGrid from '@/components/sections/FeatureGrid';
 import HowItWorks from '@/components/sections/HowItWorks';
 import FAQSection from '@/components/sections/FAQSection';
 import ProductCTASection from '@/components/sections/ProductCTASection';
+import '@/lib/home-fonts';
 import {
   Calendar,
   Clock,
@@ -140,7 +141,7 @@ const relatedProducts = [
 
 export default function RandevuSistemiClient() {
   return (
-    <div style={{ background: '#ffffff', minHeight: '100dvh', color: '#0f172a', overflowX: 'hidden' }}>
+    <div className="font-home-sans" style={{ background: '#ffffff', minHeight: '100dvh', color: '#101010', overflowX: 'hidden' }}>
       {/* Hero Section */}
       <ProductHero
         badge="Randevu Yönetimi"
@@ -196,13 +197,13 @@ export default function RandevuSistemiClient() {
               style={{
                 fontSize: '30px',
                 fontWeight: 700,
-                color: '#0f172a',
+                color: '#101010',
                 marginBottom: '12px',
               }}
             >
               Sektörünüze Özel Randevu Sistemi
             </h2>
-            <p style={{ fontSize: '15px', color: '#64748b' }}>
+            <p style={{ fontSize: '15px', color: '#60605C' }}>
               Genel randevu sisteminin yanı sıra sektörünüze özel çözümlerimizi inceleyin.
             </p>
           </div>
@@ -242,13 +243,13 @@ export default function RandevuSistemiClient() {
                   style={{
                     fontSize: '16px',
                     fontWeight: 600,
-                    color: '#0f172a',
+                    color: '#101010',
                     marginBottom: '8px',
                   }}
                 >
                   {product.title}
                 </h3>
-                <p style={{ fontSize: '14px', color: '#64748b', marginBottom: '16px' }}>
+                <p style={{ fontSize: '14px', color: '#60605C', marginBottom: '16px' }}>
                   {product.description}
                 </p>
                 <span

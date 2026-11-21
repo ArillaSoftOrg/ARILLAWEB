@@ -9,6 +9,7 @@ import FeatureGrid from '@/components/sections/FeatureGrid';
 import HowItWorks from '@/components/sections/HowItWorks';
 import FAQSection from '@/components/sections/FAQSection';
 import ProductCTASection from '@/components/sections/ProductCTASection';
+import '@/lib/home-fonts';
 import {
   Calendar,
   Clock,
@@ -103,7 +104,7 @@ function ProblemSection() {
             style={{
               fontSize: 'clamp(24px, 5vw, 48px)',
               fontWeight: 800,
-              color: '#0f172a',
+              color: '#101010',
               letterSpacing: '-1px',
               lineHeight: 1.15,
               margin: '0 0 16px 0',
@@ -115,7 +116,7 @@ function ProblemSection() {
           <p
             style={{
               fontSize: 'clamp(15px, 2.5vw, 17px)',
-              color: '#64748b',
+              color: '#60605C',
               maxWidth: '520px',
               margin: '0 auto',
               lineHeight: 1.7,
@@ -141,8 +142,8 @@ function ProblemSection() {
                 className="p-5 sm:p-7"
                 style={{
                   borderRadius: '16px',
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  background: '#F7F7F7',
+                  border: '1px solid #E8E7E3',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
@@ -174,7 +175,7 @@ function ProblemSection() {
                     style={{
                       fontSize: '14px',
                       fontWeight: 700,
-                      color: '#0f172a',
+                      color: '#101010',
                       marginBottom: '8px',
                       letterSpacing: '-0.3px',
                     }}
@@ -184,7 +185,7 @@ function ProblemSection() {
                   <p
                     style={{
                       fontSize: '13px',
-                      color: '#64748b',
+                      color: '#60605C',
                       lineHeight: 1.6,
                       margin: 0,
                     }}
@@ -265,7 +266,7 @@ function TargetUsersSection() {
             style={{
               fontSize: 'clamp(24px, 5vw, 48px)',
               fontWeight: 800,
-              color: '#0f172a',
+              color: '#101010',
               letterSpacing: '-1px',
               lineHeight: 1.15,
               margin: '0 0 16px 0',
@@ -277,7 +278,7 @@ function TargetUsersSection() {
           <p
             style={{
               fontSize: 'clamp(15px, 2.5vw, 17px)',
-              color: '#64748b',
+              color: '#60605C',
               maxWidth: '520px',
               margin: '0 auto',
               lineHeight: 1.7,
@@ -303,8 +304,8 @@ function TargetUsersSection() {
                 className="p-5 sm:p-7"
                 style={{
                   borderRadius: '16px',
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
+                  background: '#F7F7F7',
+                  border: '1px solid #E8E7E3',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
@@ -336,7 +337,7 @@ function TargetUsersSection() {
                     style={{
                       fontSize: '16px',
                       fontWeight: 700,
-                      color: '#0f172a',
+                      color: '#101010',
                       marginBottom: '8px',
                       letterSpacing: '-0.3px',
                     }}
@@ -346,7 +347,7 @@ function TargetUsersSection() {
                   <p
                     style={{
                       fontSize: '14px',
-                      color: '#64748b',
+                      color: '#60605C',
                       lineHeight: 1.7,
                       margin: 0,
                     }}
@@ -464,7 +465,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
   ];
 
   return (
-    <div style={{ background: '#ffffff', minHeight: '100dvh', color: '#0f172a', overflowX: 'hidden' }}>
+    <div className="font-home-sans" style={{ background: '#ffffff', minHeight: '100dvh', color: '#101010', overflowX: 'hidden' }}>
       {/* Hero Section */}
       <ProductHero
         badge="Güzellik & Wellness İşletmeleri İçin"
@@ -514,7 +515,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         style={{
           paddingTop: '60px',
           paddingBottom: '60px',
-          background: '#f8fafc',
+          background: '#F7F7F7',
         }}
       >
         <div className="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-14">
@@ -538,7 +539,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
               style={{
                 fontSize: '24px',
                 fontWeight: 600,
-                color: '#0f172a',
+                color: '#101010',
                 margin: 0,
               }}
             >
