@@ -59,7 +59,8 @@ export default function BusinessSystems() {
         </AnimatedSection>
 
         {/* Desktop: central system core with 6 modules connected by lines */}
-        <div ref={diagramRef} className="relative mx-auto hidden aspect-[600/480] max-w-[680px] lg:block">
+        <div className="hidden lg:grid lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)] lg:items-center lg:justify-center lg:gap-14">
+        <div ref={diagramRef} className="relative aspect-[600/480] w-full">
           <svg
             viewBox="0 0 600 480"
             preserveAspectRatio="none"
@@ -148,9 +149,9 @@ export default function BusinessSystems() {
           })}
         </div>
 
-        {/* Compact detail area — reflects the active module regardless of
-            interaction (hover preview or click commit). */}
-        <div className="mx-auto mt-8 hidden max-w-xl text-center lg:block">
+        {/* Detail area, to the right of the diagram on desktop — reflects the
+            active module regardless of interaction (hover preview or click commit). */}
+        <div className="max-w-md text-left">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCapability?.id}
@@ -159,7 +160,7 @@ export default function BusinessSystems() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: DURATION.product, ease: EASE_PREMIUM }}
             >
-              <h3 className="font-home-sans text-lg font-semibold text-home-text-inverse">
+              <h3 className="font-home-sans text-2xl font-semibold text-home-text-inverse">
                 {activeCapability?.title}
               </h3>
               <p className="font-home-sans mt-2 text-[15px] leading-6 text-home-text-inverse-secondary">
@@ -167,6 +168,7 @@ export default function BusinessSystems() {
               </p>
             </motion.div>
           </AnimatePresence>
+        </div>
         </div>
 
         {/* Mobile / tablet: compact core banner + accordion module list */}

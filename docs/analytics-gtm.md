@@ -1,7 +1,7 @@
 # Analytics: GTM, GA4 ve Consent Mode kurulumu
 
 - GTM container: `GTM-PFSJXTZK`
-- GA4 ölçüm kimliği: `G-NM6EZ5Z2CZ`
+- GA4 ölçüm kimliği: `G-WMPCDGT4TL` (önceki kimlik `G-NM6EZ5Z2CZ`, geçiş döneminde `ga-disable` korumasında tutulur)
 - Kod: `src/lib/analytics/gtm.ts`, `src/components/cookie/ConsentedScripts.tsx`
 - Testler: `npm run test:analytics` (birim), `npm run test:analytics:e2e` (izole gerçek tarayıcı, önce `npm run build`)
 
@@ -14,11 +14,18 @@
 | Sonradan analytics izni (GTM zaten yüklü) | `consent update`, ardından tam bir kez `cookie_consent_update` olayı |
 | Sonradan marketing izni | `consent update`, ardından tam bir kez `marketing_consent_granted` olayı |
 | İzin geri çekme | `consent update (denied)`, eşleşen çerezler silinir, sayfa yenilenir |
-| Yalnızca marketing izni | GTM yüklenir, analytics denied, `ga-disable-G-NM6EZ5Z2CZ = true` |
+| Yalnızca marketing izni | GTM yüklenir, analytics denied, `ga-disable-G-WMPCDGT4TL = true` ve `ga-disable-G-NM6EZ5Z2CZ = true` |
 | App Router geçişi | İlk görüntülemeden sonraki her rota değişimi için tam bir `virtual_page_view` |
 | Preview, localhost, dev | Hiçbir şey çalışmaz (yalnızca `arillasoft.com` ve `www.arillasoft.com`, `NODE_ENV=production`) |
 
 Not: `PageTransition` (`key={pathname}`) her rota değişiminde public layout'u yeniden monte eder. Bu yüzden GTM durumu, izin durumu ve son rota `window` üzerinde tutulur, React durumunda değil.
+
+## GA4 kimliği geçişi (`G-NM6EZ5Z2CZ` → `G-WMPCDGT4TL`)
+
+- Kodda `GA4_ID` yeni kimliktir. `ga-disable-<ID>` bayrağı **hem yeni hem eski** kimlik için birlikte ayarlanır (`GA4_FLAG_IDS`). Analytics izni yoksa (ör. yalnızca marketing izni) ya da geri çekilmişse her ikisi de `true` olur. Böylece container'da hangi kimliğin kullanıldığından bağımsız olarak ölçüm engellenir.
+- GA4 etiketi GTM container'ındadır: Google etiketi ve olay etiketlerindeki ölçüm kimliğini GTM panelinden `G-WMPCDGT4TL` yapıp yayınlayın. Kod yalnızca izin güvenliğini sağlar, ölçüm kimliğini container belirler.
+- Eski kimliği `LEGACY_GA4_IDS` listesinden **yalnızca** container yayınlanıp hiçbir etiket eski kimliği kullanmadığı doğrulandıktan sonra kaldırın.
+- Doğrulama: Tag Assistant'ta yalnızca marketing izniyle GA4 hit'i gitmediğini, analytics izniyle yalnızca `G-WMPCDGT4TL`'e gittiğini kontrol edin.
 
 ## Tek page_view stratejisi
 
@@ -34,12 +41,12 @@ Not: `PageTransition` (`key={pathname}`) her rota değişiminde public layout'u 
    - `cookie_consent_update`
    - `virtual_page_view`
    - History Change tetikleyicisi **oluşturmayın**.
-3. **Google etiketi** (`G-NM6EZ5Z2CZ`, var olan):
+3. **Google etiketi** (`G-WMPCDGT4TL`):
    - Tetikleyiciler: `Initialization - All Pages` **ve** `cookie_consent_update`.
    - Ek izin: `analytics_storage` (kalsın, aşağıdaki nota bakın).
    - `send_page_view` ayarını değiştirmeyin (varsayılan açık kalsın, ilk görüntüleme bundan gelir).
 4. **Yeni GA4 olay etiketi** `GA4 - page_view (SPA)`:
-   - Olay adı `page_view`, ölçüm kimliği `G-NM6EZ5Z2CZ` (veya Google etiketi ayarı).
+   - Olay adı `page_view`, ölçüm kimliği `G-WMPCDGT4TL` (veya Google etiketi ayarı).
    - Olay parametreleri: `page_location` = `{{DLV page_location}}`, `page_referrer` = `{{DLV page_referrer}}`, `page_title` = `{{DLV page_title}}`.
    - Tetikleyici: `virtual_page_view`. Ek izin: `analytics_storage`.
 5. **GA4 yönetim paneli:** Veri akışı > Gelişmiş ölçüm > Sayfa görüntülemeleri > Gelişmiş ayarlar > "Tarayıcı geçmişi olaylarına dayalı sayfa değişiklikleri" **kapalı**.
@@ -83,7 +90,7 @@ Sözleşme:
 
 1. **Veri Katmanı Değişkenleri:** `form_id`, `event_id`.
 2. **Tetikleyici:** Custom Event, tam eşleşme `generate_lead`.
-3. **GA4 olay etiketi** `GA4 - generate_lead`: olay adı `generate_lead`, ölçüm kimliği `G-NM6EZ5Z2CZ`, parametreler `form_id` = `{{DLV form_id}}`, `event_id` = `{{DLV event_id}}`. Tetikleyici: `generate_lead`. Ek izin: `analytics_storage`.
+3. **GA4 olay etiketi** `GA4 - generate_lead`: olay adı `generate_lead`, ölçüm kimliği `G-WMPCDGT4TL`, parametreler `form_id` = `{{DLV form_id}}`, `event_id` = `{{DLV event_id}}`. Tetikleyici: `generate_lead`. Ek izin: `analytics_storage`.
 4. **Meta Pixel (GTM'de):** önce Meta Pixel temel kodu etiketi (Initialization - All Pages ve `marketing_consent_granted`, ek izin `ad_storage`, `ad_user_data`, `ad_personalization`), ardından `Lead` olay etiketi: tetikleyici `generate_lead`, `eventID` = `{{DLV event_id}}`. Sitede başka bir yerde Meta Pixel kodu **yoktur**, eklemeyin; yalnızca GTM üzerinden kurun.
 5. Aynı dönüşümün çift sayılmaması: GA4 için tek olay etiketi, Meta için tek `Lead` etiketi. Dönüşümü GA4'te "Key event" yapın. Gelecekte Conversions API eklenirse aynı `event_id` ile gönderin.
 6. GA4 ve Meta etiketlerine ikinci bir `generate_lead` tetikleyicisi (örneğin teşekkür sayfası ya da form gönder tetikleyicisi) **eklemeyin**.

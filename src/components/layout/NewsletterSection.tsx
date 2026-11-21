@@ -11,10 +11,12 @@ import '@/lib/home-fonts';
 import { newsletterSchema, type NewsletterFormValues } from '@/lib/validations/newsletter';
 import { CheckCircle, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
+import { useSpamTrap } from '@/components/forms/useSpamTrap';
 
 export default function NewsletterSection() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const t = useTranslations('forms.newsletter');
+  const { trap, fields } = useSpamTrap();
 
   const {
     register,
@@ -31,7 +33,7 @@ export default function NewsletterSection() {
       const res = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...fields() }),
       });
       if (!res.ok) throw new Error();
       setStatus('success');
@@ -60,6 +62,7 @@ export default function NewsletterSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                {trap}
                 {status === 'error' && (
                   <div className="mb-3 flex items-center gap-3 rounded-home-md border border-red-200 bg-red-50 p-3">
                     <AlertCircle className="h-4 w-4 shrink-0 text-red-500" aria-hidden="true" />

@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from 'next-intl';
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact";
+import { useSpamTrap } from "@/components/forms/useSpamTrap";
 import { createEventId, isSubmissionSuccess, trackLead } from "@/lib/analytics/lead";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
@@ -28,6 +29,7 @@ function useErrorMessage() {
 export default function ContactFormDark() {
     const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
     const t = useTranslations('forms.contact');
+    const { trap, fields } = useSpamTrap();
     const errorMessage = useErrorMessage();
 
     const {
@@ -49,7 +51,7 @@ export default function ContactFormDark() {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(data),
+                body: JSON.stringify({ ...data, ...fields() }),
             });
             const body: unknown = await res.json().catch(() => null);
             // Success is the endpoint's contract (HTTP 200 and { ok: true }), not just a 2xx status.
@@ -83,6 +85,7 @@ export default function ContactFormDark() {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+            {trap}
             {status === "error" && (
                 <div className="flex items-center gap-3 rounded-home-md border border-red-200 bg-red-50 px-4 py-3">
                     <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />

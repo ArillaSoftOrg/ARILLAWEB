@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -80,7 +80,6 @@ export default function HowWeWork() {
                 step={step}
                 total={steps.length}
                 deliverablesLabel={deliverablesLabel}
-                active
               />
             ))}
           </div>
@@ -135,7 +134,9 @@ export default function HowWeWork() {
                       transition={{ duration: DURATION.component, ease: EASE_PREMIUM }}
                       aria-hidden={!isActive}
                     >
-                      <ProcessCard step={step} total={steps.length} deliverablesLabel={deliverablesLabel} active={isActive} />
+                      {/* Only the active card and the few peeking behind it are
+                          mounted; the rest stay out of the DOM. */}
+                      {isVisible && <ProcessCard step={step} total={steps.length} deliverablesLabel={deliverablesLabel} />}
                     </motion.div>
                   );
                 })}
@@ -196,22 +197,22 @@ export default function HowWeWork() {
   );
 }
 
-function ProcessCard({
+// Memoized: stepping the active index re-renders the parent, but a card only
+// re-renders when its own props change.
+const ProcessCard = memo(function ProcessCard({
   step,
   total,
   deliverablesLabel,
-  active,
 }: {
   step: Step;
   total: number;
   deliverablesLabel: string;
-  active: boolean;
 }) {
   const Icon = HOW_WE_WORK_STEP_ICONS[step.id];
   return (
     <div
       className="flex h-full flex-col justify-between rounded-home-xl border border-home-border bg-home-bg p-8 sm:p-10"
-      style={{ boxShadow: active ? "0 20px 50px rgba(16, 16, 16, 0.10)" : "0 8px 24px rgba(16, 16, 16, 0.06)" }}
+      style={{ boxShadow: "0 12px 32px rgba(16, 16, 16, 0.08)" }}
     >
       <div>
         <div className="flex items-center justify-between">
@@ -244,4 +245,4 @@ function ProcessCard({
       </div>
     </div>
   );
-}
+});

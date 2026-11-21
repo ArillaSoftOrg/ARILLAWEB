@@ -7,6 +7,7 @@ import { SERVICE_SLUGS } from '@/lib/services';
 import { getTodayDateStr, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
+import { useSpamTrap } from '@/components/forms/useSpamTrap';
 
 interface DraftData {
   service?: string;
@@ -23,6 +24,7 @@ export default function RandevualClient() {
   const router = useRouter();
   const { isMounted, consentRecord } = useCookieConsentContext();
   const [isHydrated, setIsHydrated] = useState(false);
+  const { trap, fields } = useSpamTrap();
 
   // Pre-filled from sessionStorage
   const [service, setService] = useState('');
@@ -135,7 +137,7 @@ export default function RandevualClient() {
     const res = await fetch('/api/appointment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service: serviceText, date, time, name, phone: phone || undefined, email: email || undefined, message }),
+      body: JSON.stringify({ service: serviceText, date, time, name, phone: phone || undefined, email: email || undefined, message, ...fields() }),
     });
 
     if (!res.ok) {
@@ -236,8 +238,10 @@ export default function RandevualClient() {
         boxShadow: '0 4px 24px rgba(0,0,0,0.08)',
         maxWidth: '900px',
         margin: '0 auto',
+        position: 'relative',
       }}
     >
+      {trap}
       {/* Desktop: two-column layout */}
       <div
         style={{

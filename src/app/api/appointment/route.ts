@@ -6,6 +6,8 @@ import { SERVICE_SLUGS } from '@/lib/services';
 import { notifyTeam, queueMail } from '@/lib/mail';
 import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
+import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from '@/lib/form-guard';
+import { looksLikeLinkSpam } from '@/lib/spam-guard';
 
 const CONFLICT_ERROR = 'Seçtiğiniz saat artık uygun değil. Lütfen farklı bir saat seçiniz.';
 
@@ -14,8 +16,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(TOO_MANY_REQUESTS, { status: 429 });
   }
   try {
-    const body = await req.json();
-    const result = appointmentSchema.safeParse(body);
+    const guarded = await guardedBody(req, 'appointment');
+    if ('response' in guarded) return guarded.response;
+    const result = appointmentSchema.safeParse(guarded.body);
 
     if (!result.success) {
       const errors = result.error.flatten();
@@ -29,6 +32,20 @@ export async function POST(req: NextRequest) {
     }
 
     const data = result.data;
+    if (looksLikeLinkSpam([data.message])) return dropLinkSpam('appointment');
+
+    const contactFilters = [
+      ...(data.email ? [{ email: { equals: data.email, mode: 'insensitive' as const } }] : []),
+      ...(data.phone ? [{ phone: data.phone }] : []),
+    ];
+    // Database-backed limits (hold across serverless instances: they count saved rows).
+    const [sameVisitor, wholeSite] = await Promise.all([
+      prisma.appointmentRequest.count({
+        where: { OR: contactFilters, createdAt: { gte: new Date(Date.now() - WINDOW_1H) } },
+      }),
+      prisma.appointmentRequest.count({ where: { createdAt: { gte: new Date(Date.now() - WINDOW_10M) } } }),
+    ]);
+    if (sameVisitor >= 3 || wholeSite >= 40) return tooManyResponse();
     const availabilityService = SERVICE_SLUGS.ALL;
 
     // 1. Check if date is past
@@ -108,7 +125,8 @@ export async function POST(req: NextRequest) {
     }
 
     // All checks passed — create the appointment
-    await prisma.appointmentRequest.create({
+    const saved = await prisma.appointmentRequest.create({
+      select: { id: true },
       data: {
         service: data.service,
         date: data.date,
@@ -119,8 +137,9 @@ export async function POST(req: NextRequest) {
         message: data.message,
       },
     });
-    notifyTeam(mailTemplates.appointmentTeam(data));
-    if (data.email) queueMail(data.email, mailTemplates.appointmentVisitor(data));
+    // The appointment is already saved; mail can never undo or lose it.
+    notifyTeam(mailTemplates.appointmentTeam(data), saved.id);
+    if (data.email) queueMail(data.email, mailTemplates.appointmentVisitor(data), saved.id);
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error('Error creating appointment:', error);

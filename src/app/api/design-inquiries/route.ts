@@ -4,13 +4,17 @@ import { designInquirySchema } from "@/lib/validations/design-inquiry";
 import { notifyTeam, queueMail } from "@/lib/mail";
 import { mailTemplates } from "@/lib/mail-templates";
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from "@/lib/rate-limit";
+import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from "@/lib/form-guard";
+import { looksLikeLinkSpam } from "@/lib/spam-guard";
 
 export async function POST(request: Request) {
   if (!rateLimit(`design:${clientIp(request.headers)}`, 5, 10 * 60_000)) {
       return NextResponse.json(TOO_MANY_REQUESTS, { status: 429 });
   }
   try {
-    const parsed = designInquirySchema.safeParse(await request.json());
+    const guarded = await guardedBody(request, "design-inquiries");
+    if ("response" in guarded) return guarded.response;
+    const parsed = designInquirySchema.safeParse(guarded.body);
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -18,6 +22,21 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+
+    if (looksLikeLinkSpam([parsed.data.message])) return dropLinkSpam("design-inquiries");
+
+    const contactFilters = [
+      ...(parsed.data.email ? [{ email: { equals: parsed.data.email, mode: "insensitive" as const } }] : []),
+      ...(parsed.data.phone ? [{ phone: parsed.data.phone }] : []),
+    ];
+    // Database-backed limits (hold across serverless instances: they count saved rows).
+    const [sameVisitor, wholeSite] = await Promise.all([
+      prisma.designInquiry.count({
+        where: { OR: contactFilters, createdAt: { gte: new Date(Date.now() - WINDOW_1H) } },
+      }),
+      prisma.designInquiry.count({ where: { createdAt: { gte: new Date(Date.now() - WINDOW_10M) } } }),
+    ]);
+    if (sameVisitor >= 3 || wholeSite >= 40) return tooManyResponse();
 
     const project = await prisma.project.findFirst({
       where: {
@@ -61,8 +80,9 @@ export async function POST(request: Request) {
       designCode: project.designCode,
       sector: project.category?.name ?? parsed.data.sector,
     };
-    notifyTeam(mailTemplates.designTeam(mailData));
-    if (mailData.email) queueMail(mailData.email, mailTemplates.designVisitor(mailData));
+    // The inquiry is already saved; mail can never undo or lose it.
+    notifyTeam(mailTemplates.designTeam(mailData), inquiry.id);
+    if (mailData.email) queueMail(mailData.email, mailTemplates.designVisitor(mailData), inquiry.id);
 
     return NextResponse.json({ ok: true, id: inquiry.id }, { status: 201 });
   } catch (error) {

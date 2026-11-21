@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { whatsappUrl as buildWhatsappUrl } from "@/lib/constants/company";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
+import { useSpamTrap } from '@/components/forms/useSpamTrap';
 
 type DesignInquiryFormProps = {
   projectId: string;
@@ -25,6 +26,7 @@ export default function DesignInquiryForm({
 }: DesignInquiryFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [error, setError] = useState("");
+  const { trap, fields } = useSpamTrap();
 
   const whatsappMessage = [
     "Merhaba ArillaSoft, bu tasarımı işletmeme uyarlamak istiyorum.",
@@ -54,6 +56,7 @@ export default function DesignInquiryForm({
           projectId,
           designCode,
           sector,
+          ...fields(),
         }),
       });
       const body = await response.json();
@@ -91,6 +94,7 @@ export default function DesignInquiryForm({
         </div>
       ) : (
         <form className="mt-6 space-y-3" onSubmit={handleSubmit}>
+          {trap}
           <div className="grid gap-3 sm:grid-cols-2">
             <Input name="fullName" required minLength={2} placeholder="Ad soyad *" className="rounded-[9px] border-white/15 bg-white/5 text-white placeholder:text-white/40 focus-visible:border-[#6B3BF0]/75 focus-visible:bg-white/[0.08] focus-visible:ring-0 focus-visible:ring-offset-0" />
             <Input name="company" required minLength={2} placeholder="İşletme adı *" className="rounded-[9px] border-white/15 bg-white/5 text-white placeholder:text-white/40 focus-visible:border-[#6B3BF0]/75 focus-visible:bg-white/[0.08] focus-visible:ring-0 focus-visible:ring-offset-0" />

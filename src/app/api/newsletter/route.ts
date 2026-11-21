@@ -5,14 +5,22 @@ import { newsletterSchema } from "@/lib/validations/newsletter";
 import { queueMail } from "@/lib/mail";
 import { mailTemplates } from "@/lib/mail-templates";
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from "@/lib/rate-limit";
+import { WINDOW_10M, guardedBody, tooManyResponse } from "@/lib/form-guard";
 
 export async function POST(req: Request) {
     if (!rateLimit(`newsletter:${clientIp(req.headers)}`, 5, 10 * 60_000)) {
         return NextResponse.json(TOO_MANY_REQUESTS, { status: 429 });
     }
     try {
-        const body = await req.json();
-        const { email } = newsletterSchema.parse(body);
+        const guarded = await guardedBody(req, "newsletter");
+        if ("response" in guarded) return guarded.response;
+        const { email } = newsletterSchema.parse(guarded.body);
+
+        // Database-backed flood limit across serverless instances: new sign-ups per 10 minutes, whole site.
+        const recentSignups = await prisma.newsletterSubscriber.count({
+            where: { createdAt: { gte: new Date(Date.now() - WINDOW_10M) } },
+        });
+        if (recentSignups >= 60) return tooManyResponse();
 
         try {
             await prisma.newsletterSubscriber.create({ data: { email } });

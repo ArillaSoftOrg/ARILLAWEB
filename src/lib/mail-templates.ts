@@ -19,6 +19,7 @@ export type BuiltMail = {
   html: string;
   text: string;
   replyTo?: string;
+  attachments?: { filename: string; content: string }[];
 };
 
 type Row = { label: string; value?: string | null };

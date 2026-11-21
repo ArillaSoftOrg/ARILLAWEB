@@ -1,5 +1,6 @@
 'use client';
 
+import { useSpamTrap } from '@/components/forms/useSpamTrap';
 import { useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -26,6 +27,7 @@ const SOLUTION_LABELS: Record<string, string> = {
 
 export default function TeklifAlClient() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const { trap, fields } = useSpamTrap();
 
   const {
     register,
@@ -43,7 +45,7 @@ export default function TeklifAlClient() {
       const res = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, ...fields() }),
       });
       if (!res.ok) throw new Error();
       setStatus('success');
@@ -68,6 +70,7 @@ export default function TeklifAlClient() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
+      {trap}
       {status === 'error' && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 flex items-center gap-3">
           <AlertCircle className="h-5 w-5 text-red-500 shrink-0" />

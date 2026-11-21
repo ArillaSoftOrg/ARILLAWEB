@@ -46,26 +46,36 @@ const benefits = [
 ];
 
 // Static copy — no job-listing data source exists (no CMS/DB model).
-// Pending confirmation these three roles are still open before this section
-// is treated as a live job board.
 const positions = [
   {
-    title: 'Frontend Developer (React/Next.js)',
-    level: 'Mid/Senior',
-    type: 'Tam Zamanlı',
-    description: 'Modern web uygulamalar geliştir. TypeScript, React, Tailwind CSS expertise gereklidir.',
+    icon: "📣",
+    title: "Dijital Pazarlama Uzmanı",
+    description: "Dijital Pazarlama alanında deneyimli sen; \"Pazarlama stratejilerinde etkili rol alabilirim, tecrübelerimi de yaratıcılığımla birleştirebilirim.\" diyorsan, seninle tanışmayı çok istiyoruz!",
   },
   {
-    title: 'Backend Developer (Node.js/Python)',
-    level: 'Mid/Senior',
-    type: 'Tam Zamanlı',
-    description: "Ölçeklenebilir API'ler ve sistem mimarileri tasarla. AWS ve Docker bilgisi olması iyi olur.",
+    icon: "✏️",
+    title: "SEO Uzmanı",
+    description: "SEO, raporlama ve takip aşamalarının tamamına hâkimsen; sektöründe kendine güveniyorsan; \"Bu işi en iyi ben yaparım!\" diyorsan, seninle tanışmayı çok isteriz!",
   },
   {
-    title: 'Full Stack Developer',
-    level: 'Junior/Mid',
-    type: 'Tam Zamanlı',
-    description: "Frontend'den backend'e, veritabanından deploy'a tüm proje yaşam döngüsünde yer al.",
+    icon: "🎧",
+    title: "Müşteri Hizmetleri",
+    description: "Sayın iletişim profesyoneli, Toplantıdan toplantıya koşmak seni yormuyor, heyecanın ve azmin dinamik tutuyorsa; \"En iyi briefleri ben veririm.\" diyorsan, seni de aramızda görmek isteriz!",
+  },
+  {
+    icon: "💻",
+    title: "Front-end Developer",
+    description: "\"Yeni teknolojilere ve framework'lere hâkimim, 'clean ve agile coding' prensiplerine uyarım, analitik düşünme ve problem çözme becerisine de sahibim.\" diyorsan, seni ekibimize bekliyoruz!",
+  },
+  {
+    icon: "🖥️",
+    title: "Back-end Developer",
+    description: "\"Yeni teknolojilere ve framework'lere hâkimim, 'clean ve agile coding' prensiplerine uyarım, analitik düşünme ve problem çözme becerisine de sahibim.\" diyorsan, seni ekibimize bekliyoruz!",
+  },
+  {
+    icon: "✍🏻",
+    title: "Metin Yazarı",
+    description: "SEO ile uyumlu çalışabiliyor, sorumluluk alabiliyor; kaleminle, hızına ve fikir üretme yeteneğine güveniyorsan ama en önemlisi Türkçeyi çok iyi biliyorsan, seninle çalışmayı çok isteriz!",
   },
 ];
 
@@ -114,15 +124,10 @@ export default function KariyerPage() {
           {positions.map((position) => (
             <div key={position.title} className="flex flex-col gap-3 p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-7">
               <div>
-                <div className="mb-2 flex flex-wrap gap-2">
-                  <span className="font-home-sans rounded-home-full border border-home-border bg-home-surface px-2.5 py-1 text-xs font-medium text-home-fg">
-                    {position.level}
-                  </span>
-                  <span className="font-home-sans rounded-home-full border border-home-border bg-home-surface px-2.5 py-1 text-xs font-medium text-home-fg">
-                    {position.type}
-                  </span>
-                </div>
-                <h3 className="font-home-sans text-base font-semibold text-home-fg">{position.title}</h3>
+                <h3 className="font-home-sans text-base font-semibold text-home-fg">
+                  <span aria-hidden="true" className="mr-2">{position.icon}</span>
+                  {position.title}
+                </h3>
                 <p className="font-home-sans mt-1.5 max-w-xl text-sm leading-6 text-home-text-secondary">
                   {position.description}
                 </p>
@@ -131,7 +136,7 @@ export default function KariyerPage() {
                 href="/kurumsal/kariyer#basvuru"
                 className="font-home-sans shrink-0 whitespace-nowrap text-sm font-medium text-home-fg underline decoration-home-border-strong underline-offset-4 transition hover:decoration-home-fg"
               >
-                Başvur
+                Hemen Başvur
               </Link>
             </div>
           ))}

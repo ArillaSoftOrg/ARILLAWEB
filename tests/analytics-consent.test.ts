@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import {
   GTM_ID,
   clearGoogleTrackingCookies,
+  GA4_FLAG_IDS,
   GA4_ID,
+  LEGACY_GA4_IDS,
   isAnalyticsEnvironment,
   needsReloadAfterWithdrawal,
   isGoogleAdsCookie,
@@ -135,6 +137,7 @@ test('withdrawing consent pushes only a denied update, no event', () => {
 test('cookie cleanup targets only the matching Google cookies', () => {
   assert.equal(isGoogleAnalyticsCookie('_ga'), true);
   assert.equal(isGoogleAnalyticsCookie('_ga_NM6EZ5Z2CZ'), true);
+  assert.equal(isGoogleAnalyticsCookie('_ga_WMPCDGT4TL'), true); // cookie of the new measurement ID
   assert.equal(isGoogleAnalyticsCookie('_gcl_au'), false);
   assert.equal(isGoogleAdsCookie('_gcl_au'), true);
   assert.equal(isGoogleAdsCookie('_ga'), false);
@@ -407,4 +410,47 @@ test('success contract: only HTTP 200 with { ok: true } counts', () => {
   assert.equal(isSubmissionSuccess(400, { error: 'Geçersiz veri' }), false);
   assert.equal(isSubmissionSuccess(429, { error: 'too many' }), false);
   assert.equal(isSubmissionSuccess(500, { error: 'Sunucu hatası' }), false);
+});
+
+// --- GA4 measurement ID migration ----------------------------------------------
+
+const flagsOf = (win: object) => GA4_FLAG_IDS.map((id) => (win as Record<string, unknown>)[`ga-disable-${id}`]);
+
+test('the current GA4 ID is G-WMPCDGT4TL and the previous one is kept as a legacy ID', () => {
+  assert.equal(GA4_ID, 'G-WMPCDGT4TL');
+  assert.deepEqual([...LEGACY_GA4_IDS], ['G-NM6EZ5Z2CZ']);
+  assert.deepEqual([...GA4_FLAG_IDS], ['G-WMPCDGT4TL', 'G-NM6EZ5Z2CZ']);
+});
+
+test('marketing-only consent disables GA4 for the new AND the old measurement ID', () => {
+  const { win, doc } = fakeDom();
+  loadGtm(win, doc, { functional: false, analytics: false, marketing: true });
+  assert.deepEqual(flagsOf(win), [true, true]);
+  assert.equal((win as Record<string, unknown>)['ga-disable-G-WMPCDGT4TL'], true);
+  assert.equal((win as Record<string, unknown>)['ga-disable-G-NM6EZ5Z2CZ'], true);
+});
+
+test('analytics consent enables GA4 for both IDs; withdrawing it disables both again', () => {
+  const { win, doc } = fakeDom();
+  loadGtm(win, doc, { functional: false, analytics: true, marketing: true });
+  assert.deepEqual(flagsOf(win), [false, false]);
+  updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
+  assert.deepEqual(flagsOf(win), [true, true]);
+  updateGtmConsent(win, { functional: false, analytics: true, marketing: true });
+  assert.deepEqual(flagsOf(win), [false, false]);
+});
+
+test('late marketing grant without analytics keeps GA4 disabled for both IDs', () => {
+  const { win, doc } = fakeDom();
+  loadGtm(win, doc, { functional: false, analytics: true, marketing: false });
+  updateGtmConsent(win, { functional: false, analytics: false, marketing: false });
+  updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
+  assert.deepEqual(flagsOf(win), [true, true]);
+});
+
+test('GA4 stays untouched (no flags, no dataLayer) when GTM was never loaded', () => {
+  const { win } = fakeDom();
+  updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
+  assert.deepEqual(flagsOf(win), [undefined, undefined]);
+  assert.equal(win.dataLayer, undefined);
 });

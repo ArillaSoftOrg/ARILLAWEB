@@ -5,6 +5,8 @@ import { teklifAlSchema } from '@/lib/validations/teklif-al';
 import { notifyTeam, queueMail } from '@/lib/mail';
 import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
+import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from '@/lib/form-guard';
+import { looksLikeLinkSpam } from '@/lib/spam-guard';
 
 // Two forms post here: the detailed QuoteForm (quoteSchema) and the short /teklif-al form
 // (teklifAlSchema). Both are stored as a QuoteRequest row.
@@ -25,12 +27,9 @@ export async function POST(req: Request) {
     return NextResponse.json(TOO_MANY_REQUESTS, { status: 429 });
   }
 
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: 'Geçersiz veri' }, { status: 400 });
-  }
+  const guarded = await guardedBody(req, 'quote');
+  if ('response' in guarded) return guarded.response;
+  const body: unknown = guarded.body;
 
   const detailed = quoteSchema.safeParse(body);
   const short = detailed.success ? null : teklifAlSchema.safeParse(body);
@@ -39,10 +38,28 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Geçersiz veri' }, { status: 400 });
   }
 
+  const submittedText = detailed.success
+    ? [detailed.data.description, detailed.data.integrations]
+    : [short?.data?.message];
+  if (looksLikeLinkSpam(submittedText)) return dropLinkSpam('quote');
+  const submittedEmail = detailed.success ? detailed.data.email : (short!.data!.email as string);
+
   try {
+    // Database-backed limits (hold across serverless instances: they count saved rows).
+    const [sameVisitor, wholeSite] = await Promise.all([
+      prisma.quoteRequest.count({
+        where: { email: { equals: submittedEmail, mode: 'insensitive' }, createdAt: { gte: new Date(Date.now() - WINDOW_1H) } },
+      }),
+      prisma.quoteRequest.count({ where: { createdAt: { gte: new Date(Date.now() - WINDOW_10M) } } }),
+    ]);
+    if (sameVisitor >= 3 || wholeSite >= 30) return tooManyResponse();
+
+    // The request is saved first. Mail below can never undo or lose it.
+    let savedId: string | undefined;
     if (detailed.success) {
       const d = detailed.data;
-      await prisma.quoteRequest.create({
+      savedId = (await prisma.quoteRequest.create({
+        select: { id: true },
         data: {
           fullName: d.fullName,
           email: d.email,
@@ -56,11 +73,12 @@ export async function POST(req: Request) {
           integrations: d.integrations || null,
           hasExistingSystem: d.hasExistingSystem,
         },
-      });
+      })).id;
     } else if (short?.success) {
       const d = short.data;
       const solution = SOLUTION_MAP[d.solution];
-      await prisma.quoteRequest.create({
+      savedId = (await prisma.quoteRequest.create({
+        select: { id: true },
         data: {
           fullName: d.fullName,
           email: d.email,
@@ -71,7 +89,7 @@ export async function POST(req: Request) {
           targetPlatform: solution.targetPlatform,
           description: `[${solution.label}] ${d.message}`,
         },
-      });
+      })).id;
     }
 
     const q = detailed.success
@@ -89,8 +107,8 @@ export async function POST(req: Request) {
           company: short!.data!.company,
           summary: `[${SOLUTION_MAP[short!.data!.solution].label}] ${short!.data!.message}`,
         };
-    notifyTeam(mailTemplates.quoteTeam(q));
-    queueMail(q.email, mailTemplates.quoteVisitor(q));
+    notifyTeam(mailTemplates.quoteTeam(q), savedId);
+    queueMail(q.email, mailTemplates.quoteVisitor(q), savedId);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('quote submit failed', err);
