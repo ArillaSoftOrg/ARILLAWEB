@@ -166,7 +166,7 @@ export default async function YazilimFirmasiPage({ params }: Props) {
               <Link
                 key={city.slug}
                 href={cityHref(city)}
-                className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition-colors hover:border-violet-300 hover:text-violet-700"
+                className="font-home-sans rounded-home-full border border-home-border-strong bg-home-bg px-4 py-2 text-sm text-home-fg no-underline transition-colors hover:border-home-primary hover:bg-home-primary hover:text-home-primary-foreground"
               >
                 {city.name} Yazılım Firması
               </Link>

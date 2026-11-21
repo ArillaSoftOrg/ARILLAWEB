@@ -474,7 +474,6 @@ export default function QrMenuClient() {
           label: 'Tüm Özellikler',
           href: '#features',
         }}
-        accentColor="#7c3aed"
         image={
           <div className="flex w-full justify-center">
             <HeroBookingForm defaultService="QR Menü Sistemi" />
@@ -492,7 +491,6 @@ export default function QrMenuClient() {
         features={features}
         columns={3}
         darkMode={true}
-        accentColor="#7c3aed"
       />
 
       {/* How It Works Section */}
@@ -501,7 +499,6 @@ export default function QrMenuClient() {
         description="Henüz 10 dakika içinde canlı olun. Teknik bilgi gerekmez."
         steps={steps}
         layout="horizontal"
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -581,7 +578,6 @@ export default function QrMenuClient() {
         description="QR Menü Sistemi hakkında merak ettiklerinize cevap bulun."
         faqs={faqs}
         columns={2}
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -597,8 +593,6 @@ export default function QrMenuClient() {
           label: 'Fiyat Teklifi Al',
           href: '/teklif-al',
         }}
-        accentColor="#7c3aed"
-        secondaryColor="#06b6d4"
         badgeLabel="Sınırlı Süre Teklif"
       />
 

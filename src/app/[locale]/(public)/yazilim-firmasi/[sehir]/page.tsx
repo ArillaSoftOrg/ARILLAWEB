@@ -189,7 +189,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
             <Link
               key={industry.slug}
               href={industryHref('tr', industry)}
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 no-underline transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg"
+              className="font-home-sans rounded-home-lg border border-home-border bg-home-bg p-5 text-sm text-home-fg no-underline transition-colors duration-200 hover:border-home-fg"
             >
               {t(industry.title, 'tr')}
             </Link>
@@ -197,7 +197,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
           {qrMenuIndustry && (
             <Link
               href="/sektorel-yazilimlar/qr-menu"
-              className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 no-underline transition-all hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg"
+              className="font-home-sans rounded-home-lg border border-home-border bg-home-bg p-5 text-sm text-home-fg no-underline transition-colors duration-200 hover:border-home-fg"
             >
               QR Menü Sistemi
             </Link>
@@ -252,7 +252,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
         secondaryCta={{ label: 'Bize Ulaşın', href: '/kurumsal/iletisim' }}
       />
 
-      <div className="section-container" style={{ paddingTop: '24px', paddingBottom: '48px', textAlign: 'center' }}>
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8" style={{ paddingTop: '24px', paddingBottom: '48px', textAlign: 'center' }}>
         <a
           href={whatsappUrl(`Merhaba, ${city.name}'daki işletmem için yazılım hizmetleriniz hakkında bilgi almak istiyorum.`)}
           target="_blank"

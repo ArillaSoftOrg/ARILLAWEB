@@ -479,7 +479,6 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
           label: 'Tüm Özellikler',
           href: '#features',
         }}
-        accentColor="#7c3aed"
         image={
           <div className="flex w-full justify-center">
             <HeroBookingForm defaultService="Randevu Yönetim Sistemi" />
@@ -497,7 +496,6 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         features={features}
         columns={3}
         darkMode={true}
-        accentColor="#7c3aed"
       />
 
       {/* How It Works Section */}
@@ -506,7 +504,6 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         description="Hiçbir teknik bilgiye ihtiyacınız yok. Saatinizde canlı olabilirsiniz."
         steps={steps}
         layout="horizontal"
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -586,7 +583,6 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         description="Güzellik Merkezinin Randevu Sistemi hakkında merak ettiklerinize cevap bulun."
         faqs={faqs}
         columns={2}
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -602,8 +598,6 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
           label: 'Fiyat Teklifi Al',
           href: '/teklif-al',
         }}
-        accentColor="#7c3aed"
-        secondaryColor="#06b6d4"
         badgeLabel="İlk Ay %35 İndirim"
       />
     </div>

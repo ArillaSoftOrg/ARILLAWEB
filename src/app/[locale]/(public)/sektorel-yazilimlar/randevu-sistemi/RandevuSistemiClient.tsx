@@ -155,7 +155,6 @@ export default function RandevuSistemiClient() {
           label: 'Özellikleri Gör',
           href: '#features',
         }}
-        accentColor="#7c3aed"
         image={
           <div className="flex w-full justify-center">
             <HeroBookingForm defaultService="Randevu Yönetim Sistemi" />
@@ -170,7 +169,6 @@ export default function RandevuSistemiClient() {
         features={features}
         columns={3}
         darkMode={true}
-        accentColor="#7c3aed"
       />
 
       {/* How It Works Section */}
@@ -179,7 +177,6 @@ export default function RandevuSistemiClient() {
         description="Dört adımda online randevu sistemini kurumunuza entegre edin ve müşterileriniz randevu almaya başlasın."
         steps={steps}
         layout="horizontal"
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -276,7 +273,6 @@ export default function RandevuSistemiClient() {
         description="Online randevu sistemi hakkında merak edilenlerin cevapları."
         faqs={faqs}
         columns={2}
-        accentColor="#7c3aed"
         darkMode={true}
       />
 
@@ -292,8 +288,6 @@ export default function RandevuSistemiClient() {
           label: 'Fiyat Teklifi Al',
           href: '/teklif-al',
         }}
-        accentColor="#7c3aed"
-        secondaryColor="#06b6d4"
         badgeLabel="Ücretsiz Demo"
       />
     </div>
