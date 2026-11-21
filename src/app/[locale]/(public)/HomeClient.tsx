@@ -1,6 +1,5 @@
 "use client";
 
-import AnimatedBrand from "@/components/AnimatedBrand";
 import SupportChatWidget from "@/components/SupportChatWidget";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
@@ -12,7 +11,7 @@ import { TESTIMONIALS } from "@/lib/constants/testimonials";
 import { motion, type Variants } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeButton } from "@/components/home/ui/HomeButton";
-import { fadeUp, stagger, scaleIn, EASE_PREMIUM } from "@/components/home/motion";
+import { fadeUp, scaleIn, EASE_PREMIUM } from "@/components/home/motion";
 import CapabilityStrip from "@/components/home/sections/CapabilityStrip";
 import WebsiteAsBusinessTool from "@/components/home/sections/WebsiteAsBusinessTool";
 import WebCommerce from "@/components/home/sections/WebCommerce";
@@ -26,79 +25,7 @@ import Pricing from "@/components/home/sections/Pricing";
 import Faq from "@/components/home/sections/Faq";
 import FinalCta from "@/components/home/sections/FinalCta";
 import "@/lib/home-fonts";
-import {
-  Smartphone,
-  BarChart3,
-  Globe,
-  ArrowRight,
-  Star,
-  Palette,
-  RefreshCw,
-  Wifi,
-  Check,
-} from "lucide-react";
-
-// ─────────────────────────────────────────────
-// Constants
-// ─────────────────────────────────────────────
-const QR_FEATURES = [
-  {
-    icon: Smartphone,
-    title: "Mobil Öncelikli Tasarım",
-    description: "Her cihazda mükemmel görünen, dokunmatik optimize edilmiş dijital menü deneyimi.",
-    color: "#7c3aed",
-  },
-  {
-    icon: RefreshCw,
-    title: "Anlık Güncelleme",
-    description: "Fiyat ve içerik değişikliklerini saniyeler içinde yayınlayın. Baskı maliyeti sıfır.",
-    color: "#06b6d4",
-  },
-  {
-    icon: BarChart3,
-    title: "Detaylı Analitik",
-    description: "Hangi ürünlerin okunduğunu, sipariş örüntülerini ve zirve saatlerini takip edin.",
-    color: "#10b981",
-  },
-  {
-    icon: Globe,
-    title: "Çoklu Dil Desteği",
-    description: "Otomatik çeviri ile yabancı müşterilere kendi dillerinde hizmet sunun.",
-    color: "#f59e0b",
-  },
-  {
-    icon: Palette,
-    title: "Tam Özelleştirme",
-    description: "Markanızın renkleri, fontları ve görselleriyle tamamen kişiselleştirilmiş tasarım.",
-    color: "#ec4899",
-  },
-  {
-    icon: Wifi,
-    title: "Çevrimdışı Modu",
-    description: "İnternet kesintisinde bile menünüz erişilebilir kalır. Müşterilerinizi asla kaybetmeyin.",
-    color: "#8b5cf6",
-  },
-];
-
-type DbService = {
-  id: string;
-  title: string;
-  shortDescription: string;
-  icon: string;
-  slug: string;
-};
-
-const QR_PLAN_FEATURES = [
-  "Sınırsız ürün ve kategori",
-  "QR kod + NFC desteği",
-  "Anlık menü güncelleme",
-  "Çoklu şube yönetimi",
-  "Gerçek zamanlı analitik",
-  "Çoklu dil (10+ dil)",
-  "Özel domain desteği",
-  "7/24 teknik destek",
-];
-
+import { ArrowRight, Star, Check } from "lucide-react";
 
 // ─────────────────────────────────────────────
 // Animation Variants
@@ -320,25 +247,25 @@ function TestimonialCard({
   return (
     <div
       aria-hidden={hidden || undefined}
-      className="flex w-[280px] flex-shrink-0 flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:w-[320px] lg:w-[380px]"
+      className="flex w-[280px] flex-shrink-0 flex-col rounded-home-xl border border-home-border bg-home-bg p-6 sm:w-[320px] lg:w-[380px]"
     >
-      <div aria-hidden="true" className="flex gap-1 text-amber-400">
+      <div aria-hidden="true" className="flex gap-1 text-home-fg">
         {Array.from({ length: 5 }).map((_, i) => (
           <Star
             key={i}
             size={16}
             fill={i < testimonial.rating ? "currentColor" : "none"}
-            className={i < testimonial.rating ? "" : "text-slate-300"}
+            className={i < testimonial.rating ? "" : "text-home-border-strong"}
           />
         ))}
       </div>
       <span className="sr-only">{`5 üzerinden ${testimonial.rating}`}</span>
-      <blockquote className="mt-4 line-clamp-6 text-sm leading-6 text-slate-600">
+      <blockquote className="font-home-sans mt-4 line-clamp-6 text-[15px] leading-6 text-home-text-secondary">
         “{testimonial.quote}”
       </blockquote>
       <div className="mt-auto pt-5">
-        <p className="text-sm font-bold text-slate-950">{testimonial.name}</p>
-        <p className="text-xs text-slate-500">
+        <p className="font-home-sans text-sm font-semibold text-home-fg">{testimonial.name}</p>
+        <p className="font-home-sans text-xs text-home-text-muted">
           {testimonial.company} · {testimonial.service}
         </p>
       </div>
@@ -360,20 +287,20 @@ function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="bg-slate-50 py-14 sm:py-16 lg:py-20">
+    <section className="bg-home-surface-warm py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
         <AnimatedSection className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <motion.p variants={fadeUp} className="text-xs font-black uppercase tracking-[0.2em] text-blue-600">
+          <motion.p variants={fadeUp} className="font-home-sans text-sm font-medium text-home-text-secondary">
             Müşteri Deneyimleri
           </motion.p>
           <motion.h2
             id="testimonials-heading"
             variants={fadeUp}
-            className="mt-4 text-3xl font-black tracking-[-0.04em] text-slate-950 sm:text-5xl"
+            className="font-home-sans mt-4 text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14]"
           >
             Müşterilerimiz Ne Diyor?
           </motion.h2>
-          <motion.p variants={fadeUp} className="mt-4 text-base leading-7 text-slate-600">
+          <motion.p variants={fadeUp} className="font-home-sans mt-4 text-[17px] leading-7 text-home-text-secondary">
             Web sitelerinden özel iş yazılımlarına kadar geliştirdiğimiz sistemlerle çalışan müşterilerimizin deneyimleri.
           </motion.p>
         </AnimatedSection>
