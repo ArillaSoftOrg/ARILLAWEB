@@ -72,7 +72,7 @@ export default function AdminMailPage() {
             .catch(() => setError(true));
     }, []);
 
-    function patch(values: Partial<Pick<MailSettingsData, "teamNotifications" | "visitorConfirmations">>) {
+    function patch(values: Partial<Pick<MailSettingsData, "teamNotifications" | "visitorConfirmations" | "applicantConfirmations">>) {
         setSettings((prev) => (prev ? { ...prev, ...values } : prev));
         setSaved(false);
     }
@@ -84,6 +84,7 @@ export default function AdminMailPage() {
                 await updateMailSettings({
                     teamNotifications: settings.teamNotifications,
                     visitorConfirmations: settings.visitorConfirmations,
+                    applicantConfirmations: settings.applicantConfirmations,
                 });
                 setSaved(true);
                 setError(false);
@@ -94,7 +95,7 @@ export default function AdminMailPage() {
     }
 
     const current = previews.find((p) => p.key === selected);
-    const anyOn = settings ? settings.teamNotifications || settings.visitorConfirmations : false;
+    const anyOn = settings ? settings.teamNotifications || settings.visitorConfirmations || settings.applicantConfirmations : false;
 
     return (
         <div className="p-6 space-y-6 max-w-4xl">
@@ -150,10 +151,20 @@ export default function AdminMailPage() {
                             <div>
                                 <p className="font-semibold" style={{ color: "#101010" }}>Ziyaretçiye onay e-postaları</p>
                                 <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
-                                    Formu dolduran kişiye &quot;talebinizi aldık&quot; e-postası gider (iletişim, teklif, randevu, tasarım talebi, iş başvurusu) ve yeni bülten abonelerine karşılama e-postası gönderilir.
+                                    İletişim, teklif, randevu ve tasarım talebi formunu dolduran kişiye &quot;talebinizi aldık&quot; e-postası gider; yeni bülten abonelerine karşılama e-postası gönderilir. İş başvuruları bu anahtara bağlı değildir.
                                 </p>
                             </div>
                             <Toggle on={settings.visitorConfirmations} onChange={(v) => patch({ visitorConfirmations: v })} label="Ziyaretçiye onay e-postaları" />
+                        </div>
+                        <div className="h-px" style={{ background: "rgba(0,0,0,0.08)" }} />
+                        <div className="flex items-start justify-between gap-6">
+                            <div>
+                                <p className="font-semibold" style={{ color: "#101010" }}>İş başvurusu sahibine onay e-postası</p>
+                                <p className="text-sm mt-1" style={{ color: "#4b5563" }}>
+                                    Kariyer sayfasından başvuran kişiye &quot;başvurunuzu aldık&quot; e-postası gider. Diğer onay e-postalarından bağımsız açılıp kapatılır. Ekibe giden iş başvurusu bildirimi ise &quot;Ekibe bildirim&quot; anahtarına bağlıdır.
+                                </p>
+                            </div>
+                            <Toggle on={settings.applicantConfirmations} onChange={(v) => patch({ applicantConfirmations: v })} label="İş başvurusu sahibine onay e-postası" />
                         </div>
                     </div>
 

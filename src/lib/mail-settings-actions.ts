@@ -9,6 +9,7 @@ import { MAIL_PREVIEWS } from '@/lib/mail-templates';
 export type MailSettingsData = {
   teamNotifications: boolean;
   visitorConfirmations: boolean;
+  applicantConfirmations: boolean;
   configured: boolean;
   notifyEmail: string;
   /** False when the MailSetting table is missing (migration not applied yet). */
@@ -27,21 +28,30 @@ export async function getMailSettings(): Promise<MailSettingsData> {
       ...base,
       teamNotifications: row?.teamNotifications === true,
       visitorConfirmations: row?.visitorConfirmations === true,
+      applicantConfirmations: row?.applicantConfirmations === true,
       tableReady: true,
     };
   } catch {
-    return { ...base, teamNotifications: false, visitorConfirmations: false, tableReady: false };
+    return {
+      ...base,
+      teamNotifications: false,
+      visitorConfirmations: false,
+      applicantConfirmations: false,
+      tableReady: false,
+    };
   }
 }
 
 export async function updateMailSettings(data: {
   teamNotifications: boolean;
   visitorConfirmations: boolean;
+  applicantConfirmations: boolean;
 }): Promise<void> {
   await assertAdmin();
   const values = {
     teamNotifications: data.teamNotifications === true,
     visitorConfirmations: data.visitorConfirmations === true,
+    applicantConfirmations: data.applicantConfirmations === true,
   };
   const existing = await prisma.mailSetting.findFirst();
   if (existing) await prisma.mailSetting.update({ where: { id: existing.id }, data: values });

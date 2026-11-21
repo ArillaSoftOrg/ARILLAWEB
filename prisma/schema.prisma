@@ -365,5 +365,6 @@ model MailSetting {
   id                   String   @id @default(cuid())
   teamNotifications    Boolean  @default(false)
   visitorConfirmations Boolean  @default(false)
+  applicantConfirmations Boolean @default(false)
   updatedAt            DateTime @updatedAt
 }

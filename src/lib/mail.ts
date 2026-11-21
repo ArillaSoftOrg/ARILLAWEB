@@ -12,21 +12,27 @@ import type { BuiltMail } from '@/lib/mail-templates';
  *
  * Two admin-controlled switches (Admin → E-posta, table MailSetting), both OFF by default:
  *  - teamNotifications     : mails to Arillasoft about new submissions.
- *  - visitorConfirmations  : confirmation mails to the people who submitted a form.
+ *  - visitorConfirmations  : confirmation mails to people who used a contact / quote / appointment /
+ *                            design / newsletter form.
+ *  - applicantConfirmations: confirmation mails to job applicants (separate from the above).
  * If the switches cannot be read (e.g. the table does not exist yet) everything stays off.
  *
  * Sending never throws: a form submission must succeed even when mail is down or switched off.
  */
 
-export type MailSwitches = { team: boolean; visitor: boolean };
+export type MailSwitches = { team: boolean; visitor: boolean; applicant: boolean };
 
 export async function getMailSwitches(): Promise<MailSwitches> {
   try {
     const row = await prisma.mailSetting.findFirst();
-    return { team: row?.teamNotifications === true, visitor: row?.visitorConfirmations === true };
+    return {
+      team: row?.teamNotifications === true,
+      visitor: row?.visitorConfirmations === true,
+      applicant: row?.applicantConfirmations === true,
+    };
   } catch (err) {
     console.error('[mail] could not read mail switches, treating as OFF', err);
-    return { team: false, visitor: false };
+    return { team: false, visitor: false, applicant: false };
   }
 }
 
@@ -41,7 +47,7 @@ export function mailIsConfigured(): boolean {
 
 async function deliver(to: string, mail: BuiltMail): Promise<void> {
   const switches = await getMailSwitches();
-  if (!(mail.audience === 'team' ? switches.team : switches.visitor)) {
+  if (!switches[mail.audience]) {
     console.info(`[mail] ${mail.audience} mails are switched off, not sending:`, oneLine(mail.subject));
     return;
   }

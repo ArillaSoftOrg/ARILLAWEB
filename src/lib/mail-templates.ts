@@ -7,10 +7,11 @@ import { SITE_URL } from '@/lib/constants';
  *
  * Two audiences:
  *  - 'team'    : notification to Arillasoft, Reply-To is the visitor.
- *  - 'visitor' : confirmation to the person who submitted a form.
+ *  - 'visitor' : confirmation to the person who submitted a contact / quote / appointment / design form.
+ *  - 'applicant': confirmation to a job applicant (own switch, no phone number in the footer).
  */
 
-export type MailAudience = 'team' | 'visitor';
+export type MailAudience = 'team' | 'visitor' | 'applicant';
 
 export type BuiltMail = {
   audience: MailAudience;
@@ -99,7 +100,9 @@ function render(spec: Spec): BuiltMail {
     spec.footer ??
     (spec.audience === 'visitor'
       ? `Arillasoft · ${COMPANY_CONTACT.location} · ${COMPANY_CONTACT.email} · ${COMPANY_CONTACT.phoneDisplay}. Bu e-postayı siz talep etmediyseniz yok sayabilirsiniz.`
-      : 'Arillasoft web sitesi otomatik bildirimi. Kayıt admin panelinde de görünür.');
+      : spec.audience === 'applicant'
+        ? `Arillasoft · ${COMPANY_CONTACT.location} · ${COMPANY_CONTACT.email}. Bu e-postayı siz talep etmediyseniz yok sayabilirsiniz.`
+        : 'Arillasoft web sitesi otomatik bildirimi. Kayıt admin panelinde de görünür.');
 
   const html =
     `<!doctype html><html lang="tr"><body style="margin:0;padding:0;background:#F7F7F7">` +
@@ -342,7 +345,7 @@ export const mailTemplates = {
   careerApplicant(d: ContactData): BuiltMail {
     const position = careerPosition(d.subject);
     return render({
-      audience: 'visitor',
+      audience: 'applicant',
       subject: 'Başvurunuzu aldık',
       preheader: `${position} başvurunuz alındı.`,
       title: 'Başvurunuzu aldık',
