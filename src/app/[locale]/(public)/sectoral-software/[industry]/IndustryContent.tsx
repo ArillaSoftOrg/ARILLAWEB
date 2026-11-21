@@ -1,5 +1,7 @@
-import { ArrowRight } from 'lucide-react';
-import Breadcrumbs from '@/components/sections/Breadcrumbs';
+import ServiceHero from '@/components/services/ServiceHero';
+import ServiceLinkGrid from '@/components/services/ServiceLinkGrid';
+import ServicePromo from '@/components/services/ServicePromo';
+import ServiceSection from '@/components/services/ServiceSection';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import ServiceJsonLd from '@/components/seo/ServiceJsonLd';
 import FAQJsonLd from '@/components/seo/FAQJsonLd';
@@ -81,8 +83,10 @@ export default function IndustryContent({
     answer: t(item.answer, locale),
   }));
 
+  const learnMore = locale === 'tr' ? 'Detayları incele' : 'Learn more';
+
   return (
-    <main className="bg-white">
+    <main className="bg-home-bg">
       <BreadcrumbJsonLd
         items={[
           { label: copy.breadcrumbHub, href: `/${locale}${industriesHubHref(locale)}` },
@@ -96,90 +100,58 @@ export default function IndustryContent({
         serviceType={copy.serviceType}
       />
       {faqForJsonLd.length > 0 && <FAQJsonLd faqs={faqForJsonLd} />}
-      <Breadcrumbs
-        items={[
+      <ServiceHero
+        breadcrumbs={[
           { label: copy.breadcrumbHub, href: industriesHubHref(locale) },
           { label: title },
         ]}
+        heading={copy.h1(title)}
+        intro={summary}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
-
-      <section className="section-py" style={{ paddingBottom: '32px' }}>
-        <div className="section-container">
-          <div className="max-w-2xl">
-            <span className="text-role-eyebrow inline-block bg-blue-100 px-3 py-1 rounded-full mb-4">
-              {copy.eyebrow}
-            </span>
-            <h1 className="text-role-hero mb-4">{copy.h1(title)}</h1>
-            <p className="text-role-body-lg">{summary}</p>
-          </div>
-        </div>
-      </section>
 
       <SolutionsFeatureGrid locale={locale} solutions={industry.applicableSolutions} />
 
       {relatedServices.length > 0 && (
-        <section className="section-py" style={{ paddingTop: 0 }}>
-          <div className="section-container">
-            <h2 className="text-role-section-heading mb-8">{copy.relatedServices}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {relatedServices.map((service) => (
-                <Link
-                  key={service.slug}
-                  href={serviceHref(locale, service)}
-                  className="group flex items-center justify-between rounded-2xl border border-slate-200 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg"
-                >
-                  <div>
-                    <h3 className="text-role-subheading mb-1 group-hover:text-violet-600 transition-colors">
-                      {t(service.title, locale)}
-                    </h3>
-                    <p className="text-role-body text-sm">{t(service.shortDescription, locale)}</p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-violet-600 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ServiceLinkGrid
+          title={copy.relatedServices}
+          items={relatedServices.map((service) => ({
+            key: service.slug,
+            href: serviceHref(locale, service),
+            title: t(service.title, locale),
+            description: t(service.shortDescription, locale),
+          }))}
+          linkLabel={learnMore}
+          columns={2}
+          tone="warm"
+          size="md"
+        />
       )}
 
       {locale === 'tr' && industry.dedicatedAppointmentPageHref && (
-        <section className="section-py" style={{ paddingTop: 0, paddingBottom: relatedServices.length > 0 ? undefined : 0 }}>
-          <div className="section-container">
-            <Link
-              href={industry.dedicatedAppointmentPageHref}
-              className="group flex items-center justify-between rounded-2xl border border-violet-200 bg-violet-50 p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div>
-                <h3 className="text-role-subheading mb-1 text-violet-700">
-                  {title} için özel randevu sistemini inceleyin
-                </h3>
-                <p className="text-role-body text-sm">
-                  Bu sektöre özel geliştirilmiş randevu sistemi sayfamızda özellikleri detaylıca görün.
-                </p>
-              </div>
-              <ArrowRight className="h-5 w-5 shrink-0 text-violet-600 opacity-0 -translate-x-1 transition-all group-hover:opacity-100 group-hover:translate-x-0" />
-            </Link>
-          </div>
-        </section>
+        <ServicePromo
+          heading={`${title} için özel randevu sistemini inceleyin`}
+          body="Bu sektöre özel geliştirilmiş randevu sistemi sayfamızda özellikleri detaylıca görün."
+          label="Sistemi incele"
+          href={industry.dedicatedAppointmentPageHref}
+        />
       )}
 
       {relatedIndustries.length > 0 && (
-        <section className="section-py bg-slate-50" style={{ paddingTop: 0 }}>
-          <div className="section-container">
-            <h2 className="text-role-section-heading mb-8">{copy.relatedIndustries}</h2>
-            <div className="flex flex-wrap gap-3">
-              {relatedIndustries.map((other) => (
-                <Link
-                  key={other.slug}
-                  href={industryHref(locale, other)}
-                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition-colors hover:border-violet-300 hover:text-violet-700"
-                >
-                  {t(other.title, locale)}
-                </Link>
-              ))}
-            </div>
+        <ServiceSection title={copy.relatedIndustries} size="md" tone="warm">
+          <div className="flex flex-wrap justify-center gap-3">
+            {relatedIndustries.map((other) => (
+              <Link
+                key={other.slug}
+                href={industryHref(locale, other)}
+                className="font-home-sans rounded-home-full border border-home-border-strong bg-home-bg px-4 py-2 text-sm text-home-fg no-underline transition-colors hover:border-home-primary hover:bg-home-primary hover:text-home-primary-foreground"
+              >
+                {t(other.title, locale)}
+              </Link>
+            ))}
           </div>
-        </section>
+        </ServiceSection>
       )}
 
       {industry.faq && industry.faq.length > 0 && (
@@ -192,29 +164,32 @@ export default function IndustryContent({
       )}
 
       {exampleProjects.length > 0 && (
-        <section className="section-py bg-slate-50" style={{ paddingTop: relatedServices.length > 0 ? undefined : 0 }}>
-          <div className="section-container">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <h2 className="text-role-section-heading">{copy.designExamplesFor(title)}</h2>
-              <Link href={designExamplesHref(locale)} className="text-role-navigation text-violet-600 inline-flex items-center gap-1">
-                {copy.viewAllDesignExamples} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              {exampleProjects.map((project) => (
-                <SiteExampleCard key={project.id} project={project} linkLocale={locale === 'en' ? 'tr' : undefined} />
-              ))}
-            </div>
+        <ServiceSection title={copy.designExamplesFor(title)} size="md" tone="warm">
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {exampleProjects.map((project) => (
+              <SiteExampleCard key={project.id} project={project} linkLocale={locale === 'en' ? 'tr' : undefined} />
+            ))}
           </div>
-        </section>
+          <p className="mt-8 text-center">
+            <Link
+              href={designExamplesHref(locale)}
+              className="font-home-sans text-[15px] font-medium text-home-fg underline decoration-home-border-strong underline-offset-4 hover:decoration-home-fg"
+            >
+              {copy.viewAllDesignExamples}
+            </Link>
+          </p>
+        </ServiceSection>
       )}
 
       {locale === 'tr' && (
-        <div className="section-container" style={{ paddingTop: '8px', paddingBottom: '8px' }}>
-          <Link href="/yazilim-firmasi" className="text-role-navigation text-sm text-slate-500 underline decoration-slate-300 underline-offset-4 hover:text-violet-600">
+        <p className="py-4 text-center">
+          <Link
+            href="/yazilim-firmasi"
+            className="font-home-sans text-sm text-home-text-secondary underline decoration-home-border-strong underline-offset-4 hover:text-home-fg"
+          >
             ArillaSoft hakkında ve diğer hizmetlerimiz →
           </Link>
-        </div>
+        </p>
       )}
 
       <ProductCTASection

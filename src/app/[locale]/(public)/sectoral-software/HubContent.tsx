@@ -1,6 +1,5 @@
-import { ArrowRight } from 'lucide-react';
-import { Link } from '@/i18n/navigation';
-import Breadcrumbs from '@/components/sections/Breadcrumbs';
+import ServiceHero from '@/components/services/ServiceHero';
+import ServiceLinkGrid from '@/components/services/ServiceLinkGrid';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import ProductCTASection from '@/components/sections/ProductCTASection';
 import {
@@ -47,49 +46,32 @@ export default function SectoralHubContent({ locale }: { locale: Locale }) {
   const copy = COPY[locale];
 
   return (
-    <main className="bg-white">
+    <main className="bg-home-bg">
       <BreadcrumbJsonLd items={[{ label: copy.breadcrumb, href: `/${locale}${industriesHubHref(locale)}` }]} />
-      <Breadcrumbs items={[{ label: copy.breadcrumb }]} />
+      <ServiceHero
+        breadcrumbs={[{ label: copy.breadcrumb }]}
+        heading={copy.h1}
+        intro={copy.intro}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
+      />
 
-      <section className="section-py">
-        <div className="section-container">
-          <div className="max-w-2xl">
-            <span className="text-role-eyebrow inline-block bg-blue-100 px-3 py-1 rounded-full mb-4">
-              {copy.eyebrow}
-            </span>
-            <h1 className="text-role-hero mb-4">{copy.h1}</h1>
-            <p className="text-role-body-lg">{copy.intro}</p>
-          </div>
-        </div>
-      </section>
-
-      {INDUSTRY_GROUPS.map((group) => {
-        const industries = INDUSTRIES.filter((industry) => industry.group === group.key);
-        return (
-          <section key={group.key} className="section-py" style={{ paddingTop: 0 }}>
-            <div className="section-container">
-              <h2 className="text-role-section-heading mb-8">{t(group.label, locale)}</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {industries.map((industry) => (
-                  <Link
-                    key={industry.slug}
-                    href={industryHref(locale, industry)}
-                    className="group flex flex-col rounded-2xl border border-slate-200 p-5 transition-all duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-lg"
-                  >
-                    <h3 className="text-role-subheading mb-2 group-hover:text-violet-600 transition-colors">
-                      {t(industry.title, locale)}
-                    </h3>
-                    <p className="text-role-body text-sm leading-relaxed mb-4">{t(industry.summary, locale)}</p>
-                    <span className="mt-auto text-role-navigation inline-flex items-center gap-1 text-violet-600 group-hover:gap-2 transition-all">
-                      {copy.explore} <ArrowRight className="h-4 w-4" />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      {INDUSTRY_GROUPS.map((group, index) => (
+        <ServiceLinkGrid
+          key={group.key}
+          title={t(group.label, locale)}
+          items={INDUSTRIES.filter((industry) => industry.group === group.key).map((industry) => ({
+            key: industry.slug,
+            href: industryHref(locale, industry),
+            title: t(industry.title, locale),
+            description: t(industry.summary, locale),
+          }))}
+          linkLabel={copy.explore}
+          columns={3}
+          tone={index % 2 === 0 ? 'bg' : 'warm'}
+          size="md"
+        />
+      ))}
 
       <ProductCTASection
         title={copy.ctaTitle}

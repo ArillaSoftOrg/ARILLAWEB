@@ -3,6 +3,9 @@
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { ArrowRight } from 'lucide-react';
+import { HomeButton } from '@/components/home/ui/HomeButton';
+import { heroFadeUpItem, heroStaggerGroup } from '@/components/sections/product-hero-motion';
+import '@/lib/home-fonts';
 
 interface ProductHeroProps {
   badge?: string;
@@ -16,170 +19,83 @@ interface ProductHeroProps {
     label: string;
     href: string;
   };
-  accentColor?: string; // hex color like #7c3aed
-  backgroundGradient?: string; // gradient string
+  accentColor?: string; // legacy, ignored
+  backgroundGradient?: string; // legacy, ignored
   image?: React.ReactNode;
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-
-const stagger = {
-  visible: { transition: { staggerChildren: 0.1 } },
-};
-
+/** Product / sector landing hero, built from the same tokens and type scale as the homepage hero. */
 export default function ProductHero({
   badge,
   title,
   description,
   primaryButton,
   secondaryButton,
-  accentColor = '#7c3aed',
-  backgroundGradient = 'linear-gradient(135deg, rgba(124,58,237,0.05) 0%, transparent 65%)',
   image,
 }: ProductHeroProps) {
   return (
     <section
-      style={{
-        position: 'relative',
-        minHeight: '100svh',
-        display: 'flex',
-        alignItems: 'center',
-        overflowX: 'hidden',
-        overflowY: 'clip',
-        paddingTop: '68px',
-        background: '#ffffff',
-      }}
+      className="relative flex items-center overflow-x-hidden bg-home-surface-warm"
+      style={{ minHeight: '100svh', overflowY: 'clip', paddingTop: 'var(--header-h)' }}
     >
-      {/* Subtle grid overlay */}
-      <div className="grid-bg" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
-
-      {/* Gradient glow background */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: 'clamp(300px, 50vw, 640px)',
-          height: 'clamp(300px, 50vw, 640px)',
-          background: backgroundGradient,
-          pointerEvents: 'none',
-        }}
-      />
-
-      <div className="section-container section-py w-full flex flex-col lg:grid lg:grid-cols-2 items-center gap-10 lg:gap-20">
-        {/* Left: Text */}
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-10 px-5 py-12 sm:px-6 lg:grid lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-16">
         <motion.div
-          variants={stagger}
+          variants={heroStaggerGroup}
           initial="hidden"
           animate="visible"
-          className="flex flex-col gap-6 items-center lg:items-start text-center lg:text-left"
+          className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left"
         >
-          {/* Badge */}
           {badge && (
-            <motion.div variants={fadeUp}>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '6px 14px',
-                  borderRadius: '999px',
-                  background: `${accentColor}0d`,
-                  border: `1px solid ${accentColor}24`,
-                  fontSize: '12px',
-                  fontWeight: 700,
-                  color: accentColor,
-                  letterSpacing: '0.04em',
-                }}
-              >
-                ✦ {badge}
-              </div>
-            </motion.div>
+            <motion.p
+              variants={heroFadeUpItem}
+              className="font-home-sans inline-flex rounded-home-full border border-home-border bg-home-bg px-3.5 py-1.5 text-xs font-medium text-home-fg"
+            >
+              {badge}
+            </motion.p>
           )}
 
-          {/* Title */}
           <motion.h1
-            variants={fadeUp}
-            style={{
-              fontSize: 'clamp(28px, 3vw, 48px)',
-              fontWeight: 700,
-              color: '#0f172a',
-              lineHeight: 1.2,
-              maxWidth: '520px',
-            }}
+            variants={heroFadeUpItem}
+            className="font-home-sans max-w-[560px] text-[36px] font-semibold leading-[40px] tracking-[-0.02em] text-home-fg sm:text-[48px] sm:leading-[52px] sm:tracking-[-0.03em]"
           >
             {title}
           </motion.h1>
 
-          {/* Description */}
           <motion.p
-            variants={fadeUp}
-            style={{
-              color: '#64748b',
-              maxWidth: '480px',
-              fontSize: 'clamp(14px, 1.4vw, 16px)',
-              lineHeight: 1.8,
-              margin: 0,
-            }}
+            variants={heroFadeUpItem}
+            className="font-home-sans max-w-[52ch] text-[17px] leading-[26px] text-home-text-secondary sm:text-[18px] sm:leading-[28px]"
           >
             {description}
           </motion.p>
 
-          {/* CTAs */}
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 justify-center lg:justify-start">
-            {primaryButton && (
-              <Link
-                href={primaryButton.href}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 24px',
-                  borderRadius: '10px',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  color: 'white',
-                  background: `linear-gradient(135deg, ${accentColor}, ${accentColor}80)`,
-                  boxShadow: `0 4px 14px ${accentColor}40`,
-                }}
-              >
-                {primaryButton.label} <ArrowRight size={14} />
-              </Link>
-            )}
-            {secondaryButton && (
-              <Link
-                href={secondaryButton.href}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '12px 24px',
-                  borderRadius: '10px',
-                  fontSize: '14px',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  color: '#475569',
-                  background: 'transparent',
-                  border: '1px solid #e2e8f0',
-                }}
-              >
-                {secondaryButton.label} <ArrowRight size={14} />
-              </Link>
-            )}
-          </motion.div>
+          {(primaryButton || secondaryButton) && (
+            <motion.div variants={heroFadeUpItem} className="flex flex-col gap-3 sm:flex-row">
+              {primaryButton && (
+                <HomeButton variant="primary" asChild className="w-full sm:w-auto">
+                  <Link href={primaryButton.href}>
+                    {primaryButton.label}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </HomeButton>
+              )}
+              {secondaryButton && (
+                <HomeButton variant="outline" asChild className="w-full sm:w-auto">
+                  <Link href={secondaryButton.href}>
+                    {secondaryButton.label}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </HomeButton>
+              )}
+            </motion.div>
+          )}
         </motion.div>
 
-        {/* Right: Image/Content */}
         {image && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="flex justify-center items-center w-full"
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            className="flex w-full items-center justify-center"
           >
             {image}
           </motion.div>
