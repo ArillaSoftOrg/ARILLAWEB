@@ -6,6 +6,7 @@ import { CheckCircle, AlertCircle } from 'lucide-react';
 import { SERVICE_SLUGS } from '@/lib/services';
 import { getTodayDateStr, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 interface DraftData {
   service?: string;
@@ -877,6 +878,7 @@ export default function RandevualClient() {
           >
             Randevu Talebini Gönder
           </button>
+          <LegalNoticeLink className="text-slate-500" />
         </form>
       </div>
 

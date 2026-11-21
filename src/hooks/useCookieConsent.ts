@@ -8,14 +8,11 @@ import {
   CONSENT_VERSION,
   CONSENT_STORAGE_KEY,
 } from '@/lib/cookie-config';
+import { parseStoredConsent } from '@/lib/cookie-consent-storage';
 
 function readFromStorage(): ConsentRecord {
   try {
-    const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!raw) return DEFAULT_CONSENT;
-    const parsed = JSON.parse(raw) as ConsentRecord;
-    if (parsed.version !== CONSENT_VERSION) return DEFAULT_CONSENT;
-    return parsed;
+    return parseStoredConsent(localStorage.getItem(CONSENT_STORAGE_KEY));
   } catch {
     return DEFAULT_CONSENT;
   }
@@ -29,6 +26,15 @@ function writeToStorage(record: ConsentRecord): void {
   }
 }
 
+function buildRecord(categories: Omit<ConsentCategories, 'required'>): ConsentRecord {
+  return {
+    hasDecided: true,
+    categories: { required: true, ...categories },
+    savedAt: Date.now(),
+    version: CONSENT_VERSION,
+  };
+}
+
 export function useCookieConsent() {
   const [isMounted, setIsMounted] = useState(false);
   const [consentRecord, setConsentRecord] = useState<ConsentRecord>(DEFAULT_CONSENT);
@@ -38,38 +44,25 @@ export function useCookieConsent() {
     setIsMounted(true);
   }, []);
 
-  const acceptAll = useCallback(() => {
-    const record: ConsentRecord = {
-      hasDecided: true,
-      categories: { required: true, functional: true },
-      savedAt: Date.now(),
-      version: CONSENT_VERSION,
-    };
+  const commit = useCallback((record: ConsentRecord) => {
     writeToStorage(record);
     setConsentRecord(record);
   }, []);
+
+  const acceptAll = useCallback(() => {
+    commit(buildRecord({ functional: true, analytics: true, marketing: true }));
+  }, [commit]);
 
   const rejectOptional = useCallback(() => {
-    const record: ConsentRecord = {
-      hasDecided: true,
-      categories: { required: true, functional: false },
-      savedAt: Date.now(),
-      version: CONSENT_VERSION,
-    };
-    writeToStorage(record);
-    setConsentRecord(record);
-  }, []);
+    commit(buildRecord({ functional: false, analytics: false, marketing: false }));
+  }, [commit]);
 
-  const savePreferences = useCallback((categories: Omit<ConsentCategories, 'required'>) => {
-    const record: ConsentRecord = {
-      hasDecided: true,
-      categories: { required: true, ...categories },
-      savedAt: Date.now(),
-      version: CONSENT_VERSION,
-    };
-    writeToStorage(record);
-    setConsentRecord(record);
-  }, []);
+  const savePreferences = useCallback(
+    (categories: Omit<ConsentCategories, 'required'>) => {
+      commit(buildRecord(categories));
+    },
+    [commit],
+  );
 
   return { isMounted, consentRecord, acceptAll, rejectOptional, savePreferences };
 }

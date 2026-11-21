@@ -10,12 +10,15 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { COOKIE_CATEGORIES, COOKIE_ENTRIES, type CategoryId } from '@/lib/cookie-config';
+import { Link } from '@/i18n/navigation';
+import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 import { useCookieConsentContext } from './CookieConsentProvider';
 
 const LABELS = {
   title: 'Çerez Tercihleri',
   description:
-    'Hangi çerezlere ve tarayıcı depolama alanlarına izin vermek istediğinizi seçebilirsiniz. Zorunlu olanlar her zaman etkindir.',
+    'Hangi çerezlere ve tarayıcı depolama alanlarına izin vermek istediğinizi seçebilirsiniz. Zorunlu olanlar her zaman etkindir. Tercihlerinizi sayfa altındaki "Çerez Tercihleri" bağlantısından istediğiniz zaman değiştirebilirsiniz; analitik veya pazarlama iznini geri çektiğinizde izleme durması için sayfa yenilenir.',
+  policy: 'Çerez Politikası',
   save: 'Tercihleri Kaydet',
   acceptAll: 'Tümünü Kabul Et',
   rejectOptional: 'Yalnızca Zorunlu',
@@ -31,7 +34,7 @@ const LABELS = {
   } as Record<string, string>,
 };
 
-type Draft = { functional: boolean };
+type Draft = { functional: boolean; analytics: boolean; marketing: boolean };
 
 export function CookiePreferencesModal() {
   const {
@@ -45,6 +48,8 @@ export function CookiePreferencesModal() {
 
   const [draft, setDraft] = useState<Draft>({
     functional: consentRecord.categories.functional,
+    analytics: consentRecord.categories.analytics,
+    marketing: consentRecord.categories.marketing,
   });
   const [expandedCategory, setExpandedCategory] = useState<CategoryId | null>(null);
 
@@ -53,6 +58,8 @@ export function CookiePreferencesModal() {
 
     setDraft({
       functional: consentRecord.categories.functional,
+      analytics: consentRecord.categories.analytics,
+      marketing: consentRecord.categories.marketing,
     });
   }, [preferencesOpen, consentRecord]);
 
@@ -88,6 +95,16 @@ export function CookiePreferencesModal() {
             <DialogDescription style={{ color: '#94a3b8', marginTop: '6px' }}>
               {LABELS.description}
             </DialogDescription>
+            {LEGAL_PAGES_VISIBLE && (
+              <Link
+                href={LEGAL_PATHS.cookies}
+                locale="tr"
+                onClick={() => setPreferencesOpen(false)}
+                style={{ color: '#C7F36B', fontSize: '13px', textDecoration: 'underline' }}
+              >
+                {LABELS.policy}
+              </Link>
+            )}
           </DialogHeader>
         </div>
 

@@ -42,7 +42,10 @@
     "location": "Konyaaltı / Antalya",
     "contactCta": "Free Discovery Call",
     "copyright": "All rights reserved.",
-    "cookiePrefs": "Cookie Preferences"
+    "cookiePrefs": "Cookie Preferences",
+    "privacyPolicy": "Privacy Policy",
+    "kvkkNotice": "KVKK Notice",
+    "cookiePolicy": "Cookie Policy"
   },
   "forms": {
     "contact": {
@@ -97,7 +100,6 @@
       "sending": "Sending...",
       "successTitle": "Quote Request Received!",
       "successBody": "We will send you a detailed quote within 1-2 business days.",
-      "successEmail": "A confirmation email has been sent to your address.",
       "newRequest": "New Quote Request",
       "error": "Form could not be submitted. Please try again."
     },

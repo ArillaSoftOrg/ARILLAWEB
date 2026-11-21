@@ -10,6 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { contactSchema, type ContactFormValues } from '@/lib/validations/contact';
 import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -113,6 +114,7 @@ export default function ContactForm() {
           t('submit')
         )}
       </Button>
+      <LegalNoticeLink className="text-slate-500" />
     </form>
   );
 }

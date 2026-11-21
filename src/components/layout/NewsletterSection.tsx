@@ -10,6 +10,7 @@ import { HomeButton } from '@/components/home/ui/HomeButton';
 import '@/lib/home-fonts';
 import { newsletterSchema, type NewsletterFormValues } from '@/lib/validations/newsletter';
 import { CheckCircle, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 export default function NewsletterSection() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -93,6 +94,7 @@ export default function NewsletterSection() {
                     )}
                   </HomeButton>
                 </div>
+                <LegalNoticeLink className="text-home-text-muted" />
               </form>
             )}
           </div>

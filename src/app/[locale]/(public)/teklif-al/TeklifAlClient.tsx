@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { teklifAlSchema, type TeklifAlFormValues } from '@/lib/validations/teklif-al';
 import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 const SOLUTION_LABELS: Record<string, string> = {
   QR_MENU: 'QR Menü Sistemi',
@@ -57,8 +58,7 @@ export default function TeklifAlClient() {
       <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
         <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-green-800 mb-2">Teklif Talebiniz Alındı!</h3>
-        <p className="text-green-600 mb-2">1-2 iş günü içinde size detaylı teklif sunacağız.</p>
-        <p className="text-sm text-green-500 mb-4">E-posta adresinize onay mesajı gönderildi.</p>
+        <p className="text-green-600 mb-4">1-2 iş günü içinde size detaylı teklif sunacağız.</p>
         <Button variant="secondary" onClick={() => setStatus('idle')}>
           Yeni Teklif Talebi
         </Button>
@@ -160,6 +160,7 @@ export default function TeklifAlClient() {
           'Teklif Talebi Gönder'
         )}
       </HomeButton>
+      <LegalNoticeLink className="text-home-text-muted" />
     </form>
   );
 }

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ArrowLeft, Calendar, Clock, Sun, Moon } from "lucide-react";
 import BlogMediaCard from "@/components/blog/BlogMediaCard";
+import { useCookieConsentContext } from "@/components/cookie/CookieConsentProvider";
 import { BlogPost, BlogSection } from "@/lib/blog-data";
 import styles from "./BlogDetail.module.css";
 
@@ -18,14 +19,30 @@ const HEADING_SCROLL_OFFSET = "calc(92px + var(--bar-h, 0px) + 16px)";
 // ─────────────────────────────────────────────
 function useBlogTheme() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  // The chosen theme is a persistent preference, so it is only stored/read with
+  // the visitor's functional-cookie consent. Without it the toggle still works
+  // for the current page view.
+  const { isMounted, consentRecord } = useCookieConsentContext();
+  const canPersist = isMounted && consentRecord.categories.functional;
   useEffect(() => {
-    const saved = localStorage.getItem("blog-reading-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
-  }, []);
+    if (!canPersist) return;
+    try {
+      const saved = localStorage.getItem("blog-reading-theme");
+      if (saved === "light" || saved === "dark") setTheme(saved);
+    } catch {
+      // storage unavailable
+    }
+  }, [canPersist]);
   const toggle = () => {
     setTheme((t) => {
       const next = t === "dark" ? "light" : "dark";
-      localStorage.setItem("blog-reading-theme", next);
+      if (canPersist) {
+        try {
+          localStorage.setItem("blog-reading-theme", next);
+        } catch {
+          // storage unavailable
+        }
+      }
       return next;
     });
   };

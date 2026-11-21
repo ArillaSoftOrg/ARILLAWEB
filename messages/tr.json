@@ -42,7 +42,10 @@
     "location": "Konyaaltı / Antalya",
     "contactCta": "Ücretsiz Keşif Görüşmesi",
     "copyright": "Tüm hakları saklıdır.",
-    "cookiePrefs": "Çerez Tercihleri"
+    "cookiePrefs": "Çerez Tercihleri",
+    "privacyPolicy": "Gizlilik Politikası",
+    "kvkkNotice": "KVKK Aydınlatma Metni",
+    "cookiePolicy": "Çerez Politikası"
   },
   "forms": {
     "contact": {
@@ -97,7 +100,6 @@
       "sending": "Gönderiliyor...",
       "successTitle": "Teklif Talebiniz Alındı!",
       "successBody": "1-2 iş günü içinde size detaylı teklif sunacağız.",
-      "successEmail": "E-posta adresinize onay mesajı gönderildi.",
       "newRequest": "Yeni Teklif Talebi",
       "error": "Form gönderilemedi. Lütfen tekrar deneyin."
     },

@@ -1,0 +1,93 @@
+# Analytics: GTM, GA4 ve Consent Mode kurulumu
+
+- GTM container: `GTM-PFSJXTZK`
+- GA4 ölçüm kimliği: `G-NM6EZ5Z2CZ`
+- Kod: `src/lib/analytics/gtm.ts`, `src/components/cookie/ConsentedScripts.tsx`
+- Testler: `npm run test:analytics` (birim), `npm run test:analytics:e2e` (izole gerçek tarayıcı, önce `npm run build`)
+
+## Kodun davranışı (özet)
+
+| Durum | Sonuç |
+|---|---|
+| İlk ziyaret, izin yok / reddedildi | GTM hiç yüklenmez, `dataLayer`'a dokunulmaz, Google'a istek gitmez |
+| Analytics ve/veya marketing izni (ilk ziyaret veya kayıtlı) | `consent default` (hepsi denied), `consent update` (gerçek tercih), `gtm.js` sırasıyla, aynı sayfada |
+| Sonradan analytics izni (GTM zaten yüklü) | `consent update`, ardından tam bir kez `cookie_consent_update` olayı |
+| Sonradan marketing izni | `consent update`, ardından tam bir kez `marketing_consent_granted` olayı |
+| İzin geri çekme | `consent update (denied)`, eşleşen çerezler silinir, sayfa yenilenir |
+| Yalnızca marketing izni | GTM yüklenir, analytics denied, `ga-disable-G-NM6EZ5Z2CZ = true` |
+| App Router geçişi | İlk görüntülemeden sonraki her rota değişimi için tam bir `virtual_page_view` |
+| Preview, localhost, dev | Hiçbir şey çalışmaz (yalnızca `arillasoft.com` ve `www.arillasoft.com`, `NODE_ENV=production`) |
+
+Not: `PageTransition` (`key={pathname}`) her rota değişiminde public layout'u yeniden monte eder. Bu yüzden GTM durumu, izin durumu ve son rota `window` üzerinde tutulur, React durumunda değil.
+
+## Tek page_view stratejisi
+
+- **İlk görüntüleme** (GTM'in yüklendiği sayfa, ya da analytics iznin sonradan verildiği sayfa): Google etiketinin kendi otomatik `page_view`'ı.
+- **Sonraki rota değişimleri:** kodun gönderdiği `virtual_page_view` olayı, GTM'de tek bir GA4 `page_view` olay etiketine bağlı.
+- GTM'de **History Change tetikleyicisi kullanılmaz**, GA4'te "tarayıcı geçmişi olaylarına dayalı sayfa değişiklikleri" kapatılır. Aksi halde her geçiş iki kez sayılır.
+- Yalnızca `pathname` değişimi sayılır, sorgu parametresi değişimi sayılmaz.
+
+## GTM panelinde yapılacaklar (manuel)
+
+1. **Veri Katmanı Değişkenleri** (Variables > New > Data Layer Variable, sürüm 2): `page_location`, `page_referrer`, `page_title`, `page_path`.
+2. **Tetikleyiciler** (Triggers > New > Custom Event, "tam eşleşme"):
+   - `cookie_consent_update`
+   - `virtual_page_view`
+   - History Change tetikleyicisi **oluşturmayın**.
+3. **Google etiketi** (`G-NM6EZ5Z2CZ`, var olan):
+   - Tetikleyiciler: `Initialization - All Pages` **ve** `cookie_consent_update`.
+   - Ek izin: `analytics_storage` (kalsın, aşağıdaki nota bakın).
+   - `send_page_view` ayarını değiştirmeyin (varsayılan açık kalsın, ilk görüntüleme bundan gelir).
+4. **Yeni GA4 olay etiketi** `GA4 - page_view (SPA)`:
+   - Olay adı `page_view`, ölçüm kimliği `G-NM6EZ5Z2CZ` (veya Google etiketi ayarı).
+   - Olay parametreleri: `page_location` = `{{DLV page_location}}`, `page_referrer` = `{{DLV page_referrer}}`, `page_title` = `{{DLV page_title}}`.
+   - Tetikleyici: `virtual_page_view`. Ek izin: `analytics_storage`.
+5. **GA4 yönetim paneli:** Veri akışı > Gelişmiş ölçüm > Sayfa görüntülemeleri > Gelişmiş ayarlar > "Tarayıcı geçmişi olaylarına dayalı sayfa değişiklikleri" **kapalı**.
+6. **GTM Yönetici > Container ayarları:** "Enable consent overview" açık (izin durumlarını panelde görmek için).
+7. **Doğrulama:** `Preview` ile `https://arillasoft.com` üzerinde şunlar (aşağıdaki liste), ardından `Submit` ile yayınlayın.
+8. GTM'de Meta Pixel / Google Ads etiketi **eklemeyin** (henüz).
+
+### Ek izin kontrolü hakkında not
+
+Google'ın yardım sayfası, Google etiketlerinin kendi yerleşik izin kontrolü olduğunu ve ek kontrolle birlikte kullanımda "düzgün çalışmayabileceğini" söylüyor. Bu sitede bilerek "basic" model seçildi: izin yoksa etiket hiç ateşlenmesin, çerezsiz ping de gönderilmesin. Marketing-only ziyaretçide (GTM yüklü, analytics yok) GA4'ü engelleyen tek şey bu ek kontrol ve `ga-disable` bayrağıdır. Bu yüzden kontrolü bırakıyoruz. `ga-disable` bayrağının GTM üzerinden yüklenen Google etiketinde işlediği Google dokümantasyonunda yazmıyor, yalnızca ek savunma sayın ve Tag Assistant'ta doğrulayın.
+
+### Preview doğrulama listesi (arillasoft.com, gizli pencere)
+
+| Senaryo | Beklenen (Tag Assistant) |
+|---|---|
+| Banner'dan "Tümünü Reddet" | GTM yüklenmez, `gtm.js` isteği yok |
+| İlk ziyaret, "Tümünü Kabul Et" | Aynı sayfada Google etiketi `Initialization`'da ateşlenir, tek `page_view`; Consent sekmesinde analytics granted |
+| Kayıtlı analytics izniyle yeniden ziyaret | Aynı, tek `page_view` |
+| Yalnızca marketing izni | GTM yüklü; Google etiketi **Blocked** ("Not fired"), GA4 hit'i yok |
+| Marketing açıkken sonradan analytics | `cookie_consent_update` olayında Google etiketi ateşlenir, tek `page_view`, Consent sekmesinde `consent update` olayın **öncesinde** |
+| Analytics açıkken sonradan marketing | `marketing_consent_granted`, Google etiketi **yeniden ateşlenmez** |
+| Analytics'i geri çekme | Sayfa yenilenir, GA4 hit'i kesilir, `_ga*` çerezleri silinir |
+| Bir sayfadan diğerine geçiş | Tam bir `virtual_page_view` ve tek GA4 `page_view`, `page_title` yeni sayfanın başlığı |
+
+`consent update` komutlarının GTM tarafından olaydan önce işlendiğini Google yalnızca şablon API'leri (`setDefaultConsentState`, `updateConsentState`) için garanti ediyor, ham `dataLayer` komutları için garanti etmiyor. Kod komutu olaydan önce itiyor (kuyruk sırası), ama kanıt Tag Assistant'taki sıradır. Sıra bozuk çıkarsa Google etiketi engellenir (veri kaybı, gizlilik ihlali değil). O durumda tek seçenek GTM'de bir Consent Initialization şablonu (Consent API) kurmaktır.
+
+## Gelecekteki reklam olayları için sözleşme (henüz uygulanmadı)
+
+Kurallar:
+
+- Olaylar yalnızca GTM sayfadayken `dataLayer`'a itilir. İzin yoksa hiçbir şey itilmez (mevcut `pushVirtualPageView` gibi).
+- `dataLayer`'a kişisel veri (ad, e-posta, telefon, mesaj) **konmaz**.
+- Olay yalnızca sunucudan başarılı yanıt (`res.ok`) alındıktan sonra, gönderim başına bir kez itilir.
+- Her dönüşüm olayına benzersiz `event_id` konur (tarayıcı etiketi ile ileride Conversions API arasında tekilleştirme için).
+- Reklam etiketleri GTM'de ek izin ister: Google Ads `ad_storage` + `ad_user_data` (+ remarketing için `ad_personalization`), Meta için `ad_storage` + `ad_user_data` + `ad_personalization`.
+- Geç başlatma: reklam etiketlerinin başlatma tetikleyicileri `Initialization - All Pages` **ve** `marketing_consent_granted`.
+
+| Olay | Parametreler | GA4 | Google Ads | Meta |
+|---|---|---|---|---|
+| `generate_lead` | `form_id` (`contact`, `quote`, `teklif_al`, `appointment`, `design_inquiry`), `solution?`, `event_id` | `generate_lead` | Lead dönüşümü | `Lead` |
+| `contact_click` | `contact_method` (`whatsapp`, `email`, `phone`), `placement` (`footer`, `chat_widget`, `city_page`, `design_inquiry`), `event_id` | `contact` (özel) | Contact dönüşümü | `Contact` |
+| `newsletter_signup` | `form_id: newsletter`, `event_id` | `newsletter_signup` (özel) | yok | `Lead` (isteğe bağlı) |
+
+Tetik noktaları (bugün ölçülmüyor): WhatsApp bağlantıları (`Footer`, `SupportChatWidget`, `DesignInquiryForm`, şehir sayfası), `mailto:` (Footer), form başarıları (`ContactForm`, `ContactFormDark`, `QuoteForm`, `TeklifAlClient`, `RandevualClient`, `NewsletterSection`, `DesignInquiryForm`).
+
+## Üretime geçiş öncesi kontrol
+
+- GTM çalışma alanındaki değişiklikler **yayınlanmadan** canlıda GA4 çalışmaz. Yayınlanmış container sürümünde (kontrol edildi) GA4 etiketi ve `cookie_consent_update` tetikleyicisi yok.
+- Yukarıdaki Preview listesi geçmeden yayınlamayın.
+- Hukuki sayfalar yayında değilken banner/pencerede politika bağlantısı çıkmaz. Analytics'i canlıya almadan önce KVKK aydınlatma ve çerez politikası metinlerinin yayında olması gerekir (`LEGAL_PAGES_READY`).
+- AdSense/Google CMP durumu ayrıca çözülmeli (bu çalışma AdSense'e dokunmaz).

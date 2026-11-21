@@ -14,6 +14,7 @@ import {
 } from '@/lib/en-site-data';
 import { getAllSolutionSlugs } from '@/lib/solutions';
 import { getIndexableCities, cityHref } from '@/lib/cities-data';
+import { LEGAL_PAGES_READY, LEGAL_PATHS } from '@/lib/legal/config';
 
 // Sectoral Software / Services / Web Design Examples routes for a given locale. EN uses
 // `/services`, `/sectoral-software`, `/web-design-examples`; TR reuses the site's existing
@@ -74,6 +75,15 @@ const KURUMSAL_TR_ONLY_PATHS = [
   { path: '/kurumsal/hakkimizda', priority: 0.7, changeFrequency: 'monthly' as const },
   { path: '/kurumsal/kariyer', priority: 0.5, changeFrequency: 'monthly' as const },
   { path: '/kurumsal/iletisim', priority: 0.6, changeFrequency: 'monthly' as const },
+  // Legal pages stay out of the sitemap until the placeholders are resolved
+  // (see src/lib/legal/config.ts).
+  ...(LEGAL_PAGES_READY
+    ? Object.values(LEGAL_PATHS).map((path) => ({
+        path,
+        priority: 0.3,
+        changeFrequency: 'yearly' as const,
+      }))
+    : []),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

@@ -17,6 +17,8 @@ import { ConsentedScripts } from '@/components/cookie/ConsentedScripts';
 import { routing } from '@/i18n/routing';
 import { getSiteSettings } from '@/lib/settings-actions';
 import { COMPANY_CONTACT } from '@/lib/constants/company';
+import LegalLinksBar from '@/components/legal/LegalLinksBar';
+import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS, isLegalPath } from '@/lib/legal/config';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,18 +38,21 @@ export default async function PublicLayout({ children }: { children: React.React
   const publicPath = stripLocale(pathname);
   const isBlogPath = publicPath === '/kurumsal/blog' || publicPath.startsWith('/kurumsal/blog/');
   const isHomePath = publicPath === '/';
+  const isLegalPage = isLegalPath(publicPath);
   const isAdminPreview = await hasValidAdminSession();
   const settings = await getSiteSettings();
   const maintenanceModeEnabled = settings.maintenanceModeEnabled;
+  // Legal pages stay reachable during maintenance (only once they are published,
+  // see LEGAL_PAGES_VISIBLE), so privacy information is never taken offline.
   const showMaintenance =
-    maintenanceModeEnabled && !isAdminPreview;
+    maintenanceModeEnabled && !isAdminPreview && !(isLegalPage && LEGAL_PAGES_VISIBLE);
   const pathSegments = pathname.split('/').filter(Boolean);
   const locale = routing.locales.includes(pathSegments[0] as (typeof routing.locales)[number])
     ? pathSegments[0]
     : routing.defaultLocale;
   const announcementConfigs = showMaintenance ? [] : await getActiveCampaignBars();
   const faqs =
-    !showMaintenance && !isBlogPath && !isHomePath
+    !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage
       ? await getFaqsByPage(publicPathToSlug(publicPath)).catch(() => [])
       : [];
 
@@ -69,9 +74,11 @@ export default async function PublicLayout({ children }: { children: React.React
         <main className="flex-1" style={{ paddingTop: 'var(--bar-h, 0px)' }}>
           {showMaintenance ? <MaintenanceNotice locale={locale} /> : children}
         </main>
-        {!showMaintenance && !isBlogPath && !isHomePath && <FAQSection faqs={faqs} />}
-        {!showMaintenance && !isBlogPath && !isHomePath && <NewsletterSection />}
+        {!showMaintenance && !isBlogPath && !isHomePath && !isLegalPage && <FAQSection faqs={faqs} />}
+        {!showMaintenance && !isBlogPath && !isHomePath && !isLegalPage && <NewsletterSection />}
         {!showMaintenance && !isBlogPath && <Footer />}
+        {/* Blog hides the full Footer; keep cookie preferences and legal links reachable. */}
+        {!showMaintenance && isBlogPath && <LegalLinksBar />}
       </BrandIntroShell>
       <CookieBanner />
       <CookiePreferencesModal />
@@ -218,6 +225,15 @@ function MaintenanceNotice({ locale }: { locale: string }) {
         >
           İletişim için: {COMPANY_CONTACT.email}
         </p>
+        {LEGAL_PAGES_VISIBLE && (
+          <p style={{ marginTop: '12px', fontSize: '12.5px', color: 'rgba(248,230,210,0.42)' }}>
+            <a href={`/tr${LEGAL_PATHS.privacy}`} style={{ color: 'inherit' }}>Gizlilik Politikası</a>
+            {' · '}
+            <a href={`/tr${LEGAL_PATHS.kvkk}`} style={{ color: 'inherit' }}>KVKK Aydınlatma Metni</a>
+            {' · '}
+            <a href={`/tr${LEGAL_PATHS.cookies}`} style={{ color: 'inherit' }}>Çerez Politikası</a>
+          </p>
+        )}
       </div>
     </section>
   );

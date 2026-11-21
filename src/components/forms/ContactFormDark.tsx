@@ -8,6 +8,7 @@ import { contactSchema, type ContactFormValues } from "@/lib/validations/contact
 import { submitContactMessage } from "@/lib/contact-actions";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 const fieldBase =
     "font-home-sans w-full rounded-home-md border border-home-border-strong bg-home-bg px-4 py-3 text-sm text-home-fg placeholder-home-text-muted outline-none transition focus:border-home-primary focus:ring-2 focus:ring-home-primary-soft";
@@ -161,6 +162,7 @@ export default function ContactFormDark() {
                     </>
                 )}
             </button>
+            <LegalNoticeLink className="text-home-text-muted" />
         </form>
     );
 }

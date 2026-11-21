@@ -1,11 +1,16 @@
-export const CONSENT_VERSION = 2;
+export const CONSENT_VERSION = 3;
 export const CONSENT_STORAGE_KEY = 'cookie-consent';
 
-// Scope: app-specific functional preferences only (session drafts, announcement
-// dismissal, chat trigger timing). Google ad/analytics consent (AdSense, IAB TCF)
-// is owned exclusively by Google's certified CMP (AdSense > Privacy & messaging)
-// and must not be duplicated here — see src/components/cookie/ConsentedScripts.tsx.
-export type CategoryId = 'required' | 'functional';
+// Scope: app-level consent for first-party functional preferences (form drafts,
+// announcement dismissal, persistent blog reading theme) plus the analytics and marketing
+// tags managed through Google Tag Manager (see src/lib/analytics/gtm.ts and
+// src/components/cookie/ConsentedScripts.tsx).
+//
+// AdSense / IAB TCF consent is NOT handled here. It stays with Google's own CMP
+// (AdSense > Privacy & messaging) and the AdSense script is not gated on these
+// categories.
+export type CategoryId = 'required' | 'functional' | 'analytics' | 'marketing';
+export type OptionalCategoryId = Exclude<CategoryId, 'required'>;
 export type StorageType = 'cookie' | 'localStorage' | 'sessionStorage';
 
 export type CookieEntry = {
@@ -27,6 +32,8 @@ export type CookieCategory = {
 export type ConsentCategories = {
   required: true;
   functional: boolean;
+  analytics: boolean;
+  marketing: boolean;
 };
 
 export type ConsentRecord = {
@@ -38,7 +45,7 @@ export type ConsentRecord = {
 
 export const DEFAULT_CONSENT: ConsentRecord = {
   hasDecided: false,
-  categories: { required: true, functional: false },
+  categories: { required: true, functional: false, analytics: false, marketing: false },
   savedAt: 0,
   version: CONSENT_VERSION,
 };
@@ -54,6 +61,20 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
     id: 'functional',
     label: 'İşlevsel Çerezler',
     description: 'Form taslakları ve oturum tercihlerinizi hatırlayarak kullanıcı deneyimini iyileştirir.',
+    required: false,
+  },
+  {
+    id: 'analytics',
+    label: 'Analitik Çerezler',
+    description:
+      'Siteyi nasıl kullandığınızı anlamamızı sağlar (Google Analytics, Google Tag Manager üzerinden). Siz izin vermeden etkinleşmez.',
+    required: false,
+  },
+  {
+    id: 'marketing',
+    label: 'Pazarlama Çerezleri',
+    description:
+      'İlgi alanlarınıza uygun içerik ve reklamlar sunmak ve reklam performansını ölçmek için kullanılır. Siz izin vermeden etkinleşmez.',
     required: false,
   },
 ];
@@ -90,5 +111,53 @@ export const COOKIE_ENTRIES: CookieEntry[] = [
     description: 'Bu oturumda kapattığınız duyuru bildirimlerini tekrar göstermemek için hatırlar.',
     category: 'functional',
     type: 'sessionStorage',
+  },
+  {
+    name: 'NEXT_LOCALE',
+    domain: 'arillasoft.com',
+    duration: 'Oturum süresi',
+    description: 'Seçtiğiniz site dilini (TR/EN) hatırlar. Sitenin dil yönlendirmesi için gereklidir.',
+    category: 'required',
+    type: 'cookie',
+  },
+  {
+    name: 'arilla-brand-intro:v1',
+    domain: 'Yalnızca bu site',
+    duration: 'Oturum süresi',
+    description: 'Açılış animasyonunun aynı oturumda tekrar oynatılmaması için bir işaret tutar. Kişisel veri içermez.',
+    category: 'required',
+    type: 'sessionStorage',
+  },
+  {
+    name: 'support-chat-auto-triggered, support-chat-interacted, support-chat-dismissed',
+    domain: 'Yalnızca bu site',
+    duration: 'Oturum süresi',
+    description: 'Destek sohbet balonunun aynı oturumda tekrar tekrar açılmaması için durumunu tutar. Kişisel veri içermez.',
+    category: 'required',
+    type: 'sessionStorage',
+  },
+  {
+    name: 'blog-reading-theme',
+    domain: 'Yalnızca bu site',
+    duration: 'Kalıcı',
+    description: 'Blog yazılarında seçtiğiniz okuma temasını (açık/koyu) bir sonraki ziyaretinizde hatırlar.',
+    category: 'functional',
+    type: 'localStorage',
+  },
+  {
+    name: '_ga, _ga_*',
+    domain: 'arillasoft.com',
+    duration: '2 yıl',
+    description: 'Google Analytics tarafından ziyaretçileri ayırt etmek ve oturum istatistikleri üretmek için kullanılır.',
+    category: 'analytics',
+    type: 'cookie',
+  },
+  {
+    name: '_gcl_au',
+    domain: 'arillasoft.com',
+    duration: '3 ay',
+    description: 'Google reklam dönüşümlerini ölçmek için kullanılır.',
+    category: 'marketing',
+    type: 'cookie',
   },
 ];

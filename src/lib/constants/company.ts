@@ -51,3 +51,22 @@ export const COMPANY_CONTACT = {
   /** Supplied by the business owner; kept as the "view on the map" link. Not parsed for an address — see the note above. */
   googleMapsUrl: 'https://share.google/YmxPBVWI2D0QtPh0o',
 } as const;
+
+/**
+ * Legal identity used by the Privacy Policy, KVKK Aydınlatma Metni and Cookie
+ * Policy pages (src/lib/legal). NOT yet confirmed by the business owner. Every
+ * value in the `[DOLDURULACAK: …]` format is a visible placeholder: replace it
+ * with the real value here and nowhere else. Do not invent values. See
+ * src/lib/legal/config.ts for the publish gate.
+ */
+export const COMPANY_LEGAL = {
+  legalName: '[DOLDURULACAK: şirket unvanı]',
+  companyType: '[DOLDURULACAK: şahıs / Ltd. Şti. / A.Ş.]',
+  taxOffice: '[DOLDURULACAK: vergi dairesi]',
+  taxNumber: '[DOLDURULACAK: vergi numarası]',
+  mersisNumber: '[DOLDURULACAK: MERSİS / ticaret sicil numarası]',
+  address: '[DOLDURULACAK: açık adres]',
+  kepAddress: '[DOLDURULACAK: KEP adresi]',
+  /** Contact for data-subject requests (KVKK m.11). */
+  requestEmail: '[DOLDURULACAK: KVKK başvuru e-posta adresi]',
+} as const;

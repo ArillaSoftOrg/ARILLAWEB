@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { whatsappUrl as buildWhatsappUrl } from "@/lib/constants/company";
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 type DesignInquiryFormProps = {
   projectId: string;
@@ -102,6 +103,7 @@ export default function DesignInquiryForm({
           <Button type="submit" size="lg" className="w-full rounded-[10px] bg-[#2B4BF2] hover:bg-[#6B3BF0]" disabled={status === "loading"}>
             {status === "loading" ? <><Loader2 className="h-4 w-4 animate-spin" /> Gönderiliyor...</> : "Tasarım için görüşme iste"}
           </Button>
+          <LegalNoticeLink className="mt-0 text-white/50" />
         </form>
       )}
 

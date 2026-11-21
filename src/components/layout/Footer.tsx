@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
 import { SOCIAL_LINKS, whatsappUrl, COMPANY_CONTACT } from '@/lib/constants/company';
+import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 import '@/lib/home-fonts';
 
 export default function Footer() {
@@ -181,23 +182,39 @@ export default function Footer() {
           <p className="font-home-sans text-[12.5px] text-home-text-muted">
             © {currentYear} Arillasoft. {t('copyright')}
           </p>
-          <button
-            type="button"
-            onClick={() => setPreferencesOpen(true)}
-            className="font-home-sans text-[12.5px] text-home-text-muted"
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: 'pointer',
-              color: 'var(--home-text-muted)',
-              padding: '0',
-              transition: 'color 0.15s',
-            }}
-            onMouseOver={(e) => (e.currentTarget.style.color = 'var(--home-primary)')}
-            onMouseOut={(e) => (e.currentTarget.style.color = 'var(--home-text-muted)')}
-          >
-            {t('cookiePrefs')}
-          </button>
+          <nav aria-label="Hukuki" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {LEGAL_PAGES_VISIBLE && ([
+              ['privacyPolicy', LEGAL_PATHS.privacy],
+              ['kvkkNotice', LEGAL_PATHS.kvkk],
+              ['cookiePolicy', LEGAL_PATHS.cookies],
+            ] as const).map(([key, href]) => (
+              <Link
+                key={key}
+                href={href}
+                locale="tr"
+                className="font-home-sans text-[12.5px] text-home-text-muted no-underline transition-colors duration-150 hover:text-home-primary"
+              >
+                {t(key)}
+              </Link>
+            ))}
+            <button
+              type="button"
+              onClick={() => setPreferencesOpen(true)}
+              className="font-home-sans text-[12.5px] text-home-text-muted"
+              style={{
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: 'var(--home-text-muted)',
+                padding: '0',
+                transition: 'color 0.15s',
+              }}
+              onMouseOver={(e) => (e.currentTarget.style.color = 'var(--home-primary)')}
+              onMouseOut={(e) => (e.currentTarget.style.color = 'var(--home-text-muted)')}
+            >
+              {t('cookiePrefs')}
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

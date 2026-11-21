@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { quoteSchema, type QuoteFormValues } from '@/lib/validations/quote';
 import { PROJECT_TYPE_LABELS, BUDGET_RANGE_LABELS, PLATFORM_LABELS } from '@/lib/constants';
 import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 
 export default function QuoteForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -52,8 +53,7 @@ export default function QuoteForm() {
       <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
         <CheckCircle className="h-12 w-12 text-green-500 mx-auto mb-4" />
         <h3 className="text-lg font-semibold text-green-800 mb-2">{t('successTitle')}</h3>
-        <p className="text-green-600 mb-2">{t('successBody')}</p>
-        <p className="text-sm text-green-500 mb-4">{t('successEmail')}</p>
+        <p className="text-green-600 mb-4">{t('successBody')}</p>
         <Button variant="secondary" onClick={() => setStatus('idle')}>
           {t('newRequest')}
         </Button>
@@ -219,6 +219,7 @@ export default function QuoteForm() {
           t('submit')
         )}
       </Button>
+      <LegalNoticeLink className="text-slate-500" />
     </form>
   );
 }

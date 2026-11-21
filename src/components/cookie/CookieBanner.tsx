@@ -2,14 +2,18 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from '@/i18n/navigation';
+import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 import { useCookieConsentContext } from './CookieConsentProvider';
 import styles from './CookieBanner.module.css';
 
 const LABELS = {
-  description: 'Size daha iyi bir deneyim sunmak için çerezleri kullanıyoruz.',
+  description:
+    'Zorunlu çerezleri her zaman kullanırız. Analitik ve pazarlama çerezlerini ise yalnızca onayınızla kullanırız.',
   acceptAll: 'Tümünü Kabul Et',
   rejectOptional: 'Tümünü Reddet',
   preferences: 'Tercihleri Göster',
+  policy: 'Çerez Politikası',
 };
 
 export function CookieBanner() {
@@ -39,7 +43,14 @@ export function CookieBanner() {
                 <span className={styles.icon} aria-hidden="true">
                   🍪
                 </span>
-                <p className={styles.text}>{LABELS.description}</p>
+                <p className={styles.text}>
+                  {LABELS.description}{' '}
+                  {LEGAL_PAGES_VISIBLE && (
+                    <Link href={LEGAL_PATHS.cookies} locale="tr" style={{ textDecoration: 'underline' }}>
+                      {LABELS.policy}
+                    </Link>
+                  )}
+                </p>
               </div>
 
               <div className={styles.actions}>

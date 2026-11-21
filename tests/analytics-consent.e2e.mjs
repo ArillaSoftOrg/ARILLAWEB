@@ -1,0 +1,307 @@
+/**
+ * Real-browser check of the consent -> GTM flow, fully isolated.
+ *
+ * Isolation (nothing here can reach Google or pollute production analytics):
+ *  - Chromium maps arillasoft.com to 127.0.0.1 for THIS process only, so the
+ *    production hostname gate is satisfied honestly against a local `next start`.
+ *  - Every request that is not the local server is aborted, except gtm.js, which
+ *    is answered by a local stub that only snapshots the dataLayer. The real
+ *    container is never loaded, so no tag can fire and no hit can be sent.
+ *
+ * What it proves: what the page puts on the dataLayer, in which order, and when
+ * gtm.js is requested. What it cannot prove: how the real container evaluates
+ * consent (use GTM Preview / Tag Assistant for that, see docs/analytics-gtm.md).
+ *
+ * Prerequisite: `npm run build`. Run: `npm run test:analytics:e2e`.
+ */
+import assert from 'node:assert/strict';
+import { spawn, execSync } from 'node:child_process';
+import { chromium } from 'playwright';
+
+const PORT = 3113;
+const HOST = 'arillasoft.com';
+const BASE = `http://${HOST}:${PORT}`;
+const GA4_FLAG = 'ga-disable-G-NM6EZ5Z2CZ';
+
+const STUB = `
+  window.__gtmStubRuns = (window.__gtmStubRuns || 0) + 1;
+  window.__gtmSnapshot = Array.from(window.dataLayer || []).map(function (e) {
+    return Object.prototype.toString.call(e) === '[object Arguments]'
+      ? { args: Array.prototype.slice.call(e) } : e;
+  });
+`;
+
+const results = [];
+async function scenario(name, fn) {
+  try {
+    await fn();
+    results.push({ name, ok: true });
+    console.log(`  ok   ${name}`);
+  } catch (error) {
+    results.push({ name, ok: false, error });
+    console.log(`  FAIL ${name}\n       ${String(error.message).split('\n')[0]}`);
+  }
+}
+
+async function waitForServer() {
+  for (let i = 0; i < 90; i++) {
+    try {
+      if ((await fetch(`http://127.0.0.1:${PORT}/tr`)).status === 200) return;
+    } catch {
+      /* not up yet */
+    }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  throw new Error('next start did not become ready');
+}
+
+const server = spawn('npx', ['next', 'start', '-p', String(PORT)], { shell: true, stdio: 'ignore' });
+const browser = await chromium.launch({ args: [`--host-resolver-rules=MAP ${HOST} 127.0.0.1`] });
+
+/** New isolated context; optional pre-seeded consent (applied once per tab). */
+async function open({ consent, cookies = [] } = {}) {
+  const context = await browser.newContext();
+  const log = { gtm: [], blocked: [] };
+  await context.route('**/*', (route) => {
+    const url = new URL(route.request().url());
+    if (url.hostname === HOST) return route.continue();
+    if (url.hostname === 'www.googletagmanager.com' && url.pathname === '/gtm.js') {
+      log.gtm.push(url.href);
+      return route.fulfill({ contentType: 'application/javascript', body: STUB });
+    }
+    log.blocked.push(url.hostname);
+    return route.abort();
+  });
+  await context.addInitScript((c) => {
+    try {
+      sessionStorage.setItem('arilla-brand-intro:v1', '1'); // skip intro animation
+      if (c && !sessionStorage.getItem('__seeded')) {
+        localStorage.setItem(
+          'cookie-consent',
+          JSON.stringify({
+            hasDecided: true,
+            categories: { required: true, functional: false, analytics: false, marketing: false, ...c },
+            savedAt: Date.now(),
+            version: 3,
+          }),
+        );
+        sessionStorage.setItem('__seeded', '1');
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  }, consent ?? null);
+  if (cookies.length) await context.addCookies(cookies);
+  const page = await context.newPage();
+  return { context, page, log };
+}
+
+const snapshot = (page) => page.evaluate(() => window.__gtmSnapshot);
+const layer = (page) =>
+  page.evaluate(() =>
+    Array.from(window.dataLayer || []).map((e) =>
+      Object.prototype.toString.call(e) === '[object Arguments]' ? { args: Array.prototype.slice.call(e) } : e,
+    ),
+  );
+const events = (l, name) => l.filter((e) => e.event === name);
+const waitGtm = (page, runs = 1) => page.waitForFunction((n) => window.__gtmStubRuns === n, runs);
+const flag = (page) => page.evaluate((k) => window[k], GA4_FLAG);
+const settle = (page) => page.waitForTimeout(1500);
+
+async function setPreference(page, switchName, on) {
+  await page.getByRole('button', { name: 'Çerez Tercihleri' }).click();
+  const sw = page.getByRole('switch', { name: switchName });
+  if ((await sw.getAttribute('aria-checked')) !== String(on)) await sw.click();
+  await page.getByRole('button', { name: 'Tercihleri Kaydet' }).click();
+}
+
+try {
+  await waitForServer();
+  console.log('Consent -> GTM (isolated browser, stub gtm.js)');
+
+  await scenario('first visit + reject: gtm.js never requested, nothing on the dataLayer', async () => {
+    const { context, page, log } = await open();
+    await page.goto(`${BASE}/tr`);
+    await page.locator('[aria-label="Çerez bildirimi"]').waitFor();
+    await page.getByRole('button', { name: 'Tümünü Reddet' }).click();
+    await settle(page);
+    assert.equal(log.gtm.length, 0);
+    assert.equal(await page.evaluate(() => typeof window.dataLayer), 'undefined');
+    assert.equal(await flag(page), undefined);
+    await context.close();
+  });
+
+  await scenario('first visit + accept all: default(denied) -> update(granted) -> gtm.js, same page', async () => {
+    const { context, page, log } = await open();
+    await page.goto(`${BASE}/tr`);
+    await page.locator('[aria-label="Çerez bildirimi"]').waitFor();
+    await page.getByRole('button', { name: 'Tümünü Kabul Et' }).first().click();
+    await waitGtm(page);
+    assert.equal(log.gtm.length, 1);
+    const snap = await snapshot(page);
+    assert.deepEqual(snap[0].args.slice(0, 2), ['consent', 'default']);
+    assert.equal(snap[0].args[2].analytics_storage, 'denied');
+    assert.equal(snap[0].args[2].ad_storage, 'denied');
+    assert.deepEqual(snap[1].args.slice(0, 2), ['consent', 'update']);
+    assert.equal(snap[1].args[2].analytics_storage, 'granted');
+    assert.equal(snap[1].args[2].ad_user_data, 'granted');
+    assert.equal(snap[1].args[2].ad_personalization, 'granted');
+    assert.equal(snap[2].event, 'gtm.js');
+    assert.equal(await flag(page), false);
+    // first view is the Google tag's job: no extra trigger events yet
+    const l = await layer(page);
+    assert.equal(events(l, 'cookie_consent_update').length, 0);
+    assert.equal(events(l, 'virtual_page_view').length, 0);
+    await context.close();
+  });
+
+  await scenario('stored analytics-only consent: loads with analytics granted, ads denied, GA4 enabled', async () => {
+    const { context, page } = await open({ consent: { analytics: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    const upd = (await snapshot(page))[1].args[2];
+    assert.equal(upd.analytics_storage, 'granted');
+    assert.equal(upd.ad_storage, 'denied');
+    assert.equal(await flag(page), false);
+    await context.close();
+  });
+
+  await scenario('stored marketing-only consent: analytics denied and GA4 disabled by flag', async () => {
+    const { context, page } = await open({ consent: { marketing: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    const upd = (await snapshot(page))[1].args[2];
+    assert.equal(upd.analytics_storage, 'denied');
+    assert.equal(upd.ad_storage, 'granted');
+    assert.equal(await flag(page), true);
+    await context.close();
+  });
+
+  await scenario('late analytics grant (marketing already on): update, then exactly one cookie_consent_update, no reload', async () => {
+    const { context, page } = await open({ consent: { marketing: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await page.evaluate(() => (window.__marker = 1));
+    await setPreference(page, 'Analitik Çerezler', true);
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'cookie_consent_update'));
+    const l = await layer(page);
+    const updIdx = l.findLastIndex((e) => e.args && e.args[1] === 'update');
+    const evIdx = l.findIndex((e) => e.event === 'cookie_consent_update');
+    assert.ok(updIdx !== -1 && updIdx < evIdx, 'consent update must precede cookie_consent_update');
+    assert.equal(l[updIdx].args[2].analytics_storage, 'granted');
+    assert.equal(events(l, 'cookie_consent_update').length, 1);
+    assert.equal(await flag(page), false);
+    assert.equal(await page.evaluate(() => window.__marker), 1, 'page must not reload on a grant');
+    await context.close();
+  });
+
+  await scenario('late marketing grant (analytics already on): no cookie_consent_update, marketing_consent_granted instead', async () => {
+    const { context, page } = await open({ consent: { analytics: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await setPreference(page, 'Pazarlama Çerezleri', true);
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'marketing_consent_granted'));
+    const l = await layer(page);
+    assert.equal(events(l, 'cookie_consent_update').length, 0);
+    assert.equal(events(l, 'marketing_consent_granted').length, 1);
+    await context.close();
+  });
+
+  await scenario('withdrawing analytics: page reloads, GTM stays for marketing, GA4 disabled, _ga removed', async () => {
+    const { context, page } = await open({
+      consent: { analytics: true, marketing: true },
+      cookies: [
+        { name: '_ga', value: 'GA1.1.1.1', domain: HOST, path: '/' },
+        { name: '_gcl_au', value: '1.1.1.1', domain: HOST, path: '/' },
+      ],
+    });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await page.evaluate(() => (window.__marker = 1));
+    await setPreference(page, 'Analitik Çerezler', false);
+    await page.waitForFunction(() => window.__marker === undefined); // reloaded
+    await waitGtm(page);
+    const upd = (await snapshot(page))[1].args[2];
+    assert.equal(upd.analytics_storage, 'denied');
+    assert.equal(upd.ad_storage, 'granted');
+    assert.equal(await flag(page), true);
+    const names = (await context.cookies()).map((c) => c.name);
+    assert.ok(!names.includes('_ga'), '_ga must be removed');
+    assert.ok(names.includes('_gcl_au'), '_gcl_au must stay (marketing still granted)');
+    await context.close();
+  });
+
+  await scenario('withdrawing everything: reload and gtm.js is not requested again', async () => {
+    const { context, page, log } = await open({ consent: { analytics: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await page.evaluate(() => (window.__marker = 1));
+    await setPreference(page, 'Analitik Çerezler', false);
+    await page.waitForFunction(() => window.__marker === undefined);
+    await settle(page);
+    assert.equal(log.gtm.length, 1, 'only the original load');
+    assert.equal(await page.evaluate(() => typeof window.dataLayer), 'undefined');
+    await context.close();
+  });
+
+  await scenario('App Router navigation: first view silent, then exactly one virtual_page_view per route', async () => {
+    const { context, page } = await open({ consent: { analytics: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await page.evaluate(() => (window.__marker = 1));
+    assert.equal(events(await layer(page), 'virtual_page_view').length, 0, 'no virtual view on first load');
+
+    await page.locator('footer a[href="/tr/kurumsal/hakkimizda"]').first().click();
+    await page.waitForURL('**/tr/kurumsal/hakkimizda');
+    await page.waitForFunction(() => (window.dataLayer || []).some((e) => e && e.event === 'virtual_page_view'));
+    await settle(page);
+    let views = events(await layer(page), 'virtual_page_view');
+    assert.equal(views.length, 1);
+    assert.equal(views[0].page_path, '/tr/kurumsal/hakkimizda');
+    assert.equal(views[0].page_referrer, `${BASE}/tr`);
+    assert.ok(views[0].page_title && views[0].page_title !== 'undefined');
+    assert.equal(views[0].page_title, await page.title(), 'title must be the new route title');
+    assert.equal(await page.evaluate(() => window.__marker), 1, 'navigation must stay client-side');
+
+    await page.goBack();
+    await page.waitForURL(`${BASE}/tr`);
+    await settle(page);
+    views = events(await layer(page), 'virtual_page_view');
+    assert.equal(views.length, 2);
+    assert.equal(views[1].page_path, '/tr');
+    await context.close();
+  });
+
+  await scenario('navigating before consent, then granting: no stale virtual_page_view', async () => {
+    const { context, page } = await open();
+    await page.goto(`${BASE}/tr`);
+    await page.locator('[aria-label="Çerez bildirimi"]').waitFor();
+    await page.locator('footer a[href="/tr/kurumsal/hakkimizda"]').first().click();
+    await page.waitForURL('**/tr/kurumsal/hakkimizda');
+    await page.getByRole('button', { name: 'Tümünü Kabul Et' }).first().click();
+    await waitGtm(page);
+    await settle(page);
+    assert.equal(events(await layer(page), 'virtual_page_view').length, 0);
+    await context.close();
+  });
+
+  await scenario('both consents granted: gtm.js requested exactly once (stubbed, nothing leaves the machine)', async () => {
+    const { context, page, log } = await open({ consent: { analytics: true, marketing: true } });
+    await page.goto(`${BASE}/tr`);
+    await waitGtm(page);
+    await settle(page);
+    assert.deepEqual(log.gtm.length, 1);
+    await context.close();
+  });
+} finally {
+  await browser.close();
+  try {
+    execSync(`taskkill /pid ${server.pid} /T /F`, { stdio: 'ignore' });
+  } catch {
+    server.kill();
+  }
+}
+
+const failed = results.filter((r) => !r.ok);
+console.log(`\n${results.length - failed.length}/${results.length} passed`);
+process.exit(failed.length ? 1 : 0);
