@@ -41,9 +41,9 @@ export default function BusinessSystems() {
   const CoreIcon = BUSINESS_SYSTEMS_CORE_ICON;
 
   return (
-    <section className="bg-home-surface-dark py-14 sm:py-16 lg:py-24">
+    <section className="bg-home-surface-dark py-12 sm:py-12 lg:py-12">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-        <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
+        <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-8 lg:mb-6">
           <motion.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-text-inverse sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
@@ -60,7 +60,7 @@ export default function BusinessSystems() {
 
         {/* Desktop: central system core with 6 modules connected by lines */}
         <div className="hidden lg:grid lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)] lg:items-center lg:justify-center lg:gap-14">
-        <div ref={diagramRef} className="relative aspect-[600/480] w-full">
+        <div ref={diagramRef} className="relative aspect-[600/400] w-full">
           <svg
             viewBox="0 0 600 480"
             preserveAspectRatio="none"
@@ -168,6 +168,9 @@ export default function BusinessSystems() {
               </p>
             </motion.div>
           </AnimatePresence>
+          <HomeBadge variant="lime" className="mt-6 text-[13px] normal-case tracking-normal">
+            {t("highlight")}
+          </HomeBadge>
         </div>
         </div>
 
@@ -205,7 +208,7 @@ export default function BusinessSystems() {
           </Accordion>
         </div>
 
-        <AnimatedSection className="mt-12 flex justify-center sm:mt-16">
+        <AnimatedSection className="mt-8 flex justify-center sm:mt-10 lg:hidden">
           <motion.div variants={fadeUp}>
             <HomeBadge variant="lime" className="text-[13px] normal-case tracking-normal">
               {t("highlight")}

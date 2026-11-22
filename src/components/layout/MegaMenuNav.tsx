@@ -84,7 +84,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
       <div style={{ position: 'relative' }} onMouseEnter={() => openMenu('services')} onMouseLeave={scheduleClose}>
         <button
           type="button"
-          className="navmenu-trigger font-home-sans text-[14.5px] font-medium"
+          className="navmenu-trigger font-home-sans text-[16.5px] font-medium"
           style={triggerStyle}
           data-open={open === 'services'}
           data-active={servicesActive}
@@ -102,16 +102,8 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
             columns={2}
             onMouseEnter={() => openMenu('services')}
             onMouseLeave={scheduleClose}
-            footer={
-              <>
-                <Link href={servicesMenu.viewAllHref} onClick={closeNow} className="navmenu-item" style={footerLinkStyle}>
-                  {servicesMenu.viewAllLabel}
-                </Link>
-                <Link href={servicesMenu.secondaryHref} onClick={closeNow} className="navmenu-item" data-active="true" style={{ ...footerLinkStyle, fontWeight: 600 }}>
-                  {servicesMenu.secondaryLabel}
-                </Link>
-              </>
-            }
+            extraItem={{ label: servicesMenu.viewAllLabel, href: servicesMenu.viewAllHref }}
+            onItemClick={closeNow}
           />
         )}
       </div>
@@ -120,7 +112,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
       <div style={{ position: 'relative' }} onMouseEnter={() => openMenu('corporate')} onMouseLeave={scheduleClose}>
         <button
           type="button"
-          className="navmenu-trigger font-home-sans text-[14.5px] font-medium"
+          className="navmenu-trigger font-home-sans text-[16.5px] font-medium"
           style={triggerStyle}
           data-open={open === 'corporate'}
           data-active={corporateActive}
@@ -176,28 +168,21 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
   );
 }
 
-const footerLinkStyle: React.CSSProperties = {
-  display: 'inline-flex',
-  alignItems: 'center',
-  padding: '10px 14px',
-  borderRadius: '8px',
-  textDecoration: 'none',
-  fontSize: '13px',
-  whiteSpace: 'nowrap',
-};
-
 function MegaPanel({
   groups,
   pathname,
   columns,
-  footer,
+  extraItem,
+  onItemClick,
   onMouseEnter,
   onMouseLeave,
 }: {
   groups: NavGroup[];
   pathname: string;
   columns: 2 | 3;
-  footer: React.ReactNode;
+  /** Rendered as one more item at the end of the first column (same row as the neighbouring column's last item). */
+  extraItem?: { label: string; href: string };
+  onItemClick?: () => void;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
 }) {
@@ -231,7 +216,7 @@ function MegaPanel({
           gap: '24px',
         }}
       >
-        {groups.map((group) => (
+        {groups.map((group, groupIndex) => (
           <div key={group.heading}>
             <p
               style={{
@@ -264,22 +249,33 @@ function MegaPanel({
                   {item.label}
                 </Link>
               ))}
+              {groupIndex === 0 && extraItem && (
+                <Link
+                  href={extraItem.href}
+                  onClick={onItemClick}
+                  className="navmenu-item font-home-sans text-[14.5px] font-medium"
+                  data-active={pathname === extraItem.href}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    boxSizing: 'border-box',
+                    // Same height as the navbar's "Ücretsiz Keşif Görüşmesi" button (~44px), black outline.
+                    minHeight: '44px',
+                    marginTop: '4px',
+                    padding: '8px 12px',
+                    border: '1px solid #101010',
+                    borderRadius: '8px',
+                    textDecoration: 'none',
+                    fontSize: '13.5px',
+                    lineHeight: 1.4,
+                  }}
+                >
+                  {extraItem.label}
+                </Link>
+              )}
             </div>
           </div>
         ))}
-      </div>
-      <div
-        style={{
-          marginTop: '16px',
-          paddingTop: '14px',
-          borderTop: '1px solid rgba(0,0,0,0.06)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '4px',
-          justifyContent: 'space-between',
-        }}
-      >
-        {footer}
       </div>
     </motion.div>
   );

@@ -1,7 +1,7 @@
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import ServiceCta from '@/components/services/ServiceCta';
-import ServiceHero from '@/components/services/ServiceHero';
-import ServiceLinkGrid from '@/components/services/ServiceLinkGrid';
+import ServicesHubHero from '@/components/services/ServicesHubHero';
+import ServicesHubIndex from '@/components/services/ServicesHubIndex';
 import ServicePromo from '@/components/services/ServicePromo';
 import {
   SERVICE_GROUPS,
@@ -54,30 +54,26 @@ export default function ServicesHubContent({ locale }: { locale: Locale }) {
   return (
     <main className="bg-home-bg">
       <BreadcrumbJsonLd items={[{ label: copy.breadcrumb, href: `/${locale}${servicesHubHref(locale)}` }]} />
-      <ServiceHero
-        breadcrumbs={[{ label: copy.breadcrumb }]}
+      <ServicesHubHero
         heading={copy.h1}
         intro={copy.intro}
         primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
 
-      {SERVICE_GROUPS.map((group, index) => (
-        <ServiceLinkGrid
-          key={group.key}
-          title={t(group.label, locale)}
-          items={SERVICES.filter((service) => service.group === group.key).map((service) => ({
+      <ServicesHubIndex
+        linkLabel={copy.learnMore}
+        groups={SERVICE_GROUPS.map((group) => ({
+          key: group.key,
+          title: t(group.label, locale),
+          items: SERVICES.filter((service) => service.group === group.key).map((service) => ({
             key: service.slug,
             href: serviceHref(locale, service),
             title: t(service.title, locale),
             description: t(service.shortDescription, locale),
-          }))}
-          linkLabel={copy.learnMore}
-          columns={3}
-          tone={index % 2 === 0 ? 'bg' : 'warm'}
-          size="md"
-        />
-      ))}
+          })),
+        }))}
+      />
 
       <ServicePromo
         heading={copy.designExamplesTitle}

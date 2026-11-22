@@ -12,7 +12,6 @@ import { fadeUp, stagger, EASE_PREMIUM } from "@/components/home/motion";
 import {
   PLACEHOLDER_PRICING,
   PRICING_CTA_HREFS,
-  PRICING_PLAN_VISUALS,
 } from "@/components/home/sections/data";
 import { cn } from "@/lib/utils";
 import "@/lib/home-fonts";
@@ -42,6 +41,11 @@ const priceBadgeVariants: Variants = {
   hidden: { opacity: 0 },
   visible: { opacity: 1, transition: { duration: 0.2, ease: EASE_PREMIUM, delay: 0.08 } },
 };
+
+// Every plan CTA is a solid black button. On hover it fills lime, except on the
+// lime Business card where lime would vanish, so it fills white there.
+const PRICING_BUTTON_HOVER = "hover:bg-home-primary hover:text-home-primary-foreground";
+const PRICING_BUTTON_HOVER_ON_LIME = "hover:bg-home-bg hover:text-home-fg";
 
 export default function Pricing() {
   const t = useTranslations("pages.home.sections.pricing");
@@ -82,16 +86,18 @@ export default function Pricing() {
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
         >
           {plans.map((plan) => {
-            const visuals = PRICING_PLAN_VISUALS[plan.id] ?? { surface: "light", buttonVariant: "secondary" };
-            const isDark = visuals.surface === "dark";
+            // No plan uses the dark surface now (Business is lime, the rest white), so text never needs the inverse palette.
+            const isDark = false;
             const price = formatPrice(plan.id);
 
             return (
               <motion.div key={plan.id} variants={priceCardVariants}>
               <HomeCard
-                surface={visuals.surface}
+                surface={plan.id === "business" ? "accent" : "light"}
                 padding="md"
-                className="flex flex-col"
+                // Thicker, dark outline so every plan separates from the warm
+                // section background; Business (most popular) keeps the lime fill, the rest are white.
+                className="flex flex-col border-2 border-home-fg"
               >
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-home-sans text-xl font-semibold">{plan.name}</h3>
@@ -164,7 +170,14 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <HomeButton variant={visuals.buttonVariant} asChild className="mt-8 w-full">
+                <HomeButton
+                  variant="dark"
+                  asChild
+                  className={cn(
+                    "mt-8 w-full",
+                    plan.id === "business" ? PRICING_BUTTON_HOVER_ON_LIME : PRICING_BUTTON_HOVER
+                  )}
+                >
                   <Link href={PRICING_CTA_HREFS[plan.id] ?? "/teklif-al"}>{plan.ctaLabel}</Link>
                 </HomeButton>
               </HomeCard>

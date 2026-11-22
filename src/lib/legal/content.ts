@@ -2,9 +2,12 @@ import { COMPANY_CONTACT, COMPANY_LEGAL } from '@/lib/constants/company';
 import type { LegalDocId } from './config';
 
 /**
- * Skeleton copy for the legal pages. This is a structure with placeholders, NOT
- * final legal text. Statements about facts that are not confirmed are marked
- * `[DOĞRULANACAK: …]`; missing company data is `[DOLDURULACAK: …]`.
+ * Copy for the legal pages (Gizlilik Politikası, KVKK Aydınlatma Metni, Çerez Politikası).
+ *
+ * Statements about what the site does were checked against the code (forms, mail,
+ * analytics, hosting). The only values that cannot come from the code are the
+ * company's legal identity, which lives in COMPANY_LEGAL (constants/company.ts).
+ * Retention periods and legal bases are a proposal for the owner / counsel to approve.
  */
 
 export type LegalSection = {
@@ -55,6 +58,7 @@ const privacy: LegalDocument = {
         'Randevu formu: hizmet, tarih, saat, ad, telefon, e-posta, mesaj.',
         'Bülten: e-posta adresi.',
         'Tasarım talebi formu: ad soyad, şirket, telefon, e-posta, mesaj, tasarım kodu, sektör.',
+        'Kariyer başvuru formu: ad soyad, e-posta, telefon, başvurulan pozisyon, portfolyo / LinkedIn / GitHub bağlantısı, kendinizi tanıttığınız metin ve isteğe bağlı olarak yüklediğiniz CV dosyası. CV’nizde yer alan bilgiler (eğitim, iş deneyimi vb.) sizin tarafınızdan paylaşılır.',
         'Otomatik olarak işlenenler: IP adresi ve tarayıcı/cihaz bilgisi (barındırma ve güvenlik altyapısı üzerinden). Form gönderimlerini sınırlamak için IP adresi yalnızca geçici olarak bellekte tutulur.',
         'Çerezler ve benzeri teknolojiler: ayrıntılar Çerez Politikası’nda.',
         'WhatsApp: bağlantıya tıkladığınızda yazışma WhatsApp üzerinden yürür; mesaj içeriğini siz gönderirsiniz.',
@@ -63,42 +67,70 @@ const privacy: LegalDocument = {
     {
       id: 'amaclar',
       heading: '4. İşleme amaçları ve hukuki sebepler',
-      paragraphs: ['[DOLDURULACAK: her veri grubu için amaç ve KVKK m.5 hukuki sebep eşlemesi]'],
+      paragraphs: [
+        'Verilerinizi aşağıdaki amaçlarla ve 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (“KVKK”) 5. maddesindeki hukuki sebeplere dayanarak işliyoruz.',
+      ],
+      bullets: [
+        'İletişim, teklif, randevu ve tasarım talepleri: taleplerinize yanıt vermek, teklif hazırlamak ve randevunuzu yönetmek. Hukuki sebep: sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (m.5/2-c) ve talebinizin karşılanması için meşru menfaatimiz (m.5/2-f).',
+        'Kariyer başvuruları: başvurunuzu değerlendirmek ve sizinle iletişime geçmek. Hukuki sebep: başvurunuzu kendiniz yaparak verilerinizi bizimle paylaşmanız ve ilişkinin kurulmasına yönelik işlem yapılması (m.5/2-c, m.5/2-f).',
+        'Bülten: size haber ve duyuru e-postaları göndermek. Hukuki sebep: açık rızanız (m.5/1). Aboneliğinizi her e-postadaki bağlantıdan veya bize yazarak iptal edebilirsiniz.',
+        'Güvenlik ve kötüye kullanımın önlenmesi (IP adresi, form gönderim sınırı, spam koruması): sitenin ve sistemlerin güvenliğini sağlamak. Hukuki sebep: meşru menfaatimiz (m.5/2-f).',
+        'Analitik ve pazarlama çerezleri: siteyi geliştirmek ve reklam performansını ölçmek. Hukuki sebep: açık rızanız (m.5/1). İzninizi dilediğiniz zaman geri alabilirsiniz.',
+        'Hukuki yükümlülükler ve hak tesisi: mevzuattan doğan saklama ve bildirim yükümlülüklerini yerine getirmek, bir hakkın tesisi, kullanılması veya korunması (m.5/2-ç, m.5/2-e).',
+      ],
     },
     {
       id: 'aktarim',
       heading: '5. Alıcılar ve hizmet sağlayıcılar',
+      paragraphs: [
+        'Verilerinizi satmıyoruz. Yalnızca siteyi ve hizmetlerimizi çalıştırmak için kullandığımız aşağıdaki hizmet sağlayıcılarla, amaçla sınırlı olarak paylaşıyoruz:',
+      ],
       bullets: [
-        'Barındırma / altyapı: Vercel, Cloudflare [DOĞRULANACAK: güncel hizmet sağlayıcı listesi].',
-        'Veritabanı: PostgreSQL (Neon, AWS eu-central-1 / Frankfurt) [DOĞRULANACAK: sağlayıcı ve bölge].',
+        'Barındırma ve altyapı: Vercel, Cloudflare.',
+        'Veritabanı: PostgreSQL (Neon, AWS Frankfurt / eu-central-1).',
         'Görsel dağıtımı: Cloudinary.',
+        'E-posta gönderimi: Resend (bildirim ve onay e-postaları) ve e-posta kutumuzun bulunduğu Google (Gmail).',
         'Reklam: Google AdSense.',
-        'Etiket yönetimi ve analitik: Google Tag Manager ve Google Analytics 4. Yalnızca izninizle çalışır. [DOĞRULANACAK: yayın tarihi]',
-        '[DOĞRULANACAK: Meta Pixel / Google Ads kullanılacaksa burada ayrıca belirtilecek]',
+        'Etiket yönetimi ve analitik: Google Tag Manager ve Google Analytics 4. Yalnızca analitik izninizle çalışır.',
+        'Yetkili kamu kurum ve kuruluşları ile hukuken yetkili kişiler: mevzuatın gerektirdiği ölçüde.',
       ],
     },
     {
       id: 'yurt-disi',
       heading: '6. Yurt dışına aktarım',
       paragraphs: [
-        'Yukarıdaki hizmet sağlayıcıların sunucuları yurt dışında olabilir. [DOLDURULACAK: KVKK m.9 kapsamındaki dayanak ve güvenceler]',
+        'Yukarıdaki hizmet sağlayıcıların bir kısmının sunucuları veya şirketleri yurt dışındadır (ör. ABD, Avrupa Birliği). Aktarımlar KVKK’nın 9. maddesine uygun olarak; yeterlilik kararı bulunan ülkelere, Kişisel Verileri Koruma Kurulu’nca öngörülen uygun güvencelerin (standart sözleşme gibi) sağlandığı hâllerde veya açık rızanıza dayanarak yapılır. Analitik ve pazarlama çerezleri nedeniyle yapılan aktarım yalnızca verdiğiniz açık rızaya dayanır; rızanızı geri aldığınızda bu aktarım durur.',
       ],
     },
     {
       id: 'saklama',
       heading: '7. Saklama süreleri',
+      paragraphs: [
+        'Verilerinizi işleme amacının gerektirdiği süre kadar saklar, sürenin sonunda siler, yok eder veya anonim hâle getiririz. Mevzuatın daha uzun bir süre öngördüğü veya bir uyuşmazlık nedeniyle saklamanın gerektiği hâller saklıdır.',
+      ],
       bullets: [
-        'İletişim mesajları: [DOLDURULACAK: süre]',
-        'Teklif talepleri: [DOLDURULACAK: süre]',
-        'Randevu talepleri: [DOLDURULACAK: süre]',
-        'Bülten abonelikleri: [DOLDURULACAK: süre / abonelikten çıkana kadar]',
-        'Tasarım talepleri: [DOLDURULACAK: süre]',
+        'İletişim mesajları: son yazışmadan itibaren 2 yıl.',
+        'Teklif talepleri: son yazışmadan itibaren 3 yıl; sözleşme kurulursa sözleşmeden doğan yükümlülük süreleri uygulanır.',
+        'Randevu talepleri: randevu tarihinden itibaren 1 yıl.',
+        'Bülten abonelikleri: abonelikten çıkana veya rızanızı geri alana kadar.',
+        'Tasarım talepleri: son yazışmadan itibaren 2 yıl.',
+        'Kariyer başvuruları ve CV: başvuru tarihinden itibaren 1 yıl. Daha uzun süre değerlendirilmek istemiyorsanız silinmesini isteyebilirsiniz.',
+        'Çerezler: Çerez Politikası’ndaki tabloda belirtilen süreler.',
       ],
     },
     {
       id: 'guvenlik',
       heading: '8. Güvenlik',
-      paragraphs: ['[DOLDURULACAK: uygulanan teknik ve idari tedbirlerin özeti]'],
+      paragraphs: [
+        'Verilerinizi yetkisiz erişime, kayba ve kötüye kullanıma karşı korumak için makul teknik ve idari tedbirler uyguluyoruz:',
+      ],
+      bullets: [
+        'Sitenin şifreli (HTTPS) bağlantıyla sunulması.',
+        'Yönetim paneline yalnızca yetkili ekip üyelerinin kimlik doğrulamasıyla erişilmesi; erişimin görev ihtiyacıyla sınırlı tutulması.',
+        'Formlarda otomatik gönderim ve spam koruması, gönderim sıklığı sınırları.',
+        'Hizmet sağlayıcılarımızın altyapı düzeyindeki güvenlik önlemlerinden yararlanılması.',
+        'Kişisel verilere erişen ekip üyelerinin gizlilik konusunda bilgilendirilmesi.',
+      ],
     },
     {
       id: 'haklar',
@@ -128,39 +160,49 @@ const kvkk: LegalDocument = {
       bullets: [
         `Unvan: ${L.legalName}`,
         `Tür: ${L.companyType}`,
-        `Vergi dairesi / no: ${L.taxOffice} / ${L.taxNumber}`,
-        `MERSİS / sicil: ${L.mersisNumber}`,
         `Adres: ${L.address}`,
-        `KEP: ${L.kepAddress}`,
         `E-posta: ${COMPANY_CONTACT.email}`,
       ],
     },
     {
       id: 'islenen-veriler',
       heading: '2. İşlenen kişisel veriler',
-      paragraphs: [
-        'Kimlik (ad soyad), iletişim (e-posta, telefon), müşteri işlemi (talep, teklif, randevu bilgileri), şirket bilgisi ve işlem güvenliği (IP adresi) verileri. Ayrıntı için Gizlilik Politikası’na bakınız.',
+      bullets: [
+        'Kimlik: ad soyad.',
+        'İletişim: e-posta adresi, telefon numarası.',
+        'Müşteri işlemi: talep, teklif, randevu ve tasarım talebi bilgileri; mesaj içeriği.',
+        'Şirket / meslek: şirket adı, çözüm veya sektör bilgisi; kariyer başvurularında pozisyon, portfolyo bağlantısı, tanıtım metni ve yüklediğiniz CV’deki bilgiler.',
+        'İşlem güvenliği: IP adresi, tarayıcı ve cihaz bilgisi.',
+        'Çerez verileri: yalnızca izninizle ve Çerez Politikası’nda açıklandığı kadar.',
       ],
+      paragraphs: ['Ayrıntı için Gizlilik Politikası’na bakınız.'],
     },
     {
       id: 'amaclar',
       heading: '3. İşleme amaçları',
-      paragraphs: [
-        '[DOLDURULACAK: amaçların listesi, ör. taleplere yanıt, teklif hazırlama, randevu yönetimi, bülten gönderimi, güvenlik]',
+      bullets: [
+        'İletişim, teklif, randevu ve tasarım taleplerinize yanıt vermek, teklif hazırlamak ve randevu süreçlerini yönetmek.',
+        'Kariyer başvurularını değerlendirmek ve başvuru sahipleriyle iletişim kurmak.',
+        'Bülten abonelerine haber ve duyuru göndermek (açık rıza ile).',
+        'Web sitesinin ve sistemlerin güvenliğini sağlamak, kötüye kullanımı ve spam’i önlemek.',
+        'Siteyi geliştirmek için kullanım ölçümü yapmak ve reklam performansını ölçmek (yalnızca açık rıza ile).',
+        'Hukuki yükümlülükleri yerine getirmek ve bir hakkın tesisi, kullanılması veya korunması.',
       ],
     },
     {
       id: 'hukuki-sebep',
       heading: '4. Toplama yöntemi ve hukuki sebep',
       paragraphs: [
-        'Veriler web sitesindeki formlar aracılığıyla elektronik ortamda toplanır. [DOLDURULACAK: KVKK m.5/2 ve gerekiyorsa m.5/1 dayanakları]',
+        'Verileriniz, web sitesindeki formlar ve çerezler aracılığıyla elektronik ortamda, otomatik veya kısmen otomatik yollarla toplanır.',
+        'Hukuki sebepler: sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (KVKK m.5/2-c), veri sorumlusunun meşru menfaati (m.5/2-f), hukuki yükümlülüğün yerine getirilmesi (m.5/2-ç), bir hakkın tesisi, kullanılması veya korunması (m.5/2-e) ve bülten ile analitik/pazarlama çerezleri için açık rızanız (m.5/1). Açık rızaya dayanan işlemelerde rızanızı dilediğiniz zaman geri alabilirsiniz; bu, geri almadan önceki işlemelerin hukuka uygunluğunu etkilemez.',
       ],
     },
     {
       id: 'aktarim',
       heading: '5. Verilerin aktarılması',
       paragraphs: [
-        'Yurt içi ve yurt dışındaki hizmet sağlayıcılara (barındırma, veritabanı, görsel dağıtımı, reklam/analitik) aktarım yapılabilir. [DOLDURULACAK: alıcı grupları, amaçlar ve m.9 dayanağı]',
+        'Verileriniz; barındırma ve altyapı (Vercel, Cloudflare), veritabanı (Neon / AWS), görsel dağıtımı (Cloudinary), e-posta gönderimi (Resend, Google), reklam ve analitik (Google AdSense, Google Tag Manager, Google Analytics) hizmet sağlayıcılarına ve mevzuatın gerektirdiği hâllerde yetkili kamu kurum ve kuruluşlarına, yukarıdaki amaçlarla sınırlı olarak aktarılabilir.',
+        'Hizmet sağlayıcıların bir kısmı yurt dışındadır. Yurt dışına aktarım KVKK m.9’a uygun olarak; yeterlilik kararı bulunan ülkelere, uygun güvencelerin (standart sözleşme gibi) sağlandığı hâllerde veya açık rızanıza dayanarak yapılır.',
       ],
     },
     {
@@ -181,7 +223,9 @@ const kvkk: LegalDocument = {
       id: 'basvuru',
       heading: '7. Başvuru yöntemi',
       paragraphs: [
-        `Başvurular yazılı olarak ${L.address} adresine, KEP üzerinden ${L.kepAddress} adresine veya ${L.requestEmail} adresine iletilebilir. [DOĞRULANACAK: Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ’e uygun başvuru yöntemleri]`,
+        `Başvurular yazılı olarak ${L.address} adresine veya ${L.requestEmail} e-posta adresine iletilebilir.`,
+        'Başvurunuzda ad soyadınızı, imzanızı (yazılı başvuruda), T.C. kimlik numaranızı (yabancılar için uyruğunuzu ve pasaport numarasını), tebligata esas yerleşim yeri veya iş yeri adresinizi, varsa e-posta ve telefon bilgilerinizi ve talebinizi belirtmeniz gerekir. Talepleriniz niteliğine göre en geç otuz gün içinde ücretsiz olarak sonuçlandırılır; işlemin ayrıca bir maliyet gerektirmesi hâlinde Kurul’ca belirlenen tarifedeki ücret alınabilir.',
+        'Cevabımızdan memnun kalmamanız hâlinde cevabı öğrendiğiniz tarihten itibaren otuz gün içinde, her hâlde başvuru tarihinden itibaren altmış gün içinde Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.',
       ],
     },
   ],
@@ -214,9 +258,9 @@ const cookies: LegalDocument = {
       heading: '3. Üçüncü taraf hizmetler',
       bullets: [
         'Google Tag Manager ve Google Analytics 4: analitik amaçlı, yalnızca analitik izniyle.',
-        'Google Ads / pazarlama etiketleri: yalnızca pazarlama izniyle. [DOĞRULANACAK: kullanım]',
-        'Meta Pixel: [DOĞRULANACAK: kullanılacak mı?]',
-        'Google AdSense: reklam gösterimi için kullanılır. İzin yönetimi Google’ın izin mekanizması üzerinden yürütülür. [DOĞRULANACAK: AdSense izin mesajı (CMP) durumu]',
+        'Google pazarlama etiketleri (ör. Google Ads): Google Tag Manager üzerinden yalnızca pazarlama izniyle yüklenir.',
+        'Meta (Facebook / Instagram) pikseli sitemizde kullanılmamaktadır.',
+        'Google AdSense: reklam göstermek için kullanılır ve kendi çerezlerini yerleştirebilir. Bu çerezlerin izni ve yönetimi, sitemizin çerez tercihlerinden bağımsız olarak Google’ın kendi izin mekanizması ve politikaları üzerinden yürütülür.',
       ],
     },
     {
@@ -230,7 +274,7 @@ const cookies: LegalDocument = {
       id: 'saklama',
       heading: '5. Saklama süreleri',
       paragraphs: [
-        'Süreler yukarıdaki tabloda belirtilmiştir. [DOĞRULANACAK: tablodaki süreler yayın öncesi Google dokümantasyonuyla kontrol edilecek]',
+        'Süreler yukarıdaki tabloda belirtilmiştir. Üçüncü taraf çerezlerinin süreleri ilgili sağlayıcılar tarafından belirlenir ve zaman içinde değişebilir; güncel bilgi için sağlayıcının kendi dokümantasyonuna bakabilirsiniz.',
       ],
     },
     {

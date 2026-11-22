@@ -1028,7 +1028,7 @@ html[data-brand-intro="running"] [data-brand-logo-target] {
 /* Desktop mega-menu dropdown triggers (Sektörel Yazılımlar / Hizmetler / Kurumsal) */
 .navmenu-trigger {
   position: relative;
-  color: #60605c;
+  color: #1a1a18;
   background: transparent;
   transition: color 180ms ease, background-color 180ms ease;
 }

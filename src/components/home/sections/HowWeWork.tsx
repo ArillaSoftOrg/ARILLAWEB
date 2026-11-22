@@ -49,23 +49,32 @@ export default function HowWeWork() {
     return () => observer.disconnect();
   }, [prefersReducedMotion, steps.length]);
 
+  // The intro copy stays visible above the card while the desktop stack is
+  // scrolled: it is rendered inside the sticky block there, and in normal flow
+  // everywhere else.
+  const intro = (className: string) => (
+<AnimatedSection className={className}>
+      <motion.h2
+        variants={fadeUp}
+        className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
+      >
+        {t("heading")}
+      </motion.h2>
+      <motion.p
+        variants={fadeUp}
+        className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
+      >
+        {t("body")}
+      </motion.p>
+    </AnimatedSection>
+  );
+
   return (
     <section className="bg-home-surface-warm py-14 sm:py-16 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
-        <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
-            variants={fadeUp}
-            className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
-          >
-            {t("heading")}
-          </motion.h2>
-          <motion.p
-            variants={fadeUp}
-            className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
-          >
-            {t("body")}
-          </motion.p>
-        </AnimatedSection>
+        <div className={prefersReducedMotion ? "" : "lg:hidden"}>
+          {intro("mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12")}
+        </div>
 
         {/* Desktop: sticky stacked process cards. A tall scroll track holds
             one invisible trigger zone per step; an IntersectionObserver
@@ -97,8 +106,9 @@ export default function HowWeWork() {
               />
             ))}
 
-            <div className="sticky top-28">
-              <div className="mx-auto mb-6 flex max-w-2xl items-center gap-4">
+            <div className="sticky top-24">
+              {intro("mx-auto mb-6 max-w-2xl text-center")}
+              <div className="mx-auto mb-6 flex max-w-xl items-center gap-4">
                 <div className="h-1 flex-1 overflow-hidden rounded-home-full bg-home-border">
                   <motion.div
                     className="h-full origin-left rounded-home-full bg-home-primary"
@@ -106,12 +116,9 @@ export default function HowWeWork() {
                     transition={{ duration: DURATION.component, ease: EASE_PREMIUM }}
                   />
                 </div>
-                <span className="font-home-sans whitespace-nowrap text-sm font-medium tabular-nums text-home-text-muted">
-                  {steps[activeIndex]?.number} / {String(steps.length).padStart(2, "0")}
-                </span>
               </div>
 
-              <div className="relative mx-auto h-[480px] max-w-2xl">
+              <div className="relative mx-auto h-[370px] max-w-xl">
                 {steps.map((step, index) => {
                   const delta = activeIndex - index;
                   const isActive = delta === 0;
@@ -211,7 +218,7 @@ const ProcessCard = memo(function ProcessCard({
   const Icon = HOW_WE_WORK_STEP_ICONS[step.id];
   return (
     <div
-      className="flex h-full flex-col justify-between rounded-home-xl border border-home-border bg-home-bg p-8 sm:p-10"
+      className="flex h-full flex-col justify-between rounded-home-xl border border-home-border bg-home-bg p-7 sm:p-8"
       style={{ boxShadow: "0 12px 32px rgba(16, 16, 16, 0.08)" }}
     >
       <div>
@@ -219,16 +226,16 @@ const ProcessCard = memo(function ProcessCard({
           <div className="flex h-12 w-12 items-center justify-center rounded-home-md bg-home-primary-soft text-home-fg">
             {Icon && <Icon size={22} strokeWidth={1.75} />}
           </div>
-          <span className="font-home-sans text-sm font-medium tabular-nums text-home-text-muted">
+          <span className="font-home-sans text-xl font-semibold tabular-nums text-home-text-muted sm:text-2xl">
             {step.number} <span aria-hidden="true">/</span> {String(total).padStart(2, "0")}
           </span>
         </div>
-        <h3 className="font-home-sans mt-6 text-2xl font-semibold text-home-fg sm:text-[28px]">{step.title}</h3>
+        <h3 className="font-home-sans mt-5 text-2xl font-semibold text-home-fg sm:text-[28px]">{step.title}</h3>
         <p className="font-home-sans mt-3 max-w-md text-[15px] leading-6 text-home-text-secondary">
           {step.description}
         </p>
       </div>
-      <div className="mt-8 border-t border-home-border pt-6">
+      <div className="mt-6 border-t border-home-border pt-5">
         <span className="font-home-sans text-xs font-medium uppercase tracking-[0.08em] text-home-text-muted">
           {deliverablesLabel}
         </span>

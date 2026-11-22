@@ -53,9 +53,7 @@ const whyUs = [
   },
 ];
 
-export default async function AboutPage({ params }: Props) {
-  const { locale } = await params;
-
+export default async function AboutPage() {
   return (
     <>
       <BreadcrumbJsonLd items={[{ label: 'Anasayfa', href: '/' }, { label: 'Hakkımızda' }]} />
@@ -104,14 +102,6 @@ export default async function AboutPage({ params }: Props) {
         heading="Projenizi birlikte hayata geçirelim"
         body="İşletmeniz için modern bir web sitesi, özel yazılım çözümü veya dijital dönüşüm projesi planlıyorsanız bizimle iletişime geçin."
         primaryCta={{ label: 'Bizimle İletişime Geçin', href: '/kurumsal/iletisim' }}
-        // /yazilim-firmasi is TR-only (notFound() for other locales) — this
-        // page renders the same Turkish body regardless of locale, so guard
-        // the link the same way rather than letting it 404 for EN visitors.
-        secondaryCta={
-          locale === 'tr'
-            ? { label: 'Özel Yazılım Firmamızı Tanıyın', href: '/yazilim-firmasi' }
-            : { label: 'Projelerimizi İnceleyin', href: '/' }
-        }
       />
     </>
   );

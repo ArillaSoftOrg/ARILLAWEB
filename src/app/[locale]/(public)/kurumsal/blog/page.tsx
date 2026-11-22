@@ -48,7 +48,7 @@ export default async function BlogPage({ params }: Props) {
     <>
       <BreadcrumbJsonLd items={[{ label: 'Anasayfa', href: '/' }, { label: 'Blog' }]} />
 
-      <CorporatePageHero title={t('title')} description={t('description')} />
+      <CorporatePageHero title={t('title')} />
 
       <section className="bg-home-bg py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">

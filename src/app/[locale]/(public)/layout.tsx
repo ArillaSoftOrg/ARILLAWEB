@@ -51,9 +51,12 @@ export default async function PublicLayout({ children }: { children: React.React
     ? pathSegments[0]
     : routing.defaultLocale;
   const announcementConfigs = showMaintenance ? [] : await getActiveCampaignBars();
+  // Admin-managed FAQs are shown only on the pages the FAQ admin lets you pick
+  // (see FAQ_PAGES); every other page has no layout-level FAQ.
+  const faqSlug = publicPathToSlug(publicPath);
   const faqs =
-    !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage
-      ? await getFaqsByPage(publicPathToSlug(publicPath)).catch(() => [])
+    faqSlug && !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage
+      ? await getFaqsByPage(faqSlug).catch(() => [])
       : [];
 
   return (
@@ -124,7 +127,7 @@ async function hasValidAdminSession(): Promise<boolean> {
   }
 }
 
-function publicPathToSlug(publicPath: string): string {
+function publicPathToSlug(publicPath: string): string | null {
   if (publicPath === '/' || publicPath === '') return 'home';
   if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi/klinik')) return 'klinik-randevu';
   if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi/kuafor')) return 'kuafor-randevu';
@@ -132,8 +135,8 @@ function publicPathToSlug(publicPath: string): string {
   if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi')) return 'randevu';
   if (publicPath.startsWith('/sektorel-yazilimlar/qr-menu')) return 'qr-menu';
   if (publicPath.startsWith('/teklif-al')) return 'teklif-al';
-  if (publicPath.startsWith('/iletisim')) return 'iletisim';
-  return 'home';
+  if (publicPath.startsWith('/kurumsal/iletisim')) return 'iletisim';
+  return null;
 }
 
 function stripLocale(pathname: string): string {

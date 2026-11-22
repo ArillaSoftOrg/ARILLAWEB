@@ -54,19 +54,17 @@ export const COMPANY_CONTACT = {
 
 /**
  * Legal identity used by the Privacy Policy, KVKK Aydınlatma Metni and Cookie
- * Policy pages (src/lib/legal). NOT yet confirmed by the business owner. Every
- * value in the `[DOLDURULACAK: …]` format is a visible placeholder: replace it
- * with the real value here and nowhere else. Do not invent values. See
- * src/lib/legal/config.ts for the publish gate.
+ * Policy pages (src/lib/legal). Confirmed by the business owner: a sole
+ * proprietorship (şahıs işletmesi) that currently has no tax / trade-registry
+ * number or KEP address to publish, so those fields are intentionally absent.
+ * `legalName` is the brand name; add the owner's full name here if counsel
+ * advises the controller's identity should name the natural person.
+ * See src/lib/legal/config.ts for the publish gate.
  */
 export const COMPANY_LEGAL = {
-  legalName: '[DOLDURULACAK: şirket unvanı]',
-  companyType: '[DOLDURULACAK: şahıs / Ltd. Şti. / A.Ş.]',
-  taxOffice: '[DOLDURULACAK: vergi dairesi]',
-  taxNumber: '[DOLDURULACAK: vergi numarası]',
-  mersisNumber: '[DOLDURULACAK: MERSİS / ticaret sicil numarası]',
-  address: '[DOLDURULACAK: açık adres]',
-  kepAddress: '[DOLDURULACAK: KEP adresi]',
+  legalName: 'Arillasoft',
+  companyType: 'Şahıs işletmesi',
+  address: 'Konyaaltı / Antalya, Türkiye',
   /** Contact for data-subject requests (KVKK m.11). */
-  requestEmail: '[DOLDURULACAK: KVKK başvuru e-posta adresi]',
+  requestEmail: 'arillasoft@gmail.com',
 } as const;

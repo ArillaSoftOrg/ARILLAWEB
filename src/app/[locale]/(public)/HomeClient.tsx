@@ -20,7 +20,9 @@ import IndustrySolutions from "@/components/home/sections/IndustrySolutions";
 import AutomationIntegrations from "@/components/home/sections/AutomationIntegrations";
 import SeoGeoPerformance from "@/components/home/sections/SeoGeoPerformance";
 import HowWeWork from "@/components/home/sections/HowWeWork";
-import FeaturedSolutions from "@/components/home/sections/FeaturedSolutions";
+// FeaturedSolutions: removed from the homepage for now; planned for the navbar
+// "Fiyatlandırma / Paketler" page. Component is kept in components/home/sections.
+// import FeaturedSolutions from "@/components/home/sections/FeaturedSolutions";
 import Pricing from "@/components/home/sections/Pricing";
 import Faq from "@/components/home/sections/Faq";
 import FinalCta from "@/components/home/sections/FinalCta";
@@ -176,7 +178,7 @@ function SiteExamplesPreviewSection() {
   }, []);
 
   return (
-    <section className="bg-home-surface py-14 sm:py-16 lg:py-20">
+    <section className="border-y border-home-border-strong bg-home-surface py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
         <AnimatedSection className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
           <motion.div variants={fadeUp} className="max-w-2xl">
@@ -247,7 +249,7 @@ function TestimonialCard({
   return (
     <div
       aria-hidden={hidden || undefined}
-      className="flex w-[280px] flex-shrink-0 flex-col rounded-home-xl border border-home-border bg-home-bg p-6 sm:w-[320px] lg:w-[380px]"
+      className="flex w-[280px] flex-shrink-0 flex-col rounded-home-xl border border-home-border-strong bg-home-bg p-6 shadow-[0_10px_30px_rgba(16,16,16,0.10)] sm:w-[320px] lg:w-[380px]"
     >
       <div aria-hidden="true" className="flex gap-1 text-home-fg">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -287,20 +289,17 @@ function TestimonialsSection() {
   }, []);
 
   return (
-    <section className="bg-home-surface-warm py-14 sm:py-16 lg:py-20">
+    <section className="bg-home-surface py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
         <AnimatedSection className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <motion.p variants={fadeUp} className="font-home-sans text-sm font-medium text-home-text-secondary">
-            Müşteri Deneyimleri
-          </motion.p>
           <motion.h2
             id="testimonials-heading"
             variants={fadeUp}
-            className="font-home-sans mt-4 text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14]"
+            className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14]"
           >
             Müşterilerimiz Ne Diyor?
           </motion.h2>
-          <motion.p variants={fadeUp} className="font-home-sans mt-4 text-[17px] leading-7 text-home-text-secondary">
+          <motion.p variants={fadeUp} className="font-home-sans mt-4 text-[17px] leading-7 text-home-fg/75">
             Web sitelerinden özel iş yazılımlarına kadar geliştirdiğimiz sistemlerle çalışan müşterilerimizin deneyimleri.
           </motion.p>
         </AnimatedSection>
@@ -320,7 +319,7 @@ function TestimonialsSection() {
       ) : (
         <AnimatedSection
           aria-labelledby="testimonials-heading"
-          className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+          className="-my-8 w-full overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
         >
           <motion.div variants={fadeUp} className="flex flex-col gap-5">
             <div
@@ -516,7 +515,6 @@ export default function HomeClient() {
         <HowWeWork />
       </div>
       <TestimonialsSection />
-      <FeaturedSolutions />
       <Pricing />
       <Faq />
       <FinalCta />

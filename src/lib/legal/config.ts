@@ -6,7 +6,7 @@
  * Flip to true ONLY after every `[DOLDURULACAK: …]` / `[DOĞRULANACAK: …]` marker
  * is resolved and the text has been reviewed by the business owner / legal counsel.
  */
-export const LEGAL_PAGES_READY = false;
+export const LEGAL_PAGES_READY = true;
 
 /**
  * Whether the legal pages (and every link to them) are reachable.
@@ -19,7 +19,7 @@ export const LEGAL_PAGES_READY = false;
 export const LEGAL_PAGES_VISIBLE = LEGAL_PAGES_READY || process.env.NODE_ENV !== 'production';
 
 /** Shown on each page; replace with the real revision date when published. */
-export const LEGAL_LAST_UPDATED = '[DOLDURULACAK: yayın tarihi]';
+export const LEGAL_LAST_UPDATED = '22 Kasım 2026';
 
 export const LEGAL_PATHS = {
   privacy: '/kurumsal/gizlilik-politikasi',

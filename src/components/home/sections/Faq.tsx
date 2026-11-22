@@ -28,11 +28,16 @@ export default function Faq() {
         <AnimatedSection>
           <Accordion type="single" collapsible className="rounded-home-xl border border-home-border bg-home-bg px-2 sm:px-4">
             {items.map((item, index) => (
-              <AccordionItem key={item.question} value={`item-${index}`} className="border-home-border">
-                <AccordionTrigger className="font-home-sans px-2 text-[15px] font-medium text-home-fg hover:text-home-fg sm:px-2">
+              <AccordionItem
+                key={item.question}
+                value={`item-${index}`}
+                // Open question gets a lime-tint card; Radix sets data-state, so no extra JS.
+                className="rounded-home-lg border-home-border transition-colors duration-200 data-[state=open]:border-transparent data-[state=open]:bg-home-primary-soft"
+              >
+                <AccordionTrigger className="font-home-sans rounded-home-lg px-3 text-[15px] font-medium text-home-fg transition-colors duration-200 hover:bg-home-surface hover:text-home-fg data-[state=open]:font-semibold data-[state=open]:hover:bg-transparent sm:px-4 [&>svg]:transition-colors [&>svg]:duration-200 hover:[&>svg]:text-home-fg data-[state=open]:[&>svg]:text-home-fg">
                   {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="px-2 sm:px-2">
+                <AccordionContent className="px-3 sm:px-4">
                   <p className="font-home-sans text-[15px] leading-6 text-home-text-secondary">{item.answer}</p>
                 </AccordionContent>
               </AccordionItem>
