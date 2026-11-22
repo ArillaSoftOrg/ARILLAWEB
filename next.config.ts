@@ -1,8 +1,45 @@
 import type { NextConfig } from "next";
 import path from "node:path";
 import createNextIntlPlugin from 'next-intl/plugin';
+import { SERVICES, INDUSTRIES } from './src/lib/en-site-data';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+type Redirect = { source: string; destination: string; permanent: true };
+const r = (source: string, destination: string): Redirect => ({ source, destination, permanent: true });
+
+// Wrong-locale URLs that Google already crawled (and now 404s). Each locale tree has
+// its own slugs (EN: /services, /sectoral-software, /solutions, /web-design-examples;
+// TR: /hizmetler, /sektorel-yazilimlar, /cozumler, /site-ornekleri). Map every
+// cross-locale hit to its real counterpart; unknown slugs fall back to the hub.
+const crossLocaleRedirects: Redirect[] = [
+  // Services: per-slug first, hub catch-all after.
+  ...SERVICES.flatMap((s) => [
+    r(`/tr/services/${s.slug}`, `/tr/hizmetler/${s.trSlug}`),
+    r(`/en/hizmetler/${s.trSlug}`, `/en/services/${s.slug}`),
+  ]),
+  r('/tr/services/:path*', '/tr/hizmetler'),
+  r('/en/hizmetler/:path*', '/en/services'),
+  // Sectoral software
+  ...INDUSTRIES.flatMap((i) => [
+    r(`/tr/sectoral-software/${i.slug}`, `/tr/sektorel-yazilimlar/${i.trSlug}`),
+    r(`/en/sektorel-yazilimlar/${i.trSlug}`, `/en/sectoral-software/${i.slug}`),
+  ]),
+  r('/tr/sectoral-software/:path*', '/tr/sektorel-yazilimlar'),
+  r('/en/sektorel-yazilimlar/:path*', '/en/sectoral-software'),
+  // Solutions (slugs are identical in both locales)
+  r('/tr/solutions', '/tr/cozumler'),
+  r('/tr/solutions/:slug', '/tr/cozumler/:slug'),
+  r('/en/cozumler', '/en/solutions'),
+  r('/en/cozumler/:slug', '/en/solutions/:slug'),
+  r('/solutions', '/en/solutions'),
+  r('/solutions/:slug', '/en/solutions/:slug'),
+  // Design examples
+  r('/tr/web-design-examples', '/tr/site-ornekleri'),
+  r('/en/site-ornekleri/:path*', '/en/web-design-examples'),
+  r('/en/site-ornekleri', '/en/web-design-examples'),
+  r('/en/demo-siteler/:path*', '/en/web-design-examples'),
+];
 
 const nextConfig: NextConfig = {
   turbopack: {
@@ -19,6 +56,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...crossLocaleRedirects,
       // Bare (unprefixed) hits on English-slug route trees. next-intl's
       // localePrefix:"always" auto-prefixes any unprefixed path with the
       // *default* locale (tr), which would send these straight into a
