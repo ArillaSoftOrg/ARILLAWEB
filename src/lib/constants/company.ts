@@ -23,12 +23,19 @@ export function whatsappUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Google Business Profile share link, supplied by the business owner.
+ * Listed in SOCIAL_LINKS so it lands in the footer and the Organization
+ * JSON-LD `sameAs`, which ties the profile to the site as one entity.
+ */
+const GOOGLE_BUSINESS_PROFILE_URL = 'https://share.google/nbXDy8FPKiSFYwU18';
+
 /** Consistent across Footer and OrganizationJsonLd. */
 export const SOCIAL_LINKS = {
+  googleBusiness: GOOGLE_BUSINESS_PROFILE_URL,
   linkedin: 'https://linkedin.com/company/arillasoft',
   github: 'https://github.com/arillasoft',
   instagram: 'https://instagram.com/arillasoft',
-  twitter: 'https://twitter.com/arillasoft',
 } as const;
 
 /**
