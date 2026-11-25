@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp, EASE_PREMIUM, DURATION } from "@/components/home/motion";
@@ -44,18 +44,18 @@ export default function BusinessSystems() {
     <section className="bg-home-surface-dark py-12 sm:py-12 lg:py-12">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-8 lg:mb-6">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-text-inverse sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-inverse-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         {/* Desktop: central system core with 6 modules connected by lines */}
@@ -72,7 +72,7 @@ export default function BusinessSystems() {
               const isActive = capability?.id === active;
               const delay = prefersReducedMotion ? 0 : ASSEMBLY_BASE_DELAY + index * ASSEMBLY_STEP_DELAY;
               return (
-                <motion.line
+                <m.line
                   key={capability?.id ?? index}
                   x1={BUSINESS_SYSTEMS_CORE_POSITION.xSvg}
                   y1={BUSINESS_SYSTEMS_CORE_POSITION.ySvg}
@@ -88,7 +88,7 @@ export default function BusinessSystems() {
           </svg>
 
           {/* Core node */}
-          <motion.div
+          <m.div
             className="absolute flex h-28 w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1.5 rounded-home-lg border border-home-border-dark bg-home-surface-dark-raised px-3"
             style={{ left: `${BUSINESS_SYSTEMS_CORE_POSITION.xPct}%`, top: `${BUSINESS_SYSTEMS_CORE_POSITION.yPct}%` }}
             animate={{ opacity: assembled ? 1 : 0, scale: assembled ? 1 : 0.94 }}
@@ -98,7 +98,7 @@ export default function BusinessSystems() {
             <span className="font-home-sans text-center text-[13px] font-semibold leading-tight text-home-text-inverse">
               {coreLabel}
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Module nodes */}
           {BUSINESS_SYSTEMS_NODE_POSITIONS.map((pos, index) => {
@@ -108,7 +108,7 @@ export default function BusinessSystems() {
             const isActive = capability.id === active;
             const delay = prefersReducedMotion ? 0 : ASSEMBLY_BASE_DELAY + index * ASSEMBLY_STEP_DELAY;
             return (
-              <motion.div
+              <m.div
                 key={capability.id}
                 className="absolute -translate-x-1/2 -translate-y-1/2"
                 style={{ left: `${pos.xPct}%`, top: `${pos.yPct}%` }}
@@ -144,7 +144,7 @@ export default function BusinessSystems() {
                   </div>
                   <ModuleMiniUI id={capability.id} isActive={isActive} />
                 </button>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>
@@ -153,7 +153,7 @@ export default function BusinessSystems() {
             active module regardless of interaction (hover preview or click commit). */}
         <div className="max-w-md text-left">
           <AnimatePresence mode="wait">
-            <motion.div
+            <m.div
               key={activeCapability?.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
@@ -166,7 +166,7 @@ export default function BusinessSystems() {
               <p className="font-home-sans mt-2 text-[15px] leading-6 text-home-text-inverse-secondary">
                 {activeCapability?.description}
               </p>
-            </motion.div>
+            </m.div>
           </AnimatePresence>
           <HomeBadge variant="lime" className="mt-6 text-[13px] normal-case tracking-normal">
             {t("highlight")}
@@ -209,11 +209,11 @@ export default function BusinessSystems() {
         </div>
 
         <AnimatedSection className="mt-8 flex justify-center sm:mt-10 lg:hidden">
-          <motion.div variants={fadeUp}>
+          <m.div variants={fadeUp}>
             <HomeBadge variant="lime" className="text-[13px] normal-case tracking-normal">
               {t("highlight")}
             </HomeBadge>
-          </motion.div>
+          </m.div>
         </AnimatedSection>
       </div>
     </section>

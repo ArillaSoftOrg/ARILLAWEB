@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from '@/i18n/navigation';
 import ProductHero from '@/components/sections/ProductHero';
@@ -93,7 +93,7 @@ function ProblemSection() {
 
       <div style={{ maxWidth: '1280px', margin: '0 auto' }} className="px-5 sm:px-6">
         {/* Header */}
-        <motion.div
+        <m.div
           ref={ref}
           variants={fadeUp}
           initial="hidden"
@@ -124,10 +124,10 @@ function ProblemSection() {
           >
             Manuel randevu ve paket yönetiminin zorlukları artık geçmişte kalabilir.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Problems Grid */}
-        <motion.div
+        <m.div
           variants={stagger}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
@@ -136,7 +136,7 @@ function ProblemSection() {
           {problems.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <m.div
                 key={item.problem}
                 variants={fadeUp}
                 className="p-5 sm:p-7"
@@ -193,10 +193,10 @@ function ProblemSection() {
                     {item.solution}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -255,7 +255,7 @@ function TargetUsersSection() {
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative' }} className="px-5 sm:px-6">
         {/* Header */}
-        <motion.div
+        <m.div
           ref={ref}
           variants={fadeUp}
           initial="hidden"
@@ -286,10 +286,10 @@ function TargetUsersSection() {
           >
             Kişisel bakım ve wellness hizmetleri sunan tüm işletmeler için tasarlanmıştır.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Users Grid */}
-        <motion.div
+        <m.div
           variants={stagger}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
@@ -298,7 +298,7 @@ function TargetUsersSection() {
           {users.map((user) => {
             const Icon = user.icon;
             return (
-              <motion.div
+              <m.div
                 key={user.title}
                 variants={fadeUp}
                 className="p-5 sm:p-7"
@@ -355,10 +355,10 @@ function TargetUsersSection() {
                     {user.description}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -516,7 +516,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         }}
       >
         <div className="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-14">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -570,7 +570,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
               Ücretsiz Demo Al
               <ArrowRight size={16} />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

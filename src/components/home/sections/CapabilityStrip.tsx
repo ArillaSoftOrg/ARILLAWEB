@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { BrandMark, type BrandMarkName } from "@/components/home/ui/BrandMark";
 import { fadeUp, stagger } from "@/components/home/motion";
@@ -73,14 +73,14 @@ export default function CapabilityStrip() {
         variants={stagger}
         className="mx-auto flex max-w-[1280px] flex-col gap-5 px-5 sm:px-6 lg:px-8"
       >
-        <motion.p
+        <m.p
           variants={fadeUp}
           className="font-home-sans text-center text-[15px] font-medium text-home-fg sm:text-left sm:text-base"
         >
           {t("heading")}
-        </motion.p>
+        </m.p>
 
-        <motion.div variants={fadeUp} className="w-full overflow-hidden">
+        <m.div variants={fadeUp} className="w-full overflow-hidden">
           {prefersReducedMotion ? (
             <ul
               className="tech-marquee-static flex w-full items-center gap-6 overflow-x-auto sm:gap-8"
@@ -107,7 +107,7 @@ export default function CapabilityStrip() {
               </ul>
             </div>
           )}
-        </motion.div>
+        </m.div>
       </AnimatedSection>
     </section>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PublicShell from '@/components/layout/PublicShell';
 import PublicChrome from '@/components/layout/PublicChrome';
+import MotionProvider from '@/components/MotionProvider';
 import MaintenanceShaderBackground from '@/components/MaintenanceShaderBackground';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import { getActiveCampaignBars } from '@/lib/announcement-actions';
@@ -43,20 +44,22 @@ export default async function PublicLayout({ children, params }: Props) {
   const maintenanceActive = settings.maintenanceModeEnabled && !isAdminPreview;
 
   return (
-    <CookieConsentProvider>
-      <PublicShell developerLoginOnly={maintenanceActive}>
-        <PublicChrome
-          announcement={<AnnouncementBar configs={announcementConfigs} />}
-          maintenance={maintenanceActive ? <MaintenanceNotice locale={locale} /> : null}
-          faqs={faqs}
-        >
-          {children}
-        </PublicChrome>
-      </PublicShell>
-      <CookieBanner />
-      <CookiePreferencesModal />
-      <ConsentedScripts />
-    </CookieConsentProvider>
+    <MotionProvider>
+      <CookieConsentProvider>
+        <PublicShell developerLoginOnly={maintenanceActive}>
+          <PublicChrome
+            announcement={<AnnouncementBar configs={announcementConfigs} />}
+            maintenance={maintenanceActive ? <MaintenanceNotice locale={locale} /> : null}
+            faqs={faqs}
+          >
+            {children}
+          </PublicChrome>
+        </PublicShell>
+        <CookieBanner />
+        <CookiePreferencesModal />
+        <ConsentedScripts />
+      </CookieConsentProvider>
+    </MotionProvider>
   );
 }
 

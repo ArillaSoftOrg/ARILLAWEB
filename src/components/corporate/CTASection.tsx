@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -25,21 +25,21 @@ export function CTASection({ heading, body, primaryCta, secondaryCta }: CTASecti
     <section className="bg-home-primary py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-2xl">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-primary-foreground sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {heading}
-          </motion.h2>
+          </m.h2>
           {body && (
-            <motion.p
+            <m.p
               variants={fadeUp}
               className="font-home-sans mt-5 max-w-xl text-[17px] leading-7 text-home-fg/80"
             >
               {body}
-            </motion.p>
+            </m.p>
           )}
-          <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
+          <m.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
             <HomeButton asChild variant="dark">
               <Link href={primaryCta.href} locale={linkLocaleFor(primaryCta.href)}>{primaryCta.label}</Link>
             </HomeButton>
@@ -48,7 +48,7 @@ export function CTASection({ heading, body, primaryCta, secondaryCta }: CTASecti
                 <Link href={secondaryCta.href} locale={linkLocaleFor(secondaryCta.href)}>{secondaryCta.label}</Link>
               </HomeButton>
             )}
-          </motion.div>
+          </m.div>
         </AnimatedSection>
       </div>
     </section>

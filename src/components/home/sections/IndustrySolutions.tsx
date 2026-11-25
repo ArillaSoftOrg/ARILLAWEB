@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -22,18 +22,18 @@ export default function IndustrySolutions() {
     <section className="bg-home-bg py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         <AnimatedSection>
@@ -58,7 +58,7 @@ export default function IndustrySolutions() {
               <AnimatePresence mode="wait">
                 {activeSector && (
                   <TabsContent value={activeSector.id} asChild>
-                    <motion.div
+                    <m.div
                       key={activeSector.id}
                       initial={{ opacity: 0, x: 8 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -85,7 +85,7 @@ export default function IndustrySolutions() {
                           </li>
                         ))}
                       </ul>
-                    </motion.div>
+                    </m.div>
                   </TabsContent>
                 )}
               </AnimatePresence>

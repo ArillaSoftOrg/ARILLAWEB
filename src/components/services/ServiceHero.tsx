@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { linkLocaleFor } from '@/lib/seo/alternates';
 import { HomeButton } from "@/components/home/ui/HomeButton";
@@ -54,20 +54,20 @@ export default function ServiceHero({
         </nav>
 
         <AnimatedSection className="max-w-[760px]">
-          <motion.h1
+          <m.h1
             variants={fadeUp}
             className="font-home-sans text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-home-fg sm:text-[56px] sm:leading-[60px] sm:tracking-[-0.03em]"
           >
             {heading}
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mt-5 max-w-[56ch] text-[17px] leading-[26px] text-home-text-secondary sm:mt-6 sm:text-[18px] sm:leading-[28px] sm:tracking-[-0.005em]"
           >
             {intro}
-          </motion.p>
+          </m.p>
           {(primary || secondary) && (
-            <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
+            <m.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               {primary && (
                 <HomeButton variant="primary" asChild className="w-full sm:w-auto">
                   <Link href={primary.href} locale={linkLocaleFor(primary.href)}>{primary.label}</Link>
@@ -78,7 +78,7 @@ export default function ServiceHero({
                   <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
                 </HomeButton>
               )}
-            </motion.div>
+            </m.div>
           )}
         </AnimatedSection>
       </div>

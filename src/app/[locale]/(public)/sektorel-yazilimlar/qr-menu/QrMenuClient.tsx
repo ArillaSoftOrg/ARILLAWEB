@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { m, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Link } from '@/i18n/navigation';
 import ProductHero from '@/components/sections/ProductHero';
@@ -89,7 +89,7 @@ function ProblemSection() {
 
       <div style={{ maxWidth: '1280px', margin: '0 auto' }} className="px-5 sm:px-6">
         {/* Header */}
-        <motion.div
+        <m.div
           ref={ref}
           variants={fadeUp}
           initial="hidden"
@@ -120,10 +120,10 @@ function ProblemSection() {
           >
             Basılı menülerden kaynaklanan maliyetler ve zorlukları ortadan kaldırın.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Problems Grid */}
-        <motion.div
+        <m.div
           variants={stagger}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
@@ -132,7 +132,7 @@ function ProblemSection() {
           {problems.map((item) => {
             const Icon = item.icon;
             return (
-              <motion.div
+              <m.div
                 key={item.problem}
                 variants={fadeUp}
                 className="p-5 sm:p-7"
@@ -189,10 +189,10 @@ function ProblemSection() {
                     {item.solution}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -251,7 +251,7 @@ function TargetAudienceSection() {
 
       <div style={{ maxWidth: '1280px', margin: '0 auto', position: 'relative' }} className="px-5 sm:px-6">
         {/* Header */}
-        <motion.div
+        <m.div
           ref={ref}
           variants={fadeUp}
           initial="hidden"
@@ -282,10 +282,10 @@ function TargetAudienceSection() {
           >
             Restoran, kafe, bar ve catering hizmetleri sağlayan tüm işletmeler için tasarlanmıştır.
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Audience Grid */}
-        <motion.div
+        <m.div
           variants={stagger}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
@@ -294,7 +294,7 @@ function TargetAudienceSection() {
           {audiences.map((audience) => {
             const Icon = audience.icon;
             return (
-              <motion.div
+              <m.div
                 key={audience.title}
                 variants={fadeUp}
                 className="p-5 sm:p-7"
@@ -351,10 +351,10 @@ function TargetAudienceSection() {
                     {audience.description}
                   </p>
                 </div>
-              </motion.div>
+              </m.div>
             );
           })}
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
@@ -511,7 +511,7 @@ export default function QrMenuClient() {
         }}
       >
         <div className="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-14">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
@@ -565,7 +565,7 @@ export default function QrMenuClient() {
               Ücretsiz Demo Al
               <ArrowRight size={16} />
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 

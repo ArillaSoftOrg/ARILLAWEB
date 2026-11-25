@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation";
 import HeroMotionVisual from "@/components/home/HeroMotionVisual";
 import { getSiteExampleDisplay } from "@/lib/site-example-display";
 import { TESTIMONIALS } from "@/lib/constants/testimonials";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeButton } from "@/components/home/ui/HomeButton";
 import { fadeUp, scaleIn } from "@/components/home/motion";
@@ -134,22 +134,22 @@ function SiteExamplesPreviewSection() {
     <section className="border-y border-home-border-strong bg-home-surface py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
         <AnimatedSection className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between lg:mb-12">
-          <motion.div variants={fadeUp} className="max-w-2xl">
+          <m.div variants={fadeUp} className="max-w-2xl">
             <h2 className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]">
               Sektörünüze Uygun Site Konseptlerini İnceleyin
             </h2>
             <p className="font-home-sans mt-4 text-base leading-7 text-home-text-secondary">
               Aşağıdaki tasarımlar canlı demo ve konsept çalışmalarıdır; beğendiğiniz yaklaşımı işletmenize göre uyarlayabiliriz.
             </p>
-          </motion.div>
-          <motion.div variants={fadeUp}>
+          </m.div>
+          <m.div variants={fadeUp}>
             <a
               href="/tr/site-ornekleri"
               className="font-home-sans inline-flex items-center gap-2 rounded-home-full bg-home-fg px-6 py-3 text-sm font-medium text-home-text-inverse transition-colors hover:bg-home-surface-dark-elevated"
             >
               Tüm tasarımları gör <ArrowRight size={15} />
             </a>
-          </motion.div>
+          </m.div>
         </AnimatedSection>
 
       </div>
@@ -157,14 +157,14 @@ function SiteExamplesPreviewSection() {
       {reducedMotion ? (
         <AnimatedSection className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
           {SITE_EXAMPLES.map((example) => (
-            <motion.div key={example.designCode} variants={scaleIn}>
+            <m.div key={example.designCode} variants={scaleIn}>
               <SiteExampleTile example={example} />
-            </motion.div>
+            </m.div>
           ))}
         </AnimatedSection>
       ) : (
         <AnimatedSection className="w-full overflow-hidden">
-          <motion.div variants={fadeUp}>
+          <m.div variants={fadeUp}>
             <div
               className="site-examples-track flex w-max gap-5"
               style={paused ? { animationPlayState: "paused" } : undefined}
@@ -179,7 +179,7 @@ function SiteExamplesPreviewSection() {
                 <SiteExampleTile key={`${example.designCode}-clone`} example={example} hidden />
               ))}
             </div>
-          </motion.div>
+          </m.div>
         </AnimatedSection>
       )}
     </section>
@@ -245,16 +245,16 @@ function TestimonialsSection() {
     <section className="bg-home-surface py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
         <AnimatedSection className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <motion.h2
+          <m.h2
             id="testimonials-heading"
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14]"
           >
             Müşterilerimiz Ne Diyor?
-          </motion.h2>
-          <motion.p variants={fadeUp} className="font-home-sans mt-4 text-[17px] leading-7 text-home-fg/75">
+          </m.h2>
+          <m.p variants={fadeUp} className="font-home-sans mt-4 text-[17px] leading-7 text-home-fg/75">
             Web sitelerinden özel iş yazılımlarına kadar geliştirdiğimiz sistemlerle çalışan müşterilerimizin deneyimleri.
-          </motion.p>
+          </m.p>
         </AnimatedSection>
       </div>
 
@@ -264,9 +264,9 @@ function TestimonialsSection() {
           className="mx-auto grid max-w-[1280px] gap-5 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-3"
         >
           {TESTIMONIALS.map((testimonial) => (
-            <motion.div key={testimonial.id} variants={scaleIn}>
+            <m.div key={testimonial.id} variants={scaleIn}>
               <TestimonialCard testimonial={testimonial} />
-            </motion.div>
+            </m.div>
           ))}
         </AnimatedSection>
       ) : (
@@ -274,7 +274,7 @@ function TestimonialsSection() {
           aria-labelledby="testimonials-heading"
           className="-my-8 w-full overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
         >
-          <motion.div variants={fadeUp} className="flex flex-col gap-5">
+          <m.div variants={fadeUp} className="flex flex-col gap-5">
             <div
               className="testimonials-row"
               onTouchStart={() => setRow1Paused(true)}
@@ -311,7 +311,7 @@ function TestimonialsSection() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </AnimatedSection>
       )}
     </section>
@@ -412,7 +412,7 @@ function HeroSection() {
       </div>
 
       {/* Scroll indicator */}
-      <motion.a
+      <m.a
         href="#services"
         aria-label="Aşağı kaydır ve Hizmetlerimiz bölümüne git"
         onClick={(event) => {
@@ -432,7 +432,7 @@ function HeroSection() {
           <span className="home-hero-scroll-cue__wheel" />
         </span>
         <span className="home-hero-scroll-cue__label">Aşağı Kaydır</span>
-      </motion.a>
+      </m.a>
     </section>
   );
 }

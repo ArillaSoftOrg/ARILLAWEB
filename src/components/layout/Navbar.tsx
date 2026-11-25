@@ -3,7 +3,7 @@
 import { useState, useEffect, useSyncExternalStore, startTransition } from 'react';
 import { usePathname, Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import BrandLockup from '@/components/BrandLockup';
 import '@/lib/home-fonts';
@@ -175,7 +175,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
 
         {/* Mobile panel */}
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
@@ -234,7 +234,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
                 <ArrowRight size={14} />
               </a>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </header>
     );
@@ -323,7 +323,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
 
       {/* Mobile menu */}
       {isOpen && (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
@@ -380,7 +380,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
               {t('teklifAl')}
             </Link>
           </nav>
-        </motion.div>
+        </m.div>
       )}
     </header>
   );

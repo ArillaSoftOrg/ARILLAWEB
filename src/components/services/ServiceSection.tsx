@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
 import "@/lib/home-fonts";
@@ -24,7 +24,7 @@ export default function ServiceSection({
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         {title && (
           <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-            <motion.h2
+            <m.h2
               variants={fadeUp}
               className={
                 size === "lg"
@@ -33,11 +33,11 @@ export default function ServiceSection({
               }
             >
               {title}
-            </motion.h2>
+            </m.h2>
             {description && (
-              <motion.p variants={fadeUp} className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary">
+              <m.p variants={fadeUp} className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary">
                 {description}
-              </motion.p>
+              </m.p>
             )}
           </AnimatedSection>
         )}

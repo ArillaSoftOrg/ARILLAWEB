@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -41,26 +41,26 @@ export function CorporatePageHero({
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="max-w-3xl">
           {eyebrow && (
-            <motion.div variants={fadeUp} className="mb-5">
+            <m.div variants={fadeUp} className="mb-5">
               <HomeBadge variant="neutral">{eyebrow}</HomeBadge>
-            </motion.div>
+            </m.div>
           )}
-          <motion.h1
+          <m.h1
             variants={fadeUp}
             className="font-home-sans text-[40px] font-semibold leading-[1.12] tracking-[-0.03em] text-home-fg sm:text-[56px] sm:leading-[1.07]"
           >
             {title}
-          </motion.h1>
+          </m.h1>
           {description && (
-            <motion.p
+            <m.p
               variants={fadeUp}
               className="font-home-sans mt-6 max-w-2xl text-[17px] leading-7 text-home-text-secondary sm:text-[18px] sm:leading-[1.55]"
             >
               {description}
-            </motion.p>
+            </m.p>
           )}
           {(primaryCta || secondaryCta) && (
-            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
+            <m.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
               {primaryCta && (
                 <HomeButton asChild variant="primary">
                   <Link href={primaryCta.href} locale={linkLocaleFor(primaryCta.href)}>{primaryCta.label}</Link>
@@ -71,7 +71,7 @@ export function CorporatePageHero({
                   <Link href={secondaryCta.href} locale={linkLocaleFor(secondaryCta.href)}>{secondaryCta.label}</Link>
                 </HomeButton>
               )}
-            </motion.div>
+            </m.div>
           )}
         </AnimatedSection>
       </div>

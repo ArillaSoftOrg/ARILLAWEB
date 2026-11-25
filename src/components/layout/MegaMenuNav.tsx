@@ -3,7 +3,7 @@
 import { startTransition, useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { CORPORATE_LINKS, getServicesMenu, type Locale } from '@/lib/en-site-data';
 
@@ -130,7 +130,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
           <ChevronDown size={14} style={{ transition: 'transform 0.2s ease', transform: open === 'corporate' ? 'rotate(180deg)' : 'rotate(0deg)' }} />
         </button>
         {open === 'corporate' && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -168,7 +168,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
                 {tNav(item.navKey)}
               </Link>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>
@@ -194,7 +194,7 @@ function MegaPanel({
   onMouseLeave: () => void;
 }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
@@ -284,6 +284,6 @@ function MegaPanel({
           </div>
         ))}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

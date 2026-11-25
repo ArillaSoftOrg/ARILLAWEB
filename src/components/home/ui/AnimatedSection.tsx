@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion, type Variants } from "framer-motion";
+import { m, useInView, useReducedMotion, type Variants } from "framer-motion";
 import { stagger } from "@/components/home/motion";
 
 // Reduced-motion fallback: opacity-only, no translate/scale/stagger delay,
@@ -26,7 +26,7 @@ export function AnimatedSection({
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       variants={prefersReducedMotion ? reducedVariants : variants}
       initial="hidden"
@@ -34,6 +34,6 @@ export function AnimatedSection({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

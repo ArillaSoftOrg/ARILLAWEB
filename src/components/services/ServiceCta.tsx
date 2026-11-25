@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -24,18 +24,18 @@ export default function ServiceCta({
   return (
     <section className="bg-home-surface-dark">
       <AnimatedSection className="mx-auto flex max-w-[760px] flex-col items-center px-5 py-16 text-center sm:px-6 sm:py-20 lg:py-24">
-        <motion.h2
+        <m.h2
           variants={fadeUp}
           className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-text-inverse sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
         >
           {title}
-        </motion.h2>
+        </m.h2>
         {description && (
-          <motion.p variants={fadeUp} className="font-home-sans mx-auto mt-5 max-w-lg text-[17px] leading-7 text-home-text-inverse-secondary">
+          <m.p variants={fadeUp} className="font-home-sans mx-auto mt-5 max-w-lg text-[17px] leading-7 text-home-text-inverse-secondary">
             {description}
-          </motion.p>
+          </m.p>
         )}
-        <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
+        <m.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
           <HomeButton variant="lime" asChild className="px-8 text-base">
             <Link href={primary.href} locale={linkLocaleFor(primary.href)}>{primary.label}</Link>
           </HomeButton>
@@ -44,7 +44,7 @@ export default function ServiceCta({
               <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
             </HomeButton>
           )}
-        </motion.div>
+        </m.div>
       </AnimatedSection>
     </section>
   );

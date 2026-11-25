@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FileText } from "lucide-react";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { EmptyState } from "@/components/corporate/EmptyState";
@@ -28,9 +28,9 @@ export function ArticleGrid({ posts, emptyState }: ArticleGridProps) {
   return (
     <AnimatedSection className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {posts.map((post) => (
-        <motion.div key={post.slug} variants={fadeUpItem}>
+        <m.div key={post.slug} variants={fadeUpItem}>
           <ArticleCard post={post} />
-        </motion.div>
+        </m.div>
       ))}
     </AnimatedSection>
   );

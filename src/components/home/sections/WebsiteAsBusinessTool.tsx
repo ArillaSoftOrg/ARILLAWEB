@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
 import { BUSINESS_TOOL_CONCEPT_ICONS, BUSINESS_TOOL_CONCEPT_IMAGES } from "@/components/home/sections/data";
@@ -132,18 +132,18 @@ export default function WebsiteAsBusinessTool() {
     <section ref={sectionRef} className="relative bg-home-bg pt-12 pb-16 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-12 max-w-2xl text-center">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-[700px] text-[17px] leading-[1.6] text-home-text-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         {/* Mobile accordion (<768px) — each step expands its own dashboard
@@ -198,7 +198,7 @@ export default function WebsiteAsBusinessTool() {
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && image && (
-                    <motion.div
+                    <m.div
                       id={panelId}
                       role="region"
                       aria-label={concept.title}
@@ -217,7 +217,7 @@ export default function WebsiteAsBusinessTool() {
                           sizes="100vw"
                         />
                       </div>
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
               </div>
@@ -270,7 +270,7 @@ export default function WebsiteAsBusinessTool() {
           </div>
 
           <div className="w-full lg:sticky lg:top-24">
-            <motion.div
+            <m.div
               className="relative aspect-[3/2] w-full overflow-hidden rounded-home-xl border border-home-border bg-home-surface"
               style={
                 prefersReducedMotion
@@ -292,7 +292,7 @@ export default function WebsiteAsBusinessTool() {
                   const concept = concepts[activeIndex];
                   const image = BUSINESS_TOOL_CONCEPT_IMAGES[concept.key];
                   return (
-                    <motion.div
+                    <m.div
                       key={concept.key}
                       className="absolute inset-0"
                       initial={
@@ -314,7 +314,7 @@ export default function WebsiteAsBusinessTool() {
                           sizes="(max-width: 1024px) 100vw, 800px"
                         />
                       )}
-                    </motion.div>
+                    </m.div>
                   );
                 })()}
               </AnimatePresence>
@@ -335,7 +335,7 @@ export default function WebsiteAsBusinessTool() {
                   );
                 })}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
       </div>

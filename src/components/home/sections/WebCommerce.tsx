@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence, useInView, useReducedMotion, type Variants } from "framer-motion";
+import { m, AnimatePresence, useInView, useReducedMotion, type Variants } from "framer-motion";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp, fadeUpItem, EASE_PREMIUM, DURATION } from "@/components/home/motion";
@@ -142,18 +142,18 @@ export default function WebCommerce() {
     <section className="bg-home-surface-warm py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         {/* Desktop: 4 panels side by side, one expanded at a time.
@@ -165,7 +165,7 @@ export default function WebCommerce() {
               const Icon = WEB_COMMERCE_SOLUTION_ICONS[solution.id];
               const isActive = index === activeIndex;
               return (
-                <motion.button
+                <m.button
                   key={solution.id}
                   type="button"
                   variants={fadeUpItem}
@@ -201,7 +201,7 @@ export default function WebCommerce() {
 
                   <AnimatePresence>
                     {isActive && (
-                      <motion.div
+                      <m.div
                         key={`${solution.id}-content`}
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -215,14 +215,14 @@ export default function WebCommerce() {
                           </p>
                           <SolutionVisual solutionId={solution.id} />
                         </div>
-                        <motion.div
+                        <m.div
                           className="mt-6 flex flex-wrap gap-2"
                           initial="hidden"
                           animate="visible"
                           variants={{ visible: { transition: { staggerChildren: prefersReducedMotion ? 0 : 0.05 } } }}
                         >
                           {capabilities.map((capability) => (
-                            <motion.span
+                            <m.span
                               key={capability}
                               variants={{
                                 hidden: { opacity: 0, y: 6 },
@@ -231,13 +231,13 @@ export default function WebCommerce() {
                               className="font-home-sans rounded-home-full border border-home-border bg-home-surface px-3 py-1.5 text-xs font-medium text-home-fg"
                             >
                               {capability}
-                            </motion.span>
+                            </m.span>
                           ))}
-                        </motion.div>
-                      </motion.div>
+                        </m.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
-                </motion.button>
+                </m.button>
               );
             })}
           </AnimatedSection>

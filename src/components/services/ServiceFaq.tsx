@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
@@ -21,12 +21,12 @@ export default function ServiceFaq({
     <section className={`${tone === "warm" ? "bg-home-surface-warm" : "bg-home-bg"} py-14 sm:py-16 lg:py-20`}>
       <div className="mx-auto max-w-[760px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {title}
-          </motion.h2>
+          </m.h2>
         </AnimatedSection>
 
         <AnimatedSection>

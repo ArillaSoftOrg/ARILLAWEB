@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { linkLocaleFor } from '@/lib/seo/alternates';
 import { HomeButton } from "@/components/home/ui/HomeButton";
@@ -33,14 +33,14 @@ export default function ServicesHubHero({
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-end lg:gap-16">
-          <motion.h1
+          <m.h1
             variants={fadeUp}
             className="font-home-sans text-[40px] font-semibold leading-[1.04] tracking-[-0.03em] text-home-fg sm:text-[56px] lg:text-[68px]"
           >
             {heading}
-          </motion.h1>
+          </m.h1>
 
-          <motion.div variants={fadeUp} className="lg:pb-2">
+          <m.div variants={fadeUp} className="lg:pb-2">
             <p className="font-home-sans max-w-[48ch] text-[17px] leading-[27px] text-home-text-secondary sm:text-[18px] sm:leading-[29px]">
               {intro}
             </p>
@@ -52,7 +52,7 @@ export default function ServicesHubHero({
                 <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
               </HomeButton>
             </div>
-          </motion.div>
+          </m.div>
         </AnimatedSection>
       </div>
     </section>

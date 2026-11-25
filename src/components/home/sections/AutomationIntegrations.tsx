@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m, useInView, useReducedMotion } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp, fadeUpItem } from "@/components/home/motion";
 import { AUTOMATION_PIPELINE_ICONS, AUTOMATION_CAPABILITY_ICONS } from "@/components/home/sections/data";
@@ -34,18 +34,18 @@ export default function AutomationIntegrations() {
     <section className="bg-home-surface py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         <div ref={pipelineRef} className="mb-10 sm:mb-12">
@@ -56,25 +56,25 @@ export default function AutomationIntegrations() {
               const delay = prefersReducedMotion ? 0 : STEP_DELAY_S[index];
               return (
                 <div key={step} className="flex flex-1 items-center last:flex-none">
-                  <motion.div
+                  <m.div
                     initial={prefersReducedMotion ? false : { color: MUTED }}
                     animate={activeNow ? { color: INK } : {}}
                     transition={{ duration: prefersReducedMotion ? 0 : NODE_TRANSITION_S, delay, ease: FLOW_EASE }}
                     className="flex flex-col items-center gap-3 text-center"
                   >
-                    <motion.div
+                    <m.div
                       initial={prefersReducedMotion ? false : { backgroundColor: NODE_BG, borderColor: NODE_BORDER }}
                       animate={activeNow ? { backgroundColor: LIME, borderColor: LIME } : {}}
                       transition={{ duration: prefersReducedMotion ? 0 : NODE_TRANSITION_S, delay, ease: FLOW_EASE }}
                       className="flex h-16 w-16 items-center justify-center rounded-home-full border"
                     >
                       {Icon && <Icon size={24} strokeWidth={1.75} />}
-                    </motion.div>
+                    </m.div>
                     <span className="font-home-sans max-w-[110px] text-sm font-medium">{step}</span>
-                  </motion.div>
+                  </m.div>
                   {index < pipeline.length - 1 && (
                     <div className="relative mx-2 h-px w-8 flex-1 self-center bg-home-border-strong sm:mx-0 sm:w-full">
-                      <motion.div
+                      <m.div
                         initial={prefersReducedMotion ? false : { scaleX: 0 }}
                         animate={activeNow ? { scaleX: 1 } : {}}
                         transition={{ duration: prefersReducedMotion ? 0 : LINE_DURATION_S, delay, ease: FLOW_EASE }}
@@ -96,7 +96,7 @@ export default function AutomationIntegrations() {
               const delay = prefersReducedMotion ? 0 : STEP_DELAY_S[index];
               const isLast = index === pipeline.length - 1;
               return (
-                <motion.div
+                <m.div
                   key={step}
                   initial={prefersReducedMotion ? false : { color: MUTED }}
                   animate={activeNow ? { color: INK } : {}}
@@ -104,17 +104,17 @@ export default function AutomationIntegrations() {
                   className="flex gap-4"
                 >
                   <div className="flex flex-col items-center">
-                    <motion.div
+                    <m.div
                       initial={prefersReducedMotion ? false : { backgroundColor: NODE_BG, borderColor: NODE_BORDER }}
                       animate={activeNow ? { backgroundColor: LIME, borderColor: LIME } : {}}
                       transition={{ duration: prefersReducedMotion ? 0 : NODE_TRANSITION_S, delay, ease: FLOW_EASE }}
                       className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-home-full border"
                     >
                       {Icon && <Icon size={18} strokeWidth={1.75} />}
-                    </motion.div>
+                    </m.div>
                     {!isLast && (
                       <div className="relative w-px flex-1 bg-home-border-strong" style={{ minHeight: "28px" }}>
-                        <motion.div
+                        <m.div
                           initial={prefersReducedMotion ? false : { scaleY: 0 }}
                           animate={activeNow ? { scaleY: 1 } : {}}
                           transition={{ duration: prefersReducedMotion ? 0 : LINE_DURATION_S, delay, ease: FLOW_EASE }}
@@ -126,7 +126,7 @@ export default function AutomationIntegrations() {
                     )}
                   </div>
                   <span className="font-home-sans pb-7 pt-2.5 text-sm font-medium">{step}</span>
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
@@ -140,14 +140,14 @@ export default function AutomationIntegrations() {
           {capabilities.map((capability, index) => {
             const Icon = AUTOMATION_CAPABILITY_ICONS[index];
             return (
-              <motion.span
+              <m.span
                 key={capability}
                 variants={fadeUpItem}
                 className="font-home-sans flex items-center gap-1.5 rounded-home-full border border-home-border bg-home-bg px-3 py-1.5 text-[13px] font-medium text-home-text-secondary"
               >
                 {Icon && <Icon size={13} strokeWidth={2} className="text-home-text-muted" />}
                 {capability}
-              </motion.span>
+              </m.span>
             );
           })}
         </AnimatedSection>

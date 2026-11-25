@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp, fadeUpItem, DURATION, EASE_PREMIUM } from "@/components/home/motion";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
@@ -54,18 +54,18 @@ export default function HowWeWork() {
   // everywhere else.
   const intro = (className: string) => (
 <AnimatedSection className={className}>
-      <motion.h2
+      <m.h2
         variants={fadeUp}
         className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
       >
         {t("heading")}
-      </motion.h2>
-      <motion.p
+      </m.h2>
+      <m.p
         variants={fadeUp}
         className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
       >
         {t("body")}
-      </motion.p>
+      </m.p>
     </AnimatedSection>
   );
 
@@ -110,7 +110,7 @@ export default function HowWeWork() {
               {intro("mx-auto mb-6 max-w-2xl text-center")}
               <div className="mx-auto mb-6 flex max-w-xl items-center gap-4">
                 <div className="h-1 flex-1 overflow-hidden rounded-home-full bg-home-border">
-                  <motion.div
+                  <m.div
                     className="h-full origin-left rounded-home-full bg-home-primary"
                     animate={{ scaleX: (activeIndex + 1) / steps.length }}
                     transition={{ duration: DURATION.component, ease: EASE_PREMIUM }}
@@ -125,7 +125,7 @@ export default function HowWeWork() {
                   const isPast = delta > 0 && delta <= MAX_STACK_DEPTH;
                   const isVisible = isActive || isPast;
                   return (
-                    <motion.div
+                    <m.div
                       key={step.id}
                       className="absolute inset-0"
                       style={{
@@ -144,7 +144,7 @@ export default function HowWeWork() {
                       {/* Only the active card and the few peeking behind it are
                           mounted; the rest stay out of the DOM. */}
                       {isVisible && <ProcessCard step={step} total={steps.length} deliverablesLabel={deliverablesLabel} />}
-                    </motion.div>
+                    </m.div>
                   );
                 })}
               </div>

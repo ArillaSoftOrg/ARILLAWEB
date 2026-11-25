@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeCard } from "@/components/home/ui/HomeCard";
 import { fadeUpItem, stagger } from "@/components/home/motion";
@@ -25,7 +25,7 @@ export default function ServiceProcess({
     <ServiceSection title={title} description={description} tone={tone}>
       <AnimatedSection variants={stagger} className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${cols}`}>
         {steps.map((step, index) => (
-          <motion.div key={step.title} variants={fadeUpItem}>
+          <m.div key={step.title} variants={fadeUpItem}>
             <HomeCard surface="light" padding="sm" className="h-full p-6">
               <span
                 aria-hidden="true"
@@ -36,7 +36,7 @@ export default function ServiceProcess({
               <h3 className="font-home-sans mt-5 text-lg font-semibold tracking-[-0.01em] text-home-fg">{step.title}</h3>
               <p className="font-home-sans mt-2 text-[15px] leading-6 text-home-text-secondary">{step.description}</p>
             </HomeCard>
-          </motion.div>
+          </m.div>
         ))}
       </AnimatedSection>
     </ServiceSection>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations, useLocale } from "next-intl";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
@@ -24,30 +24,30 @@ export default function FeaturedSolutions() {
     <section className="bg-home-bg py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-6 lg:px-8">
         <AnimatedSection className="mx-auto mb-8 max-w-2xl text-center sm:mb-10 lg:mb-12">
-          <motion.h2
+          <m.h2
             variants={fadeUp}
             className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
           >
             {t("heading")}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             variants={fadeUp}
             className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
           >
             {t("body")}
-          </motion.p>
+          </m.p>
         </AnimatedSection>
 
         <AnimatedSection variants={stagger} className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((solution) => (
-            <motion.div key={solution.id} variants={fadeUpItem}>
+            <m.div key={solution.id} variants={fadeUpItem}>
               <SolutionCard
                 solution={solution}
                 locale={locale}
                 basePath={basePath}
                 categoryLabel={categoryNameById.get(solution.category)}
               />
-            </motion.div>
+            </m.div>
           ))}
         </AnimatedSection>
 

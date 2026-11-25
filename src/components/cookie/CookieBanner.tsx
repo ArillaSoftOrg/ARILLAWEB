@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
 import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 import { useCookieConsentContext } from './CookieConsentProvider';
@@ -25,7 +25,7 @@ export function CookieBanner() {
   return (
     <AnimatePresence>
       {!consentRecord.hasDecided && (
-        <motion.div
+        <m.div
           key="cookie-banner"
           className={styles.wrapper}
           initial={{ y: 40, opacity: 0 }}
@@ -70,7 +70,7 @@ export function CookieBanner() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

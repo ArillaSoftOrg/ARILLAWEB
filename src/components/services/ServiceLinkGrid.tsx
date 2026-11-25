@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUpItem, stagger } from "@/components/home/motion";
@@ -32,7 +32,7 @@ export default function ServiceLinkGrid({
     <ServiceSection title={title} description={description} tone={tone} size={size}>
       <AnimatedSection variants={stagger} className={`grid grid-cols-1 gap-5 ${cols}`}>
         {items.map((item) => (
-          <motion.div key={item.key} variants={fadeUpItem} className="h-full">
+          <m.div key={item.key} variants={fadeUpItem} className="h-full">
             <Link
               href={item.href}
               className="focus-ring-lime group flex h-full flex-col rounded-home-lg border border-home-border bg-home-bg p-6 no-underline transition-colors duration-200 hover:border-home-fg"
@@ -44,7 +44,7 @@ export default function ServiceLinkGrid({
                 <ArrowRight size={15} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </span>
             </Link>
-          </motion.div>
+          </m.div>
         ))}
       </AnimatedSection>
     </ServiceSection>

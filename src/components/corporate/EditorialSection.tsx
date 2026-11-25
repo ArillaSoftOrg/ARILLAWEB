@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
 import { cn } from "@/lib/utils";
@@ -43,20 +43,20 @@ export function EditorialSection({
           {hasHeader && (
             <AnimatedSection className={layout === "split" ? undefined : "mb-10 max-w-2xl sm:mb-12"}>
               {heading && (
-                <motion.h2
+                <m.h2
                   variants={fadeUp}
                   className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
                 >
                   {heading}
-                </motion.h2>
+                </m.h2>
               )}
               {description && (
-                <motion.p
+                <m.p
                   variants={fadeUp}
                   className="font-home-sans mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
                 >
                   {description}
-                </motion.p>
+                </m.p>
               )}
             </AnimatedSection>
           )}
