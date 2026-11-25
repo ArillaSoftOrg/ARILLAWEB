@@ -31,3 +31,15 @@ export function serviceLanguages(slug: ServiceSlug) {
 export function industryLanguages(industry: IndustryMeta) {
   return hreflang(industryHref('tr', industry), industryHref('en', industry));
 }
+
+/** Route trees that only exist in Turkish; their /en URLs 301 to /tr (next.config.ts). */
+const TR_ONLY_PREFIXES = ['/kurumsal', '/yazilim-firmasi'];
+
+export function isTrOnlyPath(pathname: string): boolean {
+  return TR_ONLY_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+/** `locale` prop for an i18n <Link>: pins TR-only targets to /tr so /en pages don't link through a redirect. */
+export function linkLocaleFor(href: string): 'tr' | undefined {
+  return isTrOnlyPath(href) ? 'tr' : undefined;
+}

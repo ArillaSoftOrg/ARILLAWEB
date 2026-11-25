@@ -44,17 +44,8 @@ const crossLocaleRedirects: Redirect[] = [
   r('/en/kurumsal/:path*', '/tr/kurumsal/:path*'),
   r('/en/yazilim-firmasi', '/tr/yazilim-firmasi'),
   r('/en/yazilim-firmasi/:path*', '/tr/yazilim-firmasi/:path*'),
-  // Removed pages that Google still requests.
-  ...[
-    'typescript-ile-guclu-tip-guvenligi-2024',
-    'nextjs-15-ile-modern-web-uygulamasi-gelistirme',
-    'postgresql-performans-optimizasyonu-ileri-seviye',
-    'yazilim-gelistirmede-temiz-kod-prensipleri',
-    'react-native-vs-flutter-2024-karsilastirmasi',
-    'kobiler-icin-dijital-donusum-yol-haritasi',
-  ].map((slug) => r(`/tr/kurumsal/blog/${slug}`, '/tr/kurumsal/blog')),
+  // Removed pages that Google still requests (deleted blog posts and /menu/* answer 410 in src/proxy.ts).
   r('/tr/hizmetler/backend-ve-api-gelistirme', '/tr/hizmetler/ozel-yazilim-yonetim-panelleri'),
-  r('/menu/:path*', '/tr/sektorel-yazilimlar/qr-menu'),
 ];
 
 const nextConfig: NextConfig = {

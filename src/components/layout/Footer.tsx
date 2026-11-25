@@ -80,6 +80,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    locale="tr"
                     className="font-home-sans text-[14px] text-home-text-inverse-secondary no-underline transition-colors duration-200 hover:text-home-primary"
                   >
                     {item.label}
@@ -104,6 +105,7 @@ export default function Footer() {
                 <li key={item.key}>
                   <Link
                     href={item.href}
+                    locale="tr"
                     className="font-home-sans text-[14px] text-home-text-inverse-secondary no-underline transition-colors duration-200 hover:text-home-primary"
                   >
                     {t(item.key)}
@@ -152,6 +154,7 @@ export default function Footer() {
             <div style={{ marginTop: '20px' }}>
               <Link
                 href="/kurumsal/iletisim"
+                locale="tr"
                 className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-lg bg-home-primary text-home-primary-foreground no-underline transition-colors duration-200 hover:bg-home-primary-hover font-home-sans text-[15px] font-medium"
               >
                 {t('contactCta')}

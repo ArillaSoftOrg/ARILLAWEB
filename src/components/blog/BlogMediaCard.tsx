@@ -34,6 +34,7 @@ export default function BlogMediaCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/kurumsal/blog/${post.slug}`}
+      locale="tr"
       className="group block"
       aria-label={`${post.title} yazısını incele`}
       style={{ textDecoration: "none" }}

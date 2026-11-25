@@ -4,6 +4,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { Check } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeCard } from "@/components/home/ui/HomeCard";
 import { HomeButton } from "@/components/home/ui/HomeButton";
@@ -178,7 +179,10 @@ export default function Pricing() {
                     plan.id === "business" ? PRICING_BUTTON_HOVER_ON_LIME : PRICING_BUTTON_HOVER
                   )}
                 >
-                  <Link href={PRICING_CTA_HREFS[plan.id] ?? "/teklif-al"}>{plan.ctaLabel}</Link>
+                  <Link
+                    href={PRICING_CTA_HREFS[plan.id] ?? "/teklif-al"}
+                    locale={linkLocaleFor(PRICING_CTA_HREFS[plan.id] ?? "/teklif-al")}
+                  >{plan.ctaLabel}</Link>
                 </HomeButton>
               </HomeCard>
               </motion.div>

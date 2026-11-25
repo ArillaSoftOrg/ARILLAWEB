@@ -13,6 +13,7 @@ export function ArticleCard({ post }: ArticleCardProps) {
   return (
     <Link
       href={`/kurumsal/blog/${post.slug}`}
+      locale="tr"
       className="group flex h-full flex-col overflow-hidden rounded-home-lg border border-home-border bg-home-bg transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-home-border-strong hover:shadow-[0_8px_24px_rgba(16,16,16,0.08)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-home-surface">

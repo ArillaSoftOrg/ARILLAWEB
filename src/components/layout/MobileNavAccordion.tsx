@@ -85,6 +85,7 @@ export default function MobileNavAccordion({
               <Link
                 key={item.href}
                 href={item.href}
+                locale="tr"
                 onClick={onNavigate}
                 className="navmenu-mobile-item"
                 data-active={pathname === item.href}

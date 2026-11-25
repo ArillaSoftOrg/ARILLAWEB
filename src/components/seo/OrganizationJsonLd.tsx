@@ -5,7 +5,7 @@ interface Props {
   contactUrl?: string;
 }
 
-export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/kurumsal/iletisim` }: Props = {}) {
+export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurumsal/iletisim` }: Props = {}) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',

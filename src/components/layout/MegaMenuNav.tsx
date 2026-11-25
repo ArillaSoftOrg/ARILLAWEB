@@ -147,6 +147,7 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
               <Link
                 key={item.href}
                 href={item.href}
+                locale="tr"
                 onClick={closeNow}
                 className="navmenu-item font-home-sans text-[14.5px] font-medium"
                 data-active={pathname === item.href}

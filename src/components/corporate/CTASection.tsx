@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeButton } from "@/components/home/ui/HomeButton";
 import { fadeUp } from "@/components/home/motion";
@@ -40,11 +41,11 @@ export function CTASection({ heading, body, primaryCta, secondaryCta }: CTASecti
           )}
           <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
             <HomeButton asChild variant="dark">
-              <Link href={primaryCta.href}>{primaryCta.label}</Link>
+              <Link href={primaryCta.href} locale={linkLocaleFor(primaryCta.href)}>{primaryCta.label}</Link>
             </HomeButton>
             {secondaryCta && (
               <HomeButton asChild variant="secondary" className="border-home-fg/40 hover:bg-home-fg/10">
-                <Link href={secondaryCta.href}>{secondaryCta.label}</Link>
+                <Link href={secondaryCta.href} locale={linkLocaleFor(secondaryCta.href)}>{secondaryCta.label}</Link>
               </HomeButton>
             )}
           </motion.div>

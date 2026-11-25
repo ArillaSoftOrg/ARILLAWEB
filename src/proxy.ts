@@ -7,12 +7,30 @@ import { getAdminSecret } from './lib/admin-secret';
 
 const intlMiddleware = createMiddleware(routing);
 
+const GONE_PATHS = new Set([
+  // Malformed URLs from a broken link somewhere.
+  '/$', '/&', '/%24', '/%26',
+  // Deleted blog posts with no topical replacement.
+  ...[
+    'typescript-ile-guclu-tip-guvenligi-2024',
+    'nextjs-15-ile-modern-web-uygulamasi-gelistirme',
+    'postgresql-performans-optimizasyonu-ileri-seviye',
+    'yazilim-gelistirmede-temiz-kod-prensipleri',
+    'react-native-vs-flutter-2024-karsilastirmasi',
+    'kobiler-icin-dijital-donusum-yol-haritasi',
+  ].map((slug) => `/tr/kurumsal/blog/${slug}`),
+]);
+
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Malformed URLs Google picked up from a broken link somewhere (/$, /&).
-  if (pathname === '/$' || pathname === '/&' || pathname === '/%24' || pathname === '/%26') {
-    return NextResponse.redirect(new URL('/tr', request.url), 301);
+  // Permanently removed URLs Google still requests: answer 410 instead of
+  // redirecting to an unrelated page (which Google would treat as a soft 404).
+  if (GONE_PATHS.has(pathname) || pathname === '/menu' || pathname.startsWith('/menu/')) {
+    return new NextResponse('Gone', {
+      status: 410,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    });
   }
 
   // Standalone public route outside the [locale] tree (e.g. Google Play

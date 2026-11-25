@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/navigation';
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { ArrowRight } from 'lucide-react';
 import { HomeButton } from '@/components/home/ui/HomeButton';
 import { heroFadeUpItem, heroStaggerGroup } from '@/components/sections/product-hero-motion';
@@ -72,7 +73,7 @@ export default function ProductHero({
             <motion.div variants={heroFadeUpItem} className="flex flex-col gap-3 sm:flex-row">
               {primaryButton && (
                 <HomeButton variant="primary" asChild className="w-full sm:w-auto">
-                  <Link href={primaryButton.href}>
+                  <Link href={primaryButton.href} locale={linkLocaleFor(primaryButton.href)}>
                     {primaryButton.label}
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
@@ -80,7 +81,7 @@ export default function ProductHero({
               )}
               {secondaryButton && (
                 <HomeButton variant="outline" asChild className="w-full sm:w-auto">
-                  <Link href={secondaryButton.href}>
+                  <Link href={secondaryButton.href} locale={linkLocaleFor(secondaryButton.href)}>
                     {secondaryButton.label}
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>

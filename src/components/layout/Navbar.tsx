@@ -10,6 +10,7 @@ import '@/lib/home-fonts';
 import MegaMenuNav from '@/components/layout/MegaMenuNav';
 import MobileNavAccordion from '@/components/layout/MobileNavAccordion';
 import type { Locale } from '@/lib/en-site-data';
+import { isTrOnlyPath } from '@/lib/seo/alternates';
 import {
   getSupportChatIsOpen,
   requestSupportChatOpen,
@@ -60,7 +61,8 @@ export default function Navbar({
     !pathname.startsWith('/sectoral-software') &&
     !pathname.startsWith('/web-design-examples') &&
     !pathname.startsWith('/hizmetler') &&
-    !pathname.startsWith('/sektorel-yazilimlar');
+    !pathname.startsWith('/sektorel-yazilimlar') &&
+    !isTrOnlyPath(pathname);
   const isHomePath = pathname === '/';
   const isHomeTop = isHomePath && !scrolled;
   // Same light, translucent header on every page (transparent only at the top of the home page),
@@ -118,6 +120,7 @@ export default function Navbar({
             <div className="hidden lg:flex items-center" style={{ gap: '10px' }}>
               <Link
                 href="/kurumsal/blog"
+                locale="tr"
                 className="font-home-sans text-[14.5px] font-medium"
                 style={{
                   padding: '10px 16px',
@@ -210,6 +213,7 @@ export default function Navbar({
             <nav style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               <Link
                 href="/kurumsal/blog"
+                locale="tr"
                 onClick={() => setIsOpen(false)}
                 className="font-home-sans text-[14.5px] font-medium"
                 style={{

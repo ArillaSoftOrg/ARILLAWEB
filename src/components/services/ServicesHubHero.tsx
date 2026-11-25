@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { HomeButton } from "@/components/home/ui/HomeButton";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
@@ -45,10 +46,10 @@ export default function ServicesHubHero({
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <HomeButton variant="primary" asChild className="w-full sm:w-auto">
-                <Link href={primary.href}>{primary.label}</Link>
+                <Link href={primary.href} locale={linkLocaleFor(primary.href)}>{primary.label}</Link>
               </HomeButton>
               <HomeButton variant="outline" asChild className="w-full sm:w-auto">
-                <Link href={secondary.href}>{secondary.label}</Link>
+                <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
               </HomeButton>
             </div>
           </motion.div>

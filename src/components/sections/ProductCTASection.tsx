@@ -6,6 +6,7 @@ import { AnimatedSection } from '@/components/home/ui/AnimatedSection';
 import { HomeButton } from '@/components/home/ui/HomeButton';
 import { fadeUp } from '@/components/home/motion';
 import '@/lib/home-fonts';
+import { linkLocaleFor } from '@/lib/seo/alternates';
 
 interface ProductCTASectionProps {
   title: string;
@@ -49,10 +50,10 @@ export default function ProductCTASection({
           )}
           <motion.div variants={fadeUp} className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <HomeButton variant="dark" asChild className="px-8 text-base">
-              <Link href={primaryButton.href}>{primaryButton.label}</Link>
+              <Link href={primaryButton.href} locale={linkLocaleFor(primaryButton.href)}>{primaryButton.label}</Link>
             </HomeButton>
             <HomeButton variant="secondary" asChild className="border-home-fg/40 px-8 text-base hover:bg-home-fg/10">
-              <Link href={secondaryButton.href}>{secondaryButton.label}</Link>
+              <Link href={secondaryButton.href} locale={linkLocaleFor(secondaryButton.href)}>{secondaryButton.label}</Link>
             </HomeButton>
           </motion.div>
         </AnimatedSection>

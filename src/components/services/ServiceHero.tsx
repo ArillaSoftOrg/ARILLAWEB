@@ -3,6 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { HomeButton } from "@/components/home/ui/HomeButton";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
@@ -37,7 +38,7 @@ export default function ServiceHero({
               return (
                 <li key={`${item.label}-${item.href ?? ""}`} className="flex items-center gap-1">
                   {item.href && !isLast ? (
-                    <Link href={item.href} className="text-home-text-muted no-underline transition-colors hover:text-home-fg">
+                    <Link href={item.href} locale={linkLocaleFor(item.href)} className="text-home-text-muted no-underline transition-colors hover:text-home-fg">
                       {item.label}
                     </Link>
                   ) : (
@@ -69,12 +70,12 @@ export default function ServiceHero({
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               {primary && (
                 <HomeButton variant="primary" asChild className="w-full sm:w-auto">
-                  <Link href={primary.href}>{primary.label}</Link>
+                  <Link href={primary.href} locale={linkLocaleFor(primary.href)}>{primary.label}</Link>
                 </HomeButton>
               )}
               {secondary && (
                 <HomeButton variant="outline" asChild className="w-full sm:w-auto">
-                  <Link href={secondary.href}>{secondary.label}</Link>
+                  <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
                 </HomeButton>
               )}
             </motion.div>

@@ -34,7 +34,7 @@ export default function FinalCta() {
         </motion.p>
         <motion.div variants={fadeUp} className="mt-9">
           <HomeButton variant="dark" asChild className="px-8 text-base">
-            <Link href="/kurumsal/iletisim">{t("cta")}</Link>
+            <Link href="/kurumsal/iletisim" locale="tr">{t("cta")}</Link>
           </HomeButton>
         </motion.div>
       </AnimatedSection>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeButton } from "@/components/home/ui/HomeButton";
 import { fadeUp } from "@/components/home/motion";
@@ -36,11 +37,11 @@ export default function ServiceCta({
         )}
         <motion.div variants={fadeUp} className="mt-9 flex flex-col gap-3 sm:flex-row">
           <HomeButton variant="lime" asChild className="px-8 text-base">
-            <Link href={primary.href}>{primary.label}</Link>
+            <Link href={primary.href} locale={linkLocaleFor(primary.href)}>{primary.label}</Link>
           </HomeButton>
           {secondary && (
             <HomeButton variant="secondary" onDark asChild className="px-8 text-base">
-              <Link href={secondary.href}>{secondary.label}</Link>
+              <Link href={secondary.href} locale={linkLocaleFor(secondary.href)}>{secondary.label}</Link>
             </HomeButton>
           )}
         </motion.div>
