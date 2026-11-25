@@ -39,6 +39,22 @@ const crossLocaleRedirects: Redirect[] = [
   r('/en/site-ornekleri/:path*', '/en/web-design-examples'),
   r('/en/site-ornekleri', '/en/web-design-examples'),
   r('/en/demo-siteler/:path*', '/en/web-design-examples'),
+  // Kurumsal + city pages are Turkish-only; their /en URLs were noindexed duplicates.
+  r('/en/kurumsal', '/tr/kurumsal/hakkimizda'),
+  r('/en/kurumsal/:path*', '/tr/kurumsal/:path*'),
+  r('/en/yazilim-firmasi', '/tr/yazilim-firmasi'),
+  r('/en/yazilim-firmasi/:path*', '/tr/yazilim-firmasi/:path*'),
+  // Removed pages that Google still requests.
+  ...[
+    'typescript-ile-guclu-tip-guvenligi-2024',
+    'nextjs-15-ile-modern-web-uygulamasi-gelistirme',
+    'postgresql-performans-optimizasyonu-ileri-seviye',
+    'yazilim-gelistirmede-temiz-kod-prensipleri',
+    'react-native-vs-flutter-2024-karsilastirmasi',
+    'kobiler-icin-dijital-donusum-yol-haritasi',
+  ].map((slug) => r(`/tr/kurumsal/blog/${slug}`, '/tr/kurumsal/blog')),
+  r('/tr/hizmetler/backend-ve-api-gelistirme', '/tr/hizmetler/ozel-yazilim-yonetim-panelleri'),
+  r('/menu/:path*', '/tr/sektorel-yazilimlar/qr-menu'),
 ];
 
 const nextConfig: NextConfig = {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import MaintenanceTechnicalSupportContent from '../../services/maintenance-technical-support/Content';
+import { serviceLanguages } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/hizmetler/bakim-teknik-destek` },
+    alternates: { canonical: `/${locale}/hizmetler/bakim-teknik-destek`, languages: serviceLanguages('maintenance-technical-support') },
     openGraph: {
       title,
       description,

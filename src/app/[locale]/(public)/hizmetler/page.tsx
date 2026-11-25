@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { permanentRedirect } from "next/navigation";
 import { SITE_URL } from "@/lib/constants";
 import ServicesHubContent from "../services/HubContent";
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -15,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: t('description'),
         alternates: {
             canonical: `/${locale}/hizmetler`,
+            languages: hreflang('/hizmetler', '/services'),
         },
         openGraph: {
             title: t('title'),

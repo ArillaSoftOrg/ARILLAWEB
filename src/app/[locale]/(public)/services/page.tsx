@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import ServicesHubContent from './HubContent';
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/services` },
+    alternates: { canonical: `/${locale}/services`, languages: hreflang('/hizmetler', '/services') },
     openGraph: { title, description, url: `${SITE_URL}/${locale}/services`, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };

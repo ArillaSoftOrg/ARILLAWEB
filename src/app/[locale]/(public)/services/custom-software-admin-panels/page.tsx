@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import CustomSoftwareAdminPanelsContent from './Content';
+import { serviceLanguages } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/services/${SLUG}` },
+    alternates: { canonical: `/${locale}/services/${SLUG}`, languages: serviceLanguages('custom-software-admin-panels') },
     openGraph: { title, description, url: `${SITE_URL}/${locale}/services/${SLUG}`, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import MobileApplicationContent from '../../services/mobile-application/Content';
+import { serviceLanguages } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/hizmetler/mobil-uygulama` },
+    alternates: { canonical: `/${locale}/hizmetler/mobil-uygulama`, languages: serviceLanguages('mobile-application') },
     openGraph: {
       title,
       description,

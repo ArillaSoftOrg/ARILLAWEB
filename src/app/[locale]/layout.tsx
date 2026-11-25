@@ -23,11 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        tr: '/tr',
-        en: '/en',
-        'x-default': '/tr',
-      },
     },
     openGraph: {
       siteName: SITE_NAME,

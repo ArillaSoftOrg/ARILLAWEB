@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import WebsiteWebApplicationContent from '../../services/website-web-application/Content';
+import { serviceLanguages } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/hizmetler/web-sitesi-web-uygulama` },
+    alternates: { canonical: `/${locale}/hizmetler/web-sitesi-web-uygulama`, languages: serviceLanguages('website-web-application') },
     openGraph: {
       title,
       description,

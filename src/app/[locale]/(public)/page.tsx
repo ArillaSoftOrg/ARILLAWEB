@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
 import HomeClient from './HomeClient';
 import OrganizationJsonLd from '@/components/seo/OrganizationJsonLd';
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: `/${locale}`,
+      languages: hreflang('', ''),
     },
     openGraph: {
       type: 'website',

@@ -5,6 +5,7 @@ import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import CatalogFilters from '@/components/site-examples/CatalogFilters';
 import { getCatalogProjects, getCatalogSectors } from '@/lib/project-actions';
 import { SITE_URL } from '@/lib/constants';
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/web-design-examples` },
+    alternates: { canonical: `/${locale}/web-design-examples`, languages: hreflang('/site-ornekleri', '/web-design-examples') },
     openGraph: { title, description, url: `${SITE_URL}/${locale}/web-design-examples`, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };

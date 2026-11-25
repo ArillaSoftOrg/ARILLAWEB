@@ -10,6 +10,11 @@ const intlMiddleware = createMiddleware(routing);
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Malformed URLs Google picked up from a broken link somewhere (/$, /&).
+  if (pathname === '/$' || pathname === '/&' || pathname === '/%24' || pathname === '/%26') {
+    return NextResponse.redirect(new URL('/tr', request.url), 301);
+  }
+
   // Standalone public route outside the [locale] tree (e.g. Google Play
   // privacy policy URL) — must stay reachable at its literal path, not
   // redirected to /tr/last-hope/... by the intl middleware.

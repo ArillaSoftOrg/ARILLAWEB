@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
 import SectoralHubContent from './HubContent';
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}/sectoral-software` },
+    alternates: { canonical: `/${locale}/sectoral-software`, languages: hreflang('/sektorel-yazilimlar', '/sectoral-software') },
     openGraph: { title, description, url: `${SITE_URL}/${locale}/sectoral-software`, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };

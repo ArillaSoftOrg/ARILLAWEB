@@ -5,6 +5,7 @@ import { ArrowDown, ArrowRight, CheckCircle2, Images } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getCatalogSectors } from "@/lib/project-actions";
 import { getSiteExampleDisplay } from "@/lib/site-example-display";
+import { hreflang } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description: "İşletmenizin sektörüne uygun canlı web sitesi demolarını ve özgün tasarım konseptlerini inceleyin.",
   alternates: {
     canonical: "/tr/site-ornekleri",
+    languages: hreflang("/site-ornekleri", "/web-design-examples"),
   },
 };
 

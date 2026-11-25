@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/constants';
 import { getCatalogSectorBySlug } from '@/lib/project-actions';
 import { getIndustryMetaByUrlSlug, getServicesForIndustry, industryHref, t } from '@/lib/en-site-data';
 import IndustryContent from '../../sectoral-software/[industry]/IndustryContent';
+import { industryLanguages } from '@/lib/seo/alternates';
 
 type Props = { params: Promise<{ locale: string; industry: string }> };
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: { canonical: `/${locale}${industryHref('tr', industry)}` },
+    alternates: { canonical: `/${locale}${industryHref('tr', industry)}`, languages: industryLanguages(industry) },
     openGraph: { title, description, url: `${SITE_URL}/${locale}${industryHref('tr', industry)}`, type: 'website' },
     twitter: { card: 'summary_large_image', title, description },
   };
