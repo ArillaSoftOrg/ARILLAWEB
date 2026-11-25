@@ -1,6 +1,7 @@
 import { prisma } from "./prisma";
 import type { BlogMediaItem, BlogPost, BlogSection } from "./blog-data";
 import { calculateReadingTimeMinutes } from "./blog-reading-time";
+import { dbSlugCandidates, publicBlogSlug } from "./blog-legacy-slugs";
 
 const CATEGORY_META: Record<string, {
   color: string; bg: string; border: string;
@@ -81,7 +82,7 @@ export function dbPostToUiPost(post: DbPost): BlogPost {
   }
 
   return {
-    slug: post.slug,
+    slug: publicBlogSlug(post.slug),
     category: catName,
     categoryColor: meta.color,
     categoryBg: meta.bg,
@@ -118,8 +119,8 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  const post = await prisma.blogPost.findUnique({
-    where: { slug },
+  const post = await prisma.blogPost.findFirst({
+    where: { slug: { in: dbSlugCandidates(slug) } },
     include: { category: true },
   });
   if (!post || !post.published) return null;

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
 import { prisma } from '@/lib/prisma';
+import { publicBlogSlug } from '@/lib/blog-legacy-slugs';
 import { routing } from '@/i18n/routing';
 import {
   INDUSTRIES,
@@ -181,7 +182,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic blog posts
   for (const post of posts) {
     entries.push({
-      url: `${SITE_URL}/tr/kurumsal/blog/${post.slug}`,
+      url: `${SITE_URL}/tr/kurumsal/blog/${publicBlogSlug(post.slug)}`,
       lastModified: post.updatedAt,
       changeFrequency: 'weekly',
       priority: 0.7,

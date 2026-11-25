@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import path from "node:path";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { SERVICES, INDUSTRIES } from './src/lib/en-site-data';
+import { LEGACY_BLOG_SLUGS } from './src/lib/blog-legacy-slugs';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -12,6 +13,16 @@ const r = (source: string, destination: string): Redirect => ({ source, destinat
 // its own slugs (EN: /services, /sectoral-software, /solutions, /web-design-examples;
 // TR: /hizmetler, /sektorel-yazilimlar, /cozumler, /site-ornekleri). Map every
 // cross-locale hit to its real counterpart; unknown slugs fall back to the hub.
+// Numeric blog slugs → descriptive slugs, 301 (single hop from /en too, ahead of
+// the /en/kurumsal catch-all below).
+const legacyBlogRedirects = Object.entries(LEGACY_BLOG_SLUGS).flatMap(([oldSlug, newSlug]) =>
+  ['/tr', '/en'].map((prefix) => ({
+    source: `${prefix}/kurumsal/blog/${oldSlug}`,
+    destination: `/tr/kurumsal/blog/${newSlug}`,
+    statusCode: 301 as const,
+  })),
+);
+
 const crossLocaleRedirects: Redirect[] = [
   // Root: permanent (308) instead of next-intl's temporary 307, so Google treats /tr
   // as the canonical Turkish homepage rather than indexing `/`.
@@ -66,6 +77,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...legacyBlogRedirects,
       ...crossLocaleRedirects,
       // Bare (unprefixed) hits on English-slug route trees. next-intl's
       // localePrefix:"always" auto-prefixes any unprefixed path with the

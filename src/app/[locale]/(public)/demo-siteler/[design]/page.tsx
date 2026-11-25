@@ -6,9 +6,11 @@ import SiteExampleVisual from "@/components/site-examples/SiteExampleVisual";
 
 type Props = { params: Promise<{ locale: string; design: string }> };
 
-// Demo pages are not part of the sitemap and must not be indexed (or inherit the locale canonical).
+// Demo pages are not part of the sitemap and must not be indexed. Overriding
+// `alternates` drops the layout's `/tr` canonical, which contradicted noindex.
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
+  alternates: { canonical: null },
 };
 
 export default async function LiveDemoPage({ params }: Props) {

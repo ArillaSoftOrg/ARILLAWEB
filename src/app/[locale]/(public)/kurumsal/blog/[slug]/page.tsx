@@ -5,6 +5,7 @@ import BlogDetailClient from "./BlogDetailClient";
 import { prisma } from "@/lib/prisma";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import { dbSlugCandidates } from "@/lib/blog-legacy-slugs";
 
 export async function generateMetadata({
   params,
@@ -12,8 +13,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = await prisma.blogPost.findUnique({
-    where: { slug },
+  const post = await prisma.blogPost.findFirst({
+    where: { slug: { in: dbSlugCandidates(slug) } },
     select: {
       title: true,
       excerpt: true,
@@ -73,8 +74,8 @@ export default async function BlogDetailPage({
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  const dbPost = await prisma.blogPost.findUnique({
-    where: { slug },
+  const dbPost = await prisma.blogPost.findFirst({
+    where: { slug: { in: dbSlugCandidates(slug) } },
     select: { publishedAt: true, updatedAt: true, createdAt: true },
   });
 
