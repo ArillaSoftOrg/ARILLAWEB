@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import PublicShell from '@/components/layout/PublicShell';
 import PublicChrome from '@/components/layout/PublicChrome';
-import AnimatedShaderBackground from '@/components/AnimatedShaderBackground';
+import MaintenanceShaderBackground from '@/components/MaintenanceShaderBackground';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import { getActiveCampaignBars } from '@/lib/announcement-actions';
 import { getAllActiveFaqs } from '@/lib/faq-actions';
@@ -97,7 +97,7 @@ function MaintenanceNotice({ locale }: { locale: string }) {
         overflow: 'hidden',
       }}
     >
-      <AnimatedShaderBackground />
+      <MaintenanceShaderBackground />
       <div
         style={{
           position: 'absolute',

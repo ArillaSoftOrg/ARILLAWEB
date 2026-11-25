@@ -2,16 +2,21 @@
 
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { HomeButton } from '@/components/home/ui/HomeButton';
 import '@/lib/home-fonts';
-import { newsletterSchema, type NewsletterFormValues } from '@/lib/validations/newsletter';
 import { CheckCircle, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
+
+type NewsletterFormValues = { email: string };
+
+// Client-side check only: this form sits in the layout of many pages, so it must not pull
+// in zod (~75 KB gzip). /api/newsletter still validates with newsletterSchema (zod).
+const EMAIL_MESSAGE = 'Geçerli bir e-posta adresi girin';
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function NewsletterSection() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -23,9 +28,7 @@ export default function NewsletterSection() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<NewsletterFormValues>({
-    resolver: zodResolver(newsletterSchema),
-  });
+  } = useForm<NewsletterFormValues>();
 
   const onSubmit = async (data: NewsletterFormValues) => {
     setStatus('loading');
@@ -80,7 +83,10 @@ export default function NewsletterSection() {
                         'font-home-sans h-12 w-full rounded-home-full border-home-border-strong bg-home-bg px-5 text-base',
                         'focus-visible:ring-2 focus-visible:ring-home-primary focus-visible:ring-offset-2'
                       )}
-                      {...register('email')}
+                      {...register('email', {
+                        required: EMAIL_MESSAGE,
+                        pattern: { value: EMAIL_PATTERN, message: EMAIL_MESSAGE },
+                      })}
                     />
                     {errors.email && <p className="mt-1.5 text-xs text-red-500">{errors.email.message}</p>}
                   </div>
