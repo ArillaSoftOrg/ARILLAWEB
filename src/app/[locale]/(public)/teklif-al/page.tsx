@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 import { Zap, CheckCircle2, Lightbulb } from 'lucide-react';
 import TeklifAlClient from './TeklifAlClient';
@@ -71,7 +71,9 @@ const faqs = [
 const h2Class =
   'font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]';
 
-export default function TeklifAlPage() {
+export default async function TeklifAlPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <main className="bg-home-bg">
       {/* Hero */}

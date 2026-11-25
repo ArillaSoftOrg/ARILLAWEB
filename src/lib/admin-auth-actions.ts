@@ -1,7 +1,7 @@
 'use server';
 import bcrypt from 'bcryptjs';
 import { SignJWT } from 'jose';
-import { cookies, headers } from 'next/headers';
+import { cookies, draftMode, headers } from 'next/headers';
 import { getAdminSecret } from '@/lib/admin-secret';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 
@@ -43,6 +43,10 @@ export async function adminLogin(
     path: '/',
     maxAge: 60 * 60 * 8, // 8 hours
   });
+  // Lets the admin see the real site while maintenance mode is on: the public pages are
+  // prerendered, and Draft Mode renders them dynamically only for this browser
+  // (the public layout still verifies the admin JWT).
+  (await draftMode()).enable();
 
   return { ok: true };
 }

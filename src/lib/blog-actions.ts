@@ -167,8 +167,7 @@ export async function createPost(draft: PostDraft): Promise<void> {
     },
   });
 
-  revalidatePath("/blog");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function updatePost(id: string, draft: PostDraft): Promise<void> {
@@ -205,13 +204,11 @@ export async function updatePost(id: string, draft: PostDraft): Promise<void> {
     },
   });
 
-  revalidatePath("/blog");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function deletePost(id: string): Promise<void> {
   await assertAdmin();
   await prisma.blogPost.delete({ where: { id } });
-  revalidatePath("/blog");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }

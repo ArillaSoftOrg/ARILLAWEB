@@ -35,26 +35,24 @@ export async function getAdminFaqs(): Promise<AdminFaq[]> {
   }));
 }
 
-// Public layout reads this per request: cached per page (tag "faqs"), refreshed
-// by the admin write actions below.
-const readFaqsByPage = unstable_cache(
-  async (page: string): Promise<{ question: string; answer: string }[]> =>
+export type PublicFaq = { page: string; question: string; answer: string };
+
+// Every active FAQ in one cached query (tag "faqs"), ordered by sortOrder. The public
+// layout is prerendered once for all paths, so it hands this list to the client chrome,
+// which picks `page === <current page> || page === "global"`.
+const readAllActiveFaqs = unstable_cache(
+  async (): Promise<PublicFaq[]> =>
     prisma.fAQ.findMany({
-      where: {
-        isActive: true,
-        OR: [{ page }, { page: "global" }],
-      },
+      where: { isActive: true },
       orderBy: { sortOrder: "asc" },
-      select: { question: true, answer: true },
+      select: { page: true, question: true, answer: true },
     }),
-  ["faqs-by-page"],
+  ["faqs-all-active"],
   { tags: ["faqs"], revalidate: 300 },
 );
 
-export async function getFaqsByPage(
-  page: string
-): Promise<{ question: string; answer: string }[]> {
-  return readFaqsByPage(page);
+export async function getAllActiveFaqs(): Promise<PublicFaq[]> {
+  return readAllActiveFaqs();
 }
 
 export async function createFaq(draft: FaqDraft): Promise<void> {

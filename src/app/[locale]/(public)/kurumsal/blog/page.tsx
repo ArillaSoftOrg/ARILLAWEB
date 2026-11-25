@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getAllPosts } from "@/lib/blog-db";
 import { SITE_URL } from "@/lib/constants";
 import { CorporatePageHero } from "@/components/corporate/CorporatePageHero";
 import { ArticleGrid } from "@/components/corporate/blog/ArticleGrid";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
 
 type BlogPost = Awaited<ReturnType<typeof getAllPosts>>[number];
 
@@ -35,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'pages.blog' });
 
   let posts: BlogPost[] = [];

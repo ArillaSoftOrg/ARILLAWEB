@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 import { Globe, Clock, Lightbulb, Code2, Users, Zap } from 'lucide-react';
 import { CorporatePageHero } from '@/components/corporate/CorporatePageHero';
@@ -79,7 +79,9 @@ const positions = [
   },
 ];
 
-export default function KariyerPage() {
+export default async function KariyerPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <BreadcrumbJsonLd items={[{ label: 'Anasayfa', href: '/' }, { label: 'Kariyer' }]} />

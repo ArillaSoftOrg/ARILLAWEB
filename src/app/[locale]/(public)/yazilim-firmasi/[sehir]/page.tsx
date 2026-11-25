@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SITE_URL } from '@/lib/constants';
@@ -13,6 +14,11 @@ import FAQSection from '@/components/sections/FAQSection';
 import BreadcrumbJsonLd from '@/components/seo/BreadcrumbJsonLd';
 import ServiceJsonLd from '@/components/seo/ServiceJsonLd';
 import FAQJsonLd from '@/components/seo/FAQJsonLd';
+
+// Paths are rendered on first request, then served from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; sehir: string }> };
 
@@ -115,6 +121,7 @@ const antalyaFaqs = [
 
 export default async function CitySoftwareCompanyPage({ params }: Props) {
   const { locale, sehir } = await params;
+  setRequestLocale(locale);
   if (locale !== 'tr') notFound();
 
   const city = getCityBySlug(sehir);

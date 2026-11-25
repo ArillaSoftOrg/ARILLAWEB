@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -6,6 +7,9 @@ import { Link } from "@/i18n/navigation";
 import { getCatalogSectors } from "@/lib/project-actions";
 import { getSiteExampleDisplay } from "@/lib/site-example-display";
 import { hreflang } from '@/lib/seo/alternates';
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -20,6 +24,7 @@ export const metadata: Metadata = {
 
 export default async function SiteExamplesPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") notFound();
 
   const sectors = await getCatalogSectors();

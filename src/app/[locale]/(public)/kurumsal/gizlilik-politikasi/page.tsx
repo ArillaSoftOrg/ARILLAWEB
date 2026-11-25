@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal/LegalPage';
 import { guardLegalPage } from '@/lib/legal/guard';
@@ -12,6 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PrivacyPolicyPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   guardLegalPage(locale, 'privacy');
   return <LegalPage docId="privacy" />;
 }

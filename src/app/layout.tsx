@@ -1,17 +1,15 @@
 import './globals.css';
 import '@/lib/typography-fonts';
-import { headers } from 'next/headers';
 
-export default async function RootLayout({
+// No request APIs here (headers/cookies): they would make every page dynamic.
+// `lang` defaults to the default locale; [locale]/layout.tsx corrects it for /en.
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const hl = await headers();
-  const locale = hl.get('x-locale') ?? 'tr';
-
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang="tr" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

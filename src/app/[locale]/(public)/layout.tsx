@@ -1,25 +1,25 @@
 import type { Metadata } from 'next';
 import PublicShell from '@/components/layout/PublicShell';
+import PublicChrome from '@/components/layout/PublicChrome';
 import AnimatedShaderBackground from '@/components/AnimatedShaderBackground';
-import FAQSection from '@/components/layout/FAQSection';
-import NewsletterSection from '@/components/layout/NewsletterSection';
-import Footer from '@/components/layout/Footer';
 import AnnouncementBar from '@/components/layout/AnnouncementBar';
 import { getActiveCampaignBars } from '@/lib/announcement-actions';
-import { getFaqsByPage } from '@/lib/faq-actions';
-import { cookies, headers } from 'next/headers';
+import { getAllActiveFaqs } from '@/lib/faq-actions';
+import { cookies, draftMode } from 'next/headers';
 import { jwtVerify } from 'jose';
+import { setRequestLocale } from 'next-intl/server';
 import { CookieConsentProvider } from '@/components/cookie/CookieConsentProvider';
 import { CookieBanner } from '@/components/cookie/CookieBanner';
 import { CookiePreferencesModal } from '@/components/cookie/CookiePreferencesModal';
 import { ConsentedScripts } from '@/components/cookie/ConsentedScripts';
-import { routing } from '@/i18n/routing';
 import { getSiteSettings } from '@/lib/settings-actions';
 import { COMPANY_CONTACT } from '@/lib/constants/company';
-import LegalLinksBar from '@/components/legal/LegalLinksBar';
-import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS, isLegalPath } from '@/lib/legal/config';
+import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 
-export const dynamic = 'force-dynamic';
+// Prerendered (static) for every public path. Data comes from tagged caches that the
+// admin save actions invalidate (site-settings, announcements, faqs), so changes show
+// up immediately without rendering on every request. Path-dependent parts (footer, FAQ,
+// newsletter, maintenance exemptions) live in PublicChrome, which reads usePathname().
 
 // AdSense account verification only. The ad script (adsbygoogle.js) was removed
 // for performance — the site shows no ads; re-add it here if ads are enabled.
@@ -29,45 +29,29 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const headerList = await headers();
-  const pathname = headerList.get('x-pathname') ?? '/';
-  const publicPath = stripLocale(pathname);
-  const isBlogPath = publicPath === '/kurumsal/blog' || publicPath.startsWith('/kurumsal/blog/');
-  const isHomePath = publicPath === '/';
-  const isLegalPage = isLegalPath(publicPath);
-  const isAdminPreview = await hasValidAdminSession();
-  const settings = await getSiteSettings();
-  const maintenanceModeEnabled = settings.maintenanceModeEnabled;
-  // Legal pages stay reachable during maintenance (only once they are published,
-  // see LEGAL_PAGES_VISIBLE), so privacy information is never taken offline.
-  const showMaintenance =
-    maintenanceModeEnabled && !isAdminPreview && !(isLegalPage && LEGAL_PAGES_VISIBLE);
-  const pathSegments = pathname.split('/').filter(Boolean);
-  const locale = routing.locales.includes(pathSegments[0] as (typeof routing.locales)[number])
-    ? pathSegments[0]
-    : routing.defaultLocale;
-  const announcementConfigs = showMaintenance ? [] : await getActiveCampaignBars();
-  // Admin-managed FAQs are shown only on the pages the FAQ admin lets you pick
-  // (see FAQ_PAGES); every other page has no layout-level FAQ.
-  const faqSlug = publicPathToSlug(publicPath);
-  const faqs =
-    faqSlug && !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage
-      ? await getFaqsByPage(faqSlug).catch(() => [])
-      : [];
+type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
+
+export default async function PublicLayout({ children, params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const [settings, announcementConfigs, faqs, isAdminPreview] = await Promise.all([
+    getSiteSettings(),
+    getActiveCampaignBars(),
+    getAllActiveFaqs().catch(() => []),
+    hasAdminPreview(),
+  ]);
+  const maintenanceActive = settings.maintenanceModeEnabled && !isAdminPreview;
 
   return (
     <CookieConsentProvider>
-      <PublicShell developerLoginOnly={maintenanceModeEnabled && !isAdminPreview}>
-        {!showMaintenance && <AnnouncementBar configs={announcementConfigs} />}
-        <main className="flex-1" style={{ paddingTop: 'var(--bar-h, 0px)' }}>
-          {showMaintenance ? <MaintenanceNotice locale={locale} /> : children}
-        </main>
-        {!showMaintenance && !isBlogPath && !isHomePath && !isLegalPage && <FAQSection faqs={faqs} />}
-        {!showMaintenance && !isBlogPath && !isHomePath && !isLegalPage && <NewsletterSection />}
-        {!showMaintenance && !isBlogPath && <Footer />}
-        {/* Blog hides the full Footer; keep cookie preferences and legal links reachable. */}
-        {!showMaintenance && isBlogPath && <LegalLinksBar />}
+      <PublicShell developerLoginOnly={maintenanceActive}>
+        <PublicChrome
+          announcement={<AnnouncementBar configs={announcementConfigs} />}
+          maintenance={maintenanceActive ? <MaintenanceNotice locale={locale} /> : null}
+          faqs={faqs}
+        >
+          {children}
+        </PublicChrome>
       </PublicShell>
       <CookieBanner />
       <CookiePreferencesModal />
@@ -76,7 +60,14 @@ export default async function PublicLayout({ children }: { children: React.React
   );
 }
 
-async function hasValidAdminSession(): Promise<boolean> {
+/**
+ * Admin preview during maintenance. Admin login also enables Next.js Draft Mode, whose
+ * signed bypass cookie makes only that visitor's requests render dynamically; everyone
+ * else gets the prerendered page. The admin JWT is still verified, and cookies() is only
+ * read in draft mode so the static build never touches request data.
+ */
+async function hasAdminPreview(): Promise<boolean> {
+  if (!(await draftMode()).isEnabled) return false;
   const token = (await cookies()).get('admin-auth')?.value;
   const secret = process.env.ADMIN_AUTH_SECRET;
 
@@ -88,30 +79,6 @@ async function hasValidAdminSession(): Promise<boolean> {
   } catch {
     return false;
   }
-}
-
-function publicPathToSlug(publicPath: string): string | null {
-  if (publicPath === '/' || publicPath === '') return 'home';
-  if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi/klinik')) return 'klinik-randevu';
-  if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi/kuafor')) return 'kuafor-randevu';
-  if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi/guzellik')) return 'guzellik-merkezi';
-  if (publicPath.startsWith('/sektorel-yazilimlar/randevu-sistemi')) return 'randevu';
-  if (publicPath.startsWith('/sektorel-yazilimlar/qr-menu')) return 'qr-menu';
-  if (publicPath.startsWith('/teklif-al')) return 'teklif-al';
-  if (publicPath.startsWith('/kurumsal/iletisim')) return 'iletisim';
-  return null;
-}
-
-function stripLocale(pathname: string): string {
-  const segments = pathname.split('/').filter(Boolean);
-  const first = segments[0];
-
-  if (routing.locales.includes(first as (typeof routing.locales)[number])) {
-    const withoutLocale = `/${segments.slice(1).join('/')}`;
-    return withoutLocale === '/' ? '/' : withoutLocale.replace(/\/$/, '');
-  }
-
-  return pathname.replace(/\/$/, '') || '/';
 }
 
 function MaintenanceNotice({ locale }: { locale: string }) {

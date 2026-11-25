@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -15,6 +16,13 @@ import SectorAdaptation from "@/components/site-examples/SectorAdaptation";
 import CustomizationOptions from "@/components/site-examples/CustomizationOptions";
 import SuitableFor from "@/components/site-examples/SuitableFor";
 import FinalDesignCTA from "@/components/site-examples/FinalDesignCTA";
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
+// Paths are rendered on first request, then served from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; sector: string; design: string }> };
 
@@ -43,6 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SiteExampleDetailPage({ params }: Props) {
   const { locale, sector, design } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") notFound();
   const project = await getCatalogProject(sector, design);
   if (!project || !project.category || !project.designCode) notFound();

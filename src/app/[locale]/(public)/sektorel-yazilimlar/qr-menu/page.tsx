@@ -8,7 +8,7 @@ import { INDUSTRIES, industryHref, t as tField } from '@/lib/en-site-data';
 
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 
 const restaurantIndustry = INDUSTRIES.find((industry) => industry.slug === 'restaurant-cafe');
@@ -69,6 +69,7 @@ const faqs = [
 
 export default async function QrMenuPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== 'tr') notFound();
 
   return (

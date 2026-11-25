@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { permanentRedirect } from "next/navigation";
 import { SITE_URL } from "@/lib/constants";
 import ServicesHubContent from "../services/HubContent";
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServicesPage({ params }: Props) {
     const { locale } = await params;
+    setRequestLocale(locale);
     if (locale !== "tr") {
         // No English content lives at this Turkish-slug hub — the CMS-managed
         // service listing this used to render here has zero published rows,

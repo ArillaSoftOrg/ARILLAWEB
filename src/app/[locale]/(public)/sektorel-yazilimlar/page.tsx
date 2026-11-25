@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { permanentRedirect } from "next/navigation";
 import { SITE_URL } from "@/lib/constants";
 import SectoralHubContent from "../sectoral-software/HubContent";
@@ -34,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SektorelYazilimlarPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") {
     // SektorelYazilimlarClient (this hub's non-tr branch) was 100%
     // hardcoded Turkish — a duplicate of the tr page, not real English

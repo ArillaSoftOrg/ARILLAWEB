@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 import { CorporatePageHero } from '@/components/corporate/CorporatePageHero';
 import { EditorialSection } from '@/components/corporate/EditorialSection';
@@ -53,7 +53,9 @@ const whyUs = [
   },
 ];
 
-export default async function AboutPage() {
+export default async function AboutPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   return (
     <>
       <BreadcrumbJsonLd items={[{ label: 'Anasayfa', href: '/' }, { label: 'Hakkımızda' }]} />

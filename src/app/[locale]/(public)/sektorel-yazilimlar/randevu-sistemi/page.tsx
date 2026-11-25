@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 import RandevuSistemiClient from './RandevuSistemiClient';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
@@ -59,6 +59,7 @@ const faqs = [
 
 export default async function RandevuSistemiPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== 'tr') notFound();
 
   return (

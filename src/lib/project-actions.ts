@@ -3,6 +3,7 @@ import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from "@/lib/prisma";
 import type { Prisma, ProjectKind } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 
 export type ProjectFormData = {
     title: string;
@@ -176,7 +177,7 @@ export async function createProject(data: ProjectFormData) {
         throw new Error("Bu slug zaten kullanılıyor. Lütfen farklı bir slug gir.");
     }
 
-    return prisma.project.create({
+    const created = await prisma.project.create({
         data: {
             title: data.title,
             slug: finalSlug,
@@ -204,13 +205,15 @@ export async function createProject(data: ProjectFormData) {
             categoryId: data.categoryId || null,
         },
     });
+    revalidatePublicSite();
+    return created;
 }
 
 export async function updateProject(id: string, data: ProjectFormData) {
   await assertAdmin();
     const finalSlug = data.slug?.trim() ? slugify(data.slug) : slugify(data.title);
 
-    return prisma.project.update({
+    const updated = await prisma.project.update({
         where: { id },
         data: {
             title: data.title,
@@ -239,11 +242,20 @@ export async function updateProject(id: string, data: ProjectFormData) {
             categoryId: data.categoryId || null,
         },
     });
+    revalidatePublicSite();
+    return updated;
 }
 
 export async function deleteProject(id: string) {
   await assertAdmin();
-    return prisma.project.delete({
+    const deleted = await prisma.project.delete({
         where: { id },
     });
+    revalidatePublicSite();
+    return deleted;
+}
+
+// Public pages (site examples, sector pages, demos) are prerendered; refresh them after a write.
+function revalidatePublicSite() {
+    revalidatePath("/", "layout");
 }

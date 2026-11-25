@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
@@ -5,6 +6,13 @@ import { ArrowLeft } from "lucide-react";
 import CatalogFilters from "@/components/site-examples/CatalogFilters";
 import { getCatalogSectorBySlug, getCatalogSectors } from "@/lib/project-actions";
 import { SITE_URL } from "@/lib/constants";
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
+// Paths are rendered on first request, then served from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; sector: string }> };
 
@@ -30,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SectorExamplesPage({ params }: Props) {
   const { locale, sector: slug } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") notFound();
   const [sector, sectors] = await Promise.all([getCatalogSectorBySlug(slug), getCatalogSectors()]);
   if (!sector) notFound();

@@ -120,7 +120,7 @@ export async function createService(draft: ServiceDraft): Promise<void> {
   });
 
   revalidatePath("/admin/services");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function updateService(id: string, draft: ServiceDraft): Promise<void> {
@@ -137,12 +137,12 @@ export async function updateService(id: string, draft: ServiceDraft): Promise<vo
   });
 
   revalidatePath("/admin/services");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function deleteService(id: string): Promise<void> {
   await assertAdmin();
   await prisma.service.delete({ where: { id } });
   revalidatePath("/admin/services");
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }

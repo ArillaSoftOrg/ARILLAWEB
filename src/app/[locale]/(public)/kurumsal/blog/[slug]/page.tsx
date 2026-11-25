@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { getPostBySlug, getAllPosts } from "@/lib/blog-db";
 import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import BlogDetailClient from "./BlogDetailClient";
 import { prisma } from "@/lib/prisma";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { dbSlugCandidates } from "@/lib/blog-legacy-slugs";
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
+// Paths are rendered on first request, then served from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({
   params,
@@ -68,9 +76,10 @@ export async function generateMetadata({
 export default async function BlogDetailPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 

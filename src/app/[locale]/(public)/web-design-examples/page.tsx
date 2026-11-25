@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/sections/Breadcrumbs';
@@ -6,6 +7,9 @@ import CatalogFilters from '@/components/site-examples/CatalogFilters';
 import { getCatalogProjects, getCatalogSectors } from '@/lib/project-actions';
 import { SITE_URL } from '@/lib/constants';
 import { hreflang } from '@/lib/seo/alternates';
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -43,6 +47,7 @@ const EN_CATALOG_LABELS = {
 
 export default async function WebDesignExamplesPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== 'en') notFound();
 
   const [projects, sectors] = await Promise.all([getCatalogProjects(), getCatalogSectors()]);

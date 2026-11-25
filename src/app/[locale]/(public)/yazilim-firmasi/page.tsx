@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
 import {
   SERVICES,
@@ -75,6 +75,7 @@ const faqs = [
 
 export default async function YazilimFirmasiPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== 'tr') notFound();
 
   const indexableCities = getIndexableCities();

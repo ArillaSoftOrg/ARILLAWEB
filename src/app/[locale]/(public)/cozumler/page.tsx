@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SITE_URL } from "@/lib/constants";
 import { SolutionsCatalogGrid } from "@/components/solutions/SolutionsCatalogGrid";
 import { PriceDisclaimer } from "@/components/solutions/PriceDisclaimer";
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CozumlerPage({ params }: Props) {
   const { locale } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") notFound();
 
   const t = await getTranslations({ locale, namespace: "pages.solutions" });

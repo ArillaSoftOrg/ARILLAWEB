@@ -1,8 +1,16 @@
+import { setRequestLocale } from 'next-intl/server';
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Menu, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import SiteExampleVisual from "@/components/site-examples/SiteExampleVisual";
+
+// Prerendered and refreshed hourly; admin writes revalidate immediately (revalidatePath("/", "layout")).
+export const revalidate = 3600;
+// Paths are rendered on first request, then served from the cache.
+export function generateStaticParams() {
+  return [];
+}
 
 type Props = { params: Promise<{ locale: string; design: string }> };
 
@@ -15,6 +23,7 @@ export const metadata: Metadata = {
 
 export default async function LiveDemoPage({ params }: Props) {
   const { locale, design } = await params;
+  setRequestLocale(locale);
   if (locale !== "tr") notFound();
 
   const project = await prisma.project.findFirst({
