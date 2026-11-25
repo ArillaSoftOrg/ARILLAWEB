@@ -34,7 +34,6 @@ const GOOGLE_BUSINESS_PROFILE_URL = 'https://share.google/nbXDy8FPKiSFYwU18';
 export const SOCIAL_LINKS = {
   googleBusiness: GOOGLE_BUSINESS_PROFILE_URL,
   linkedin: 'https://linkedin.com/company/arillasoft',
-  github: 'https://github.com/arillasoft',
   instagram: 'https://instagram.com/arillasoft',
 } as const;
 
