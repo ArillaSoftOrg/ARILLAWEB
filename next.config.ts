@@ -13,6 +13,9 @@ const r = (source: string, destination: string): Redirect => ({ source, destinat
 // TR: /hizmetler, /sektorel-yazilimlar, /cozumler, /site-ornekleri). Map every
 // cross-locale hit to its real counterpart; unknown slugs fall back to the hub.
 const crossLocaleRedirects: Redirect[] = [
+  // Root: permanent (308) instead of next-intl's temporary 307, so Google treats /tr
+  // as the canonical Turkish homepage rather than indexing `/`.
+  r('/', '/tr'),
   // Services: per-slug first, hub catch-all after.
   ...SERVICES.flatMap((s) => [
     r(`/tr/services/${s.slug}`, `/tr/hizmetler/${s.trSlug}`),
