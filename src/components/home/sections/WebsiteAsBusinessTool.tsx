@@ -312,7 +312,6 @@ export default function WebsiteAsBusinessTool() {
                           fill
                           className="object-contain"
                           sizes="(max-width: 1024px) 100vw, 800px"
-                          priority={activeIndex === 0}
                         />
                       )}
                     </motion.div>

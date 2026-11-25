@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { startTransition, useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
@@ -42,6 +42,12 @@ export default function MegaMenuNav({ locale, pathname }: { locale: Locale; path
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setOpen(null);
   }
+
+  // Close on navigation: the layout persists across routes, and not every menu
+  // link calls closeNow.
+  useEffect(() => {
+    startTransition(() => setOpen(null));
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;

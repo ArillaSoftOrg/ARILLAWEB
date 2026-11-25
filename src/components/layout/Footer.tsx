@@ -33,7 +33,7 @@ export default function Footer() {
               href="/"
               style={{ display: 'inline-block', textDecoration: 'none', marginBottom: '20px' }}
             >
-              <img src="/logoarilla.png" alt="Arillasoft" style={{ height: '40px', width: 'auto' }} />
+              <img src="/logoarilla.webp" alt="Arillasoft" width={40} height={40} loading="lazy" decoding="async" style={{ height: '40px', width: 'auto' }} />
             </Link>
             <p className="font-home-sans text-[14px] text-home-text-inverse-secondary" style={{ lineHeight: 1.8, marginBottom: '24px' }}>
               {t('tagline')}

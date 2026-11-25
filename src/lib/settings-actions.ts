@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "./prisma";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, unstable_cache, updateTag } from "next/cache";
 import { cookies } from "next/headers";
 import { jwtVerify } from "jose";
 
@@ -32,8 +32,19 @@ const DEFAULTS: SiteSettingsData = {
     homepageCTA: "Dijital Dönüşümünüzü|Bugün Başlatın",
 };
 
+// Read by the public layout on every request: cached (tag "site-settings"),
+// refreshed immediately by updateSiteSettings and at most every 5 minutes.
+const readSiteSettingsRow = unstable_cache(
+    async () => {
+        const row = await prisma.siteSetting.findFirst();
+        return row ?? prisma.siteSetting.create({ data: {} });
+    },
+    ["site-settings"],
+    { tags: ["site-settings"], revalidate: 300 },
+);
+
 export async function getSiteSettings(): Promise<SiteSettingsData> {
-    let row = await prisma.siteSetting.findFirst();
+    let row = await readSiteSettingsRow();
     if (!row) {
         row = await prisma.siteSetting.create({ data: {} });
     }
@@ -59,6 +70,7 @@ export async function updateSiteSettings(data: Partial<SiteSettingsData>): Promi
     } else {
         await prisma.siteSetting.create({ data });
     }
+    updateTag("site-settings");
     revalidatePath("/", "layout");
     revalidatePath("/admin/settings");
 }

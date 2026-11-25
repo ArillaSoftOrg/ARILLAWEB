@@ -2,7 +2,7 @@
 import { assertAdmin } from '@/lib/admin-guard';
 
 import { prisma } from './prisma';
-import { revalidatePath, unstable_noStore as noStore } from 'next/cache';
+import { revalidatePath, unstable_cache, unstable_noStore as noStore, updateTag } from 'next/cache';
 import { z } from 'zod';
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -140,6 +140,7 @@ function rowToSummary(row: any): CampaignBarSummary {
 }
 
 function revalidateAll() {
+  updateTag('announcements');
   revalidatePath('/', 'layout');
   revalidatePath('/admin/announcements');
 }
@@ -163,13 +164,23 @@ export async function getCampaignBarById(id: string): Promise<AnnouncementConfig
   return rowToConfig(row);
 }
 
+// Public layout reads this on every request: cached (tag "announcements"),
+// refreshed by the admin write actions (revalidateAll). Start/expiry dates are
+// applied client-side in AnnouncementBar, so a cached list stays correct.
+const readActiveCampaignBars = unstable_cache(
+  async (): Promise<AnnouncementConfig[]> => {
+    const rows = await prisma.announcementBar.findMany({
+      where: { enabled: true },
+      orderBy: [{ priority: 'desc' }, { updatedAt: 'desc' }],
+    });
+    return rows.map(rowToConfig);
+  },
+  ['active-campaign-bars'],
+  { tags: ['announcements'], revalidate: 300 },
+);
+
 export async function getActiveCampaignBars(): Promise<AnnouncementConfig[]> {
-  noStore();
-  const rows = await prisma.announcementBar.findMany({
-    where: { enabled: true },
-    orderBy: [{ priority: 'desc' }, { updatedAt: 'desc' }],
-  });
-  return rows.map(rowToConfig);
+  return readActiveCampaignBars();
 }
 
 // ── Write ──────────────────────────────────────────────────────────────────

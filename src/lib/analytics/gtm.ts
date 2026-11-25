@@ -229,9 +229,8 @@ export function updateGtmConsent(win: GtmWindow, choices: ConsentChoices): void 
 /**
  * Remembers the current route on `window` and returns the PREVIOUS route when the
  * path changed (null on the first call or when only the same path re-reported).
- * It lives on `window`, not in React state: the app wraps every route in a
- * `key={pathname}` PageTransition, so the layout (and ConsentedScripts) is
- * remounted on each navigation and any component-level memory would be lost.
+ * It lives on `window`, not in React state, so it survives remounts of
+ * ConsentedScripts (component-level memory would be lost on remount).
  */
 export function recordRoute(
   win: GtmWindow,

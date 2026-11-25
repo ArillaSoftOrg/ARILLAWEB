@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
-import BrandIntroShell from '@/components/layout/BrandIntroShell';
+import PublicShell from '@/components/layout/PublicShell';
 import AnimatedShaderBackground from '@/components/AnimatedShaderBackground';
 import FAQSection from '@/components/layout/FAQSection';
 import NewsletterSection from '@/components/layout/NewsletterSection';
@@ -22,10 +21,8 @@ import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS, isLegalPath } from '@/lib/legal/confi
 
 export const dynamic = 'force-dynamic';
 
-// Scoped to the public site only (excludes /admin) — AdSense ad inventory and
-// site verification are not needed on the internal CMS. Google's own CMP
-// (AdSense > Privacy & messaging) owns ad/IAB TCF consent; this script is not
-// gated on the app's own cookie-consent state (see ConsentedScripts.tsx).
+// AdSense account verification only. The ad script (adsbygoogle.js) was removed
+// for performance — the site shows no ads; re-add it here if ads are enabled.
 export const metadata: Metadata = {
   other: {
     'google-adsense-account': 'ca-pub-8376062562948187',
@@ -61,18 +58,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
   return (
     <CookieConsentProvider>
-      <Script
-        async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8376062562948187"
-        crossOrigin="anonymous"
-        strategy="afterInteractive"
-      />
-      <BrandIntroBootScript />
-      <BrandIntroShell
-        developerLoginOnly={
-          maintenanceModeEnabled && !isAdminPreview
-        }
-      >
+      <PublicShell developerLoginOnly={maintenanceModeEnabled && !isAdminPreview}>
         {!showMaintenance && <AnnouncementBar configs={announcementConfigs} />}
         <main className="flex-1" style={{ paddingTop: 'var(--bar-h, 0px)' }}>
           {showMaintenance ? <MaintenanceNotice locale={locale} /> : children}
@@ -82,35 +68,12 @@ export default async function PublicLayout({ children }: { children: React.React
         {!showMaintenance && !isBlogPath && <Footer />}
         {/* Blog hides the full Footer; keep cookie preferences and legal links reachable. */}
         {!showMaintenance && isBlogPath && <LegalLinksBar />}
-      </BrandIntroShell>
+      </PublicShell>
       <CookieBanner />
       <CookiePreferencesModal />
       <ConsentedScripts />
     </CookieConsentProvider>
   );
-}
-
-function BrandIntroBootScript() {
-  const script = `
-(function () {
-  try {
-    var key = 'arilla-brand-intro:v1';
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && window.sessionStorage && window.sessionStorage.getItem(key) !== '1') {
-      document.documentElement.setAttribute('data-brand-intro', 'pending');
-      window.setTimeout(function () {
-        if (document.documentElement.getAttribute('data-brand-intro') === 'pending') {
-          document.documentElement.removeAttribute('data-brand-intro');
-        }
-      }, 1400);
-    }
-  } catch (error) {
-    document.documentElement.removeAttribute('data-brand-intro');
-  }
-})();
-`;
-
-  return <script dangerouslySetInnerHTML={{ __html: script }} />;
 }
 
 async function hasValidAdminSession(): Promise<boolean> {

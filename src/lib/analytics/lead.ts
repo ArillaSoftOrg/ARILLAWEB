@@ -20,7 +20,7 @@ export type LeadFormId = 'contact' | 'quote' | 'teklif_al' | 'appointment' | 'de
 export type LeadWindow = {
   dataLayer?: unknown[];
   __arillaGtmLoaded?: boolean;
-  /** event_ids already pushed on this page load; survives component remounts (PageTransition). */
+  /** event_ids already pushed on this page load; survives component remounts. */
   __arillaLeadIds?: string[];
 };
 

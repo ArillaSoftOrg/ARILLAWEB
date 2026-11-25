@@ -1,6 +1,6 @@
 "use client";
 
-import SupportChatWidget from "@/components/SupportChatWidget";
+import dynamic from "next/dynamic";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -8,10 +8,10 @@ import { Link } from "@/i18n/navigation";
 import HeroMotionVisual from "@/components/home/HeroMotionVisual";
 import { getSiteExampleDisplay } from "@/lib/site-example-display";
 import { TESTIMONIALS } from "@/lib/constants/testimonials";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { HomeButton } from "@/components/home/ui/HomeButton";
-import { fadeUp, scaleIn, EASE_PREMIUM } from "@/components/home/motion";
+import { fadeUp, scaleIn } from "@/components/home/motion";
 import CapabilityStrip from "@/components/home/sections/CapabilityStrip";
 import WebsiteAsBusinessTool from "@/components/home/sections/WebsiteAsBusinessTool";
 import WebCommerce from "@/components/home/sections/WebCommerce";
@@ -29,55 +29,8 @@ import FinalCta from "@/components/home/sections/FinalCta";
 import "@/lib/home-fonts";
 import { ArrowRight, Star, Check } from "lucide-react";
 
-// ─────────────────────────────────────────────
-// Animation Variants
-// ─────────────────────────────────────────────
-const heroFadeUp: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: EASE_PREMIUM },
-  },
-};
-
-// Restrained: H1 -> body -> benefit row -> CTA group, ~70ms apart. The
-// video visual (heroVisualIn) is the primary animated element here and
-// isn't gated by this — it plays immediately regardless.
-const heroStagger: Variants = {
-  visible: { transition: { staggerChildren: 0.07 } },
-};
-
-const heroVisualIn: Variants = {
-  hidden: { opacity: 0, y: 14, scale: 0.985 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.78, ease: EASE_PREMIUM, delay: 0.48 },
-  },
-};
-
-// ─────────────────────────────────────────────
-// Hero Section
-// ─────────────────────────────────────────────
-function usePrefersReducedMotion() {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
-  }, []);
-
-  return prefersReducedMotion;
-}
+// Floating chat is not part of first paint: its own chunk, loaded after hydration.
+const SupportChatWidget = dynamic(() => import("@/components/SupportChatWidget"), { ssr: false });
 
 const SITE_EXAMPLES = [
   {
@@ -367,7 +320,6 @@ function TestimonialsSection() {
 
 function HeroSection() {
   const t = useTranslations("pages.home.sections.hero");
-  const prefersReducedMotion = usePrefersReducedMotion();
   const benefits = t.raw("benefits") as string[];
 
   return (
@@ -391,28 +343,23 @@ function HeroSection() {
         >
 
         {/* Left: Text */}
-          <motion.div
-            variants={heroStagger}
-            initial={prefersReducedMotion ? false : "hidden"}
-            animate="visible"
+          {/* LCP: the hero text (H1) ships visible in the SSR HTML — no entrance animation. */}
+          <div
             className="relative z-10 flex w-full max-w-[640px] flex-col items-start text-left"
           >
-            <motion.h1
-              variants={heroFadeUp}
+            <h1
               className="font-home-sans text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-home-fg sm:text-[56px] sm:leading-[60px] sm:tracking-[-0.03em]"
             >
               {t("headline")}
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={heroFadeUp}
+            <p
               className="font-home-sans mt-5 max-w-[50ch] text-[17px] leading-[26px] text-home-text-secondary sm:mt-6 sm:text-[18px] sm:leading-[28px] sm:tracking-[-0.005em]"
             >
               {t("body")}
-            </motion.p>
+            </p>
 
-            <motion.ul
-              variants={heroFadeUp}
+            <ul
               className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-7"
             >
               {benefits.map((benefit) => (
@@ -429,10 +376,9 @@ function HeroSection() {
                   {benefit}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
 
-            <motion.div
-              variants={heroFadeUp}
+            <div
               className="mt-8 flex w-full flex-col items-start gap-4 sm:mt-9"
             >
               <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
@@ -452,20 +398,17 @@ function HeroSection() {
               <p className="font-home-sans max-w-[38ch] text-[13px] leading-[18px] text-home-text-muted">
                 {t("microcopy")}
               </p>
-            </motion.div>
-        </motion.div>
+            </div>
+        </div>
 
         {/* Right: Product showcase visual */}
-        <motion.div
-          variants={heroVisualIn}
-          initial="hidden"
-          animate="visible"
+        <div
           className="relative z-10 flex w-full items-center justify-center lg:justify-start"
         >
           <div className="w-full">
             <HeroMotionVisual />
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}

@@ -121,14 +121,6 @@ export const COOKIE_ENTRIES: CookieEntry[] = [
     type: 'cookie',
   },
   {
-    name: 'arilla-brand-intro:v1',
-    domain: 'Yalnızca bu site',
-    duration: 'Oturum süresi',
-    description: 'Açılış animasyonunun aynı oturumda tekrar oynatılmaması için bir işaret tutar. Kişisel veri içermez.',
-    category: 'required',
-    type: 'sessionStorage',
-  },
-  {
     name: 'support-chat-auto-triggered, support-chat-interacted, support-chat-dismissed',
     domain: 'Yalnızca bu site',
     duration: 'Oturum süresi',

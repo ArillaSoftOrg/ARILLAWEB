@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useSyncExternalStore, startTransition, type Ref } from 'react';
+import { useState, useEffect, useSyncExternalStore, startTransition } from 'react';
 import { usePathname, Link } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
@@ -22,16 +22,10 @@ function useSupportChatIsOpen() {
 }
 
 type NavbarProps = {
-  brandIntroActive?: boolean;
-  brandLogoRef?: Ref<HTMLSpanElement>;
   developerLoginOnly?: boolean;
 };
 
-export default function Navbar({
-  brandIntroActive = false,
-  brandLogoRef,
-  developerLoginOnly = false,
-}: NavbarProps) {
+export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -102,17 +96,8 @@ export default function Navbar({
         <div className="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-14">
           <div className="flex items-center justify-between h-14 lg:h-[84px]">
             <Link href="/" aria-label="Arilla Yazılım" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
-              <span
-                ref={brandLogoRef}
-                data-brand-logo-target=""
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  opacity: brandIntroActive ? 0 : 1,
-                  transition: brandIntroActive ? 'none' : 'opacity 180ms ease',
-                }}
-              >
-                <BrandLockup variant="maintenance" rotationEnabled={!brandIntroActive} />
+              <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <BrandLockup variant="maintenance" />
               </span>
             </Link>
 
@@ -266,20 +251,8 @@ export default function Navbar({
           {/* Logo */}
           <div style={{ flex: 1 }}>
             <Link href="/" aria-label="Arilla Yazılım" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
-              <span
-                ref={brandLogoRef}
-                data-brand-logo-target=""
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  opacity: brandIntroActive ? 0 : 1,
-                  transition: brandIntroActive ? 'none' : 'opacity 180ms ease',
-                }}
-              >
-                <BrandLockup
-                  rotationEnabled={!brandIntroActive}
-                  variant="surface"
-                />
+              <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+                <BrandLockup variant="surface" />
               </span>
             </Link>
           </div>

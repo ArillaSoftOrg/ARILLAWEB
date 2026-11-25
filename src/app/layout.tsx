@@ -1,7 +1,6 @@
 import './globals.css';
 import '@/lib/typography-fonts';
 import { headers } from 'next/headers';
-import PageTransition from '@/components/PageTransition';
 
 export default async function RootLayout({
   children,
@@ -13,9 +12,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>
-        <PageTransition>{children}</PageTransition>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

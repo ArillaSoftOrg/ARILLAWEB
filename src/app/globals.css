@@ -164,16 +164,6 @@ body {
   padding-inline: var(--container-px);
 }
 
-html.brand-intro-scroll-lock,
-html.brand-intro-scroll-lock body {
-  overflow: hidden;
-}
-
-html[data-brand-intro="pending"] [data-brand-logo-target],
-html[data-brand-intro="running"] [data-brand-logo-target] {
-  opacity: 0 !important;
-}
-
 /* ── Typography roles (Arilla Soft design system) ── */
 
 @media (min-width: 1024px) {

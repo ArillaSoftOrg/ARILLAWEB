@@ -37,8 +37,8 @@ export function ConsentedScripts() {
   // App Router navigations do not reload the page, so the Google tag's own
   // page_view only covers the first view. Each later route change is announced
   // once as `virtual_page_view` (no-op until GTM is on the page, i.e. before consent).
-  // The route is remembered on `window` because PageTransition remounts this
-  // component on every navigation (see recordRoute).
+  // The route is remembered on `window` so it survives any remount of this
+  // component (see recordRoute).
   useEffect(() => {
     if (!isMounted) return;
     const w = window as unknown as Parameters<typeof pushVirtualPageView>[0];
