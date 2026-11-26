@@ -75,7 +75,21 @@ export async function proxy(request: NextRequest) {
     method: request.method,
   });
 
-  return intlMiddleware(requestWithPathHeaders);
+  const response = intlMiddleware(requestWithPathHeaders);
+
+  // next-intl adds the locale prefix to un-prefixed URLs (/hizmetler -> /tr/hizmetler) with
+  // a 307. Google treats 307 as temporary and keeps the old URL as canonical, so make these
+  // permanent. Admin and /last-hope returned earlier and are unaffected.
+  const location = response.headers.get('location');
+  if (response.status === 307 && location) {
+    const permanent = NextResponse.redirect(location, 308);
+    response.headers.forEach((value, key) => {
+      if (key !== 'location' && key !== 'content-length') permanent.headers.set(key, value);
+    });
+    return permanent;
+  }
+
+  return response;
 }
 
 export const config = {
