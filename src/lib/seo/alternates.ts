@@ -43,3 +43,16 @@ export function isTrOnlyPath(pathname: string): boolean {
 export function linkLocaleFor(href: string): 'tr' | undefined {
   return isTrOnlyPath(href) ? 'tr' : undefined;
 }
+
+/**
+ * Path to link to when switching locale. The solutions section lives under different
+ * slugs per locale (TR /cozumler, EN /solutions); keeping the current path would send the
+ * switcher through a 308 redirect, so map the section prefix directly.
+ */
+export function switchLocalePath(pathname: string, to: 'tr' | 'en'): string {
+  const [from, target] = to === 'en' ? ['/cozumler', '/solutions'] : ['/solutions', '/cozumler'];
+  if (pathname === from || pathname.startsWith(`${from}/`)) {
+    return `${target}${pathname.slice(from.length)}`;
+  }
+  return pathname;
+}

@@ -5,34 +5,76 @@ interface Props {
   contactUrl?: string;
 }
 
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+const WEBSITE_ID = `${SITE_URL}/#website`;
+const BUSINESS_ID = `${SITE_URL}/#localbusiness`;
+
 export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurumsal/iletisim` }: Props = {}) {
+  // City/district/country only — no street address, postal code, geo or opening
+  // hours. The supplied Google location link didn't resolve to a verifiable street
+  // address; do not add those fields until confirmed (see src/lib/constants/company.ts).
+  const address = {
+    '@type': 'PostalAddress',
+    addressLocality: 'Konyaaltı',
+    addressRegion: 'Antalya',
+    addressCountry: 'TR',
+  };
+  const logo = {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/logoarilla.png`,
+  };
+  const sameAs = Object.values(SOCIAL_LINKS);
+
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: SITE_URL,
-    description: SITE_DESCRIPTION,
-    email: COMPANY_CONTACT.email,
-    telephone: COMPANY_CONTACT.phone,
-    // City/district/country only — no street address, postal code, or
-    // lat/long. The supplied Google location link didn't resolve to a
-    // verifiable street address in this environment; do not add
-    // streetAddress/postalCode/geo fields until one is confirmed (see
-    // src/lib/constants/company.ts).
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Konyaaltı',
-      addressRegion: 'Antalya',
-      addressCountry: 'TR',
-    },
-    sameAs: Object.values(SOCIAL_LINKS),
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Customer Service',
-      email: COMPANY_CONTACT.email,
-      telephone: COMPANY_CONTACT.phone,
-      url: contactUrl,
-    },
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': ORGANIZATION_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        logo,
+        image: logo.url,
+        email: COMPANY_CONTACT.email,
+        telephone: COMPANY_CONTACT.phone,
+        address,
+        sameAs,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'Customer Service',
+          email: COMPANY_CONTACT.email,
+          telephone: COMPANY_CONTACT.phone,
+          url: contactUrl,
+          availableLanguage: ['tr', 'en'],
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': WEBSITE_ID,
+        url: SITE_URL,
+        name: SITE_NAME,
+        inLanguage: ['tr', 'en'],
+        publisher: { '@id': ORGANIZATION_ID },
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': BUSINESS_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+        image: logo.url,
+        email: COMPANY_CONTACT.email,
+        telephone: COMPANY_CONTACT.phone,
+        address,
+        areaServed: [
+          { '@type': 'City', name: 'Antalya' },
+          { '@type': 'Country', name: 'Türkiye' },
+        ],
+        parentOrganization: { '@id': ORGANIZATION_ID },
+        sameAs,
+      },
+    ],
   };
 
   return (

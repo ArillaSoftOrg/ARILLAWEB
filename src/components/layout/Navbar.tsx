@@ -10,7 +10,7 @@ import '@/lib/home-fonts';
 import MegaMenuNav from '@/components/layout/MegaMenuNav';
 import MobileNavAccordion from '@/components/layout/MobileNavAccordion';
 import type { Locale } from '@/lib/en-site-data';
-import { isTrOnlyPath } from '@/lib/seo/alternates';
+import { isTrOnlyPath, switchLocalePath } from '@/lib/seo/alternates';
 import {
   getSupportChatIsOpen,
   requestSupportChatOpen,
@@ -267,7 +267,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
             {/* Locale switcher */}
             {showLocaleSwitcher && (
               <Link
-                href={pathname}
+                href={switchLocalePath(pathname, otherLocale)}
                 locale={otherLocale}
                 className="navbar-locale hidden lg:inline-flex items-center font-home-sans text-[12px] font-medium"
                 style={{
@@ -348,7 +348,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
             {/* Locale switcher in mobile */}
             {showLocaleSwitcher && (
               <Link
-                href={pathname}
+                href={switchLocalePath(pathname, otherLocale)}
                 locale={otherLocale}
                 onClick={() => setIsOpen(false)}
                 className="navbar-locale-mobile font-home-sans text-[12px] font-medium"

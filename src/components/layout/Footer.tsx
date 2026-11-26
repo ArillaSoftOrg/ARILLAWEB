@@ -7,6 +7,7 @@ import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvid
 import { SOCIAL_LINKS, whatsappUrl, COMPANY_CONTACT } from '@/lib/constants/company';
 import { LEGAL_PAGES_VISIBLE, LEGAL_PATHS } from '@/lib/legal/config';
 import { getServicesMenu, type Locale } from '@/lib/en-site-data';
+import { linkLocaleFor } from '@/lib/seo/alternates';
 import '@/lib/home-fonts';
 
 export default function Footer() {
@@ -80,7 +81,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    locale="tr"
+                    locale={linkLocaleFor(item.href)}
                     className="font-home-sans text-[14px] text-home-text-inverse-secondary no-underline transition-colors duration-200 hover:text-home-primary"
                   >
                     {item.label}
