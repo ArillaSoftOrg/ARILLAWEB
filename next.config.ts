@@ -63,6 +63,11 @@ const crossLocaleRedirects: Redirect[] = [
 ];
 
 const nextConfig: NextConfig = {
+  // No root layout: [locale]/layout.tsx and (plain)/layout.tsx are separate root layouts so
+  // <html lang> is correct in server HTML. Unmatched URLs are served by app/global-not-found.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
   turbopack: {
     root: path.resolve(__dirname),
   },
