@@ -1,3 +1,5 @@
+import './globals.css';
+import '@/lib/typography-fonts';
 import type { Metadata } from 'next';
 import LocalizedNotFound from '@/components/layout/LocalizedNotFound';
 
@@ -7,6 +9,12 @@ export const metadata: Metadata = {
 };
 
 // Fallback for URLs that match no route at all (no locale layout, so no navbar/footer).
-export default function RootNotFound() {
-  return <LocalizedNotFound />;
+export default function GlobalNotFound() {
+  return (
+    <html lang="tr">
+      <body>
+        <LocalizedNotFound />
+      </body>
+    </html>
+  );
 }
