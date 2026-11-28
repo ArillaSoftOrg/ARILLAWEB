@@ -23,6 +23,8 @@ import {
   createEventId,
   isSubmissionSuccess,
   pushLead,
+  contactMethodFromHref,
+  pushContactClick,
   type LeadWindow,
 } from '../src/lib/analytics/lead';
 import { parseStoredConsent } from '../src/lib/cookie-consent-storage';
@@ -458,4 +460,31 @@ test('GA4 stays untouched (no flags, no dataLayer) when GTM was never loaded', (
   updateGtmConsent(win, { functional: false, analytics: false, marketing: true });
   assert.deepEqual(flagsOf(win), [undefined]);
   assert.equal(win.dataLayer, undefined);
+});
+
+// --- contact_click ---------------------------------------------------------
+
+test('contact_click: only WhatsApp, phone and e-mail links are classified', () => {
+  assert.equal(contactMethodFromHref('https://wa.me/905422535192?text=Merhaba'), 'whatsapp');
+  assert.equal(contactMethodFromHref('https://api.whatsapp.com/send?phone=1'), 'whatsapp');
+  assert.equal(contactMethodFromHref('tel:+905422535192'), 'phone');
+  assert.equal(contactMethodFromHref('mailto:arillasoft@gmail.com'), 'email');
+  assert.equal(contactMethodFromHref('https://wa.me.evil.test/x'), null);
+  assert.equal(contactMethodFromHref('https://example.com/'), null);
+  assert.equal(contactMethodFromHref('/tr/teklif-al'), null);
+  assert.equal(contactMethodFromHref(null), null);
+});
+
+test('contact_click: pushed only while GTM is on the page, without personal data', () => {
+  const off: LeadWindow = {};
+  assert.equal(pushContactClick(off, { contact_method: 'phone', placement: 'page' }), false);
+  assert.equal(off.dataLayer, undefined);
+
+  const on: LeadWindow = { __arillaGtmLoaded: true };
+  assert.equal(pushContactClick(on, { contact_method: 'whatsapp', placement: 'footer' }), true);
+  assert.equal(pushContactClick(on, { contact_method: 'whatsapp', placement: 'footer' }), true);
+  const [a, b] = on.dataLayer as Array<Record<string, unknown>>;
+  assert.equal(a.event, 'contact_click');
+  assert.deepEqual(Object.keys(a).sort(), ['contact_method', 'event', 'event_id', 'placement']);
+  assert.notEqual(a.event_id, b.event_id);
 });

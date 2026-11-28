@@ -8,6 +8,7 @@ import { getTodayDateStr, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
+import { createEventId, isSubmissionSuccess, trackLead } from '@/lib/analytics/lead';
 
 interface DraftData {
   service?: string;
@@ -134,6 +135,7 @@ export default function RandevualClient() {
     setFieldErrors({});
 
     // Submit to API
+    const eventId = createEventId();
     const res = await fetch('/api/appointment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -148,6 +150,12 @@ export default function RandevualClient() {
         setFieldErrors({ submit: data.error || 'Randevu oluşturulamadı. Lütfen tekrar deneyiniz.' });
       }
       return;
+    }
+
+    // Conversion is recorded only after the server confirmed the booking (docs/analytics-gtm.md).
+    const okBody: unknown = await res.json().catch(() => null);
+    if (isSubmissionSuccess(res.status, okBody)) {
+      trackLead({ form_id: 'appointment', event_id: eventId });
     }
 
     // Clear the draft and show success

@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { whatsappUrl as buildWhatsappUrl } from "@/lib/constants/company";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
+import { createEventId, isSubmissionSuccess, trackLead } from '@/lib/analytics/lead';
 
 type DesignInquiryFormProps = {
   projectId: string;
@@ -42,6 +43,7 @@ export default function DesignInquiryForm({
     setStatus("loading");
     setError("");
     const form = new FormData(event.currentTarget);
+    const eventId = createEventId();
 
     try {
       const response = await fetch("/api/design-inquiries", {
@@ -61,6 +63,10 @@ export default function DesignInquiryForm({
       });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "Talep gönderilemedi.");
+      // Conversion is recorded only after the server confirmed the request (docs/analytics-gtm.md).
+      if (isSubmissionSuccess(response.status, body)) {
+        trackLead({ form_id: "design_inquiry", event_id: eventId, solution: designCode });
+      }
       setStatus("success");
       event.currentTarget.reset();
     } catch (submitError) {
