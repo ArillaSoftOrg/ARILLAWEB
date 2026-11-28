@@ -127,7 +127,7 @@ try {
     const { context, page, log } = await open();
     await page.goto(`${BASE}/tr`);
     await page.locator('[aria-label="Çerez bildirimi"]').waitFor();
-    await page.getByRole('button', { name: 'Tümünü Reddet' }).click();
+    await page.getByRole('button', { name: 'Yalnızca Zorunlu Çerezler' }).click();
     await settle(page);
     assert.equal(log.gtm.length, 0);
     assert.equal(await page.evaluate(() => typeof window.dataLayer), 'undefined');
@@ -341,7 +341,7 @@ try {
     return t;
   }
 
-  const ok200 = (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+  const ok200 = (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true,"saved":true}' });
   const leads = async (page) => events(await layer(page), 'generate_lead');
 
   await scenario('contact success with analytics consent: exactly one generate_lead, no personal data', async () => {
@@ -372,7 +372,7 @@ try {
 
   await scenario('contact success after rejecting cookies: no generate_lead and no dataLayer at all', async () => {
     const { context, page, log, requests } = await contactPage(undefined, ok200);
-    await page.getByRole('button', { name: 'Tümünü Reddet' }).click();
+    await page.getByRole('button', { name: 'Yalnızca Zorunlu Çerezler' }).click();
     await settle(page);
     await fillContact(page);
     await page.locator(`${FORM} button[type="submit"]`).click();

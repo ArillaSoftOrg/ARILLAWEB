@@ -140,7 +140,7 @@ export async function POST(req: NextRequest) {
     // The appointment is already saved; mail can never undo or lose it.
     notifyTeam(mailTemplates.appointmentTeam(data), saved.id);
     if (data.email) queueMail(data.email, mailTemplates.appointmentVisitor(data), saved.id);
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, saved: true });
   } catch (error) {
     console.error('Error creating appointment:', error);
     return NextResponse.json(

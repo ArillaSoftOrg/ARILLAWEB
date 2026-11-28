@@ -2,8 +2,9 @@
  * Lead (conversion) events for GTM.
  *
  * Contract (see docs/analytics-gtm.md):
- *  - The `generate_lead` event is pushed to `dataLayer` ONLY after the server confirmed the
- *    submission (see `isSubmissionSuccess`), never on click/submit attempts or failures.
+ *  - The `generate_lead` event is pushed to `dataLayer` ONLY after the server confirmed it STORED
+ *    the submission (see `isRecordedSubmission`), never on click/submit attempts, failures or
+ *    submissions silently dropped as spam.
  *  - It is pushed only while GTM is on the page. GTM is only added after the visitor consented
  *    to analytics and/or marketing, so a visitor who rejected cookies produces no event at all.
  *    Consent Mode inside the container then decides which tag may use it (GA4 needs
@@ -54,6 +55,16 @@ export function isSubmissionSuccess(status: number, body: unknown): boolean {
 }
 
 /**
+ * Stricter than `isSubmissionSuccess`: the server also says it really STORED the submission
+ * (`saved: true`). Bots caught by the honeypot / timing / link-spam checks get a normal-looking
+ * `{ ok: true }` (so they learn nothing) but WITHOUT `saved`, so the visitor-facing success state
+ * still shows while no conversion is reported to GA4 / Google Ads for them.
+ */
+export function isRecordedSubmission(status: number, body: unknown): boolean {
+  return isSubmissionSuccess(status, body) && (body as { saved?: unknown }).saved === true;
+}
+
+/**
  * Pushes `generate_lead` once per event_id. Returns true when an event was pushed.
  * No-op (false) when GTM is not on the page, the id is empty, or the id was already pushed.
  */
@@ -80,6 +91,48 @@ export function pushLead(win: LeadWindow, input: LeadEventInput): boolean {
 export function trackLead(input: LeadEventInput): boolean {
   if (typeof window === 'undefined') return false;
   return pushLead(window as unknown as LeadWindow, input);
+}
+
+// --- form funnel (start / step / abandon) -----------------------------------------------------
+
+export type FunnelFormId = 'teklif_al';
+export type FunnelEventName = 'lead_form_start' | 'lead_form_step' | 'lead_form_abandon';
+
+export type FunnelEventInput = {
+  form_id: FunnelFormId;
+  /** 1-based step the visitor is on (start/abandon) or has just reached (step). */
+  step: number;
+  step_name: string;
+  /** Non-personal choice, e.g. the solution key. Never free text. */
+  solution?: string;
+  /** abandon only: true when the visitor typed into any contact field (value never sent). */
+  reached_contact?: boolean;
+};
+
+/**
+ * Pushes a funnel event. Names are prefixed `lead_form_` on purpose: GA4 "enhanced measurement"
+ * already auto-collects `form_start` / `form_submit`, and a second event with the same name would
+ * double count. Like every event here it carries no personal data and is a no-op while GTM is not
+ * on the page (i.e. without cookie consent).
+ */
+export function pushFunnelEvent(win: LeadWindow, name: FunnelEventName, input: FunnelEventInput): boolean {
+  if (!win.__arillaGtmLoaded) return false;
+  win.dataLayer = win.dataLayer || [];
+  win.dataLayer.push({
+    event: name,
+    form_id: input.form_id,
+    step: input.step,
+    step_name: input.step_name,
+    ...(input.solution ? { solution: input.solution } : {}),
+    ...(typeof input.reached_contact === 'boolean' ? { reached_contact: input.reached_contact } : {}),
+  });
+  return true;
+}
+
+/** Browser convenience wrapper. Safe on the server (no-op). */
+export function trackFunnel(name: FunnelEventName, input: FunnelEventInput): boolean {
+  if (typeof window === 'undefined') return false;
+  return pushFunnelEvent(window as unknown as LeadWindow, name, input);
 }
 
 // --- contact clicks (WhatsApp / phone / e-mail) -----------------------------------------------

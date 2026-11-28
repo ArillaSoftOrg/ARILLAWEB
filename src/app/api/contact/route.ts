@@ -64,7 +64,7 @@ export async function POST(req: Request) {
         const teamMail = career ? mailTemplates.careerTeam(data) : mailTemplates.contactTeam(data);
         notifyTeam(career && cv ? { ...teamMail, attachments: [cv] } : teamMail, saved.id);
         queueMail(data.email, career ? mailTemplates.careerApplicant(data) : mailTemplates.contactVisitor(data), saved.id);
-        return NextResponse.json({ ok: true });
+        return NextResponse.json({ ok: true, saved: true });
     } catch (err) {
         console.error("contact submit failed", err);
         return NextResponse.json({ error: "Sunucu hatası" }, { status: 500 });

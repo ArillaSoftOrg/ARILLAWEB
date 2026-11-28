@@ -93,6 +93,29 @@ export function isAnalyticsEnvironment(
 }
 
 /** GTM should be present on the page only when the visitor allowed analytics or marketing. */
+/** localStorage key of the "this browser belongs to our team" marker. */
+export const INTERNAL_TRAFFIC_KEY = 'arilla-internal-traffic';
+
+type MiniStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+/**
+ * Team browsers are kept out of every report (GA4, Google Ads, Meta) by never loading GTM there.
+ * Opening any page once with `?internal=1` marks this browser; `?internal=0` removes the mark
+ * (needed when the team wants to test tags with Tag Assistant). Nothing is sent anywhere: the
+ * marker only lives in this browser's localStorage. Storage errors (private mode) count as
+ * "not internal", so a normal visitor is never affected by this code.
+ */
+export function resolveInternalTraffic(search: string, storage: MiniStorage | null | undefined): boolean {
+  try {
+    const flag = new URLSearchParams(search).get('internal');
+    if (flag === '1') storage?.setItem(INTERNAL_TRAFFIC_KEY, '1');
+    else if (flag === '0') storage?.removeItem(INTERNAL_TRAFFIC_KEY);
+    return storage?.getItem(INTERNAL_TRAFFIC_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function shouldLoadGtm(choices: ConsentChoices): boolean {
   return choices.analytics || choices.marketing;
 }

@@ -8,7 +8,7 @@ import { getTodayDateStr, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
-import { createEventId, isSubmissionSuccess, trackLead } from '@/lib/analytics/lead';
+import { createEventId, isRecordedSubmission, trackLead } from '@/lib/analytics/lead';
 
 interface DraftData {
   service?: string;
@@ -154,7 +154,7 @@ export default function RandevualClient() {
 
     // Conversion is recorded only after the server confirmed the booking (docs/analytics-gtm.md).
     const okBody: unknown = await res.json().catch(() => null);
-    if (isSubmissionSuccess(res.status, okBody)) {
+    if (isRecordedSubmission(res.status, okBody)) {
       trackLead({ form_id: 'appointment', event_id: eventId });
     }
 

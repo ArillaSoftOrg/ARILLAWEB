@@ -123,7 +123,7 @@ export async function POST(req: Request) {
         };
     notifyTeam(mailTemplates.quoteTeam(q), savedId);
     queueMail(q.email, mailTemplates.quoteVisitor(q), savedId);
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true, saved: true });
   } catch (err) {
     console.error('quote submit failed', err);
     return NextResponse.json({ error: 'Sunucu hatası' }, { status: 500 });

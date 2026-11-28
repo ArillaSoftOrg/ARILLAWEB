@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from 'next-intl';
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact";
 import { useSpamTrap } from "@/components/forms/useSpamTrap";
-import { createEventId, isSubmissionSuccess, trackLead } from "@/lib/analytics/lead";
+import { createEventId, isRecordedSubmission, isSubmissionSuccess, trackLead } from "@/lib/analytics/lead";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
@@ -57,7 +57,8 @@ export default function ContactFormDark() {
             // Success is the endpoint's contract (HTTP 200 and { ok: true }), not just a 2xx status.
             if (!isSubmissionSuccess(res.status, body)) throw new Error("contact submit rejected");
             // Conversion is recorded only now: never on click, validation errors or failed requests.
-            trackLead({ form_id: "contact", event_id: eventId });
+            // Spam silently dropped by the server answers { ok: true } without `saved`: shown as sent, not counted.
+            if (isRecordedSubmission(res.status, body)) trackLead({ form_id: "contact", event_id: eventId });
             setStatus("success");
             reset();
         } catch {

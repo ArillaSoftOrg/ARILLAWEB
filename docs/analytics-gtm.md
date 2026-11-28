@@ -81,7 +81,7 @@ Google'ın yardım sayfası, Google etiketlerinin kendi yerleşik izin kontrolü
 
 | Senaryo | Beklenen (Tag Assistant) |
 |---|---|
-| Banner'dan "Tümünü Reddet" | GTM yüklenmez, `gtm.js` isteği yok |
+| Banner'dan "Yalnızca Zorunlu Çerezler" | GTM yüklenmez, `gtm.js` isteği yok |
 | İlk ziyaret, "Tümünü Kabul Et" | Aynı sayfada Google etiketi `Initialization`'da ateşlenir, tek `page_view`; Consent sekmesinde analytics granted |
 | Kayıtlı analytics izniyle yeniden ziyaret | Aynı, tek `page_view` |
 | Yalnızca marketing izni | GTM yüklü; Google etiketi **Blocked** ("Not fired"), GA4 hit'i yok |
@@ -152,3 +152,49 @@ Tetik noktaları (bugün ölçülmüyor): WhatsApp bağlantıları (`Footer`, `S
 - Yukarıdaki Preview listesi geçmeden yayınlamayın.
 - Hukuki sayfalar yayında değilken banner/pencerede politika bağlantısı çıkmaz. Analytics'i canlıya almadan önce KVKK aydınlatma ve çerez politikası metinlerinin yayında olması gerekir (`LEGAL_PAGES_READY`).
 - AdSense/Google CMP durumu ayrıca çözülmeli (bu çalışma AdSense'e dokunmaz).
+
+## Form hunisi: yarım bırakılan teklif formları (`/teklif-al`)
+
+Kodun `dataLayer`'a ittiği olaylar (kişisel veri yok, çerez onayı yoksa hiç itilmez):
+
+| Olay | Ne zaman | Parametreler |
+|---|---|---|
+| `lead_form_start` | Forma ilk gerçek dokunuş (URL'den gelen ön seçim sayılmaz), sayfa yüklemesi başına bir kez | `form_id`, `step`, `step_name`, `solution` |
+| `lead_form_step` | Bir sonraki adıma geçildiğinde | `form_id`, `step` (ulaşılan adım), `step_name`, `solution` |
+| `lead_form_abandon` | Başladıktan sonra, başarılı gönderim ya da WhatsApp devri olmadan sayfadan ayrılma (`pagehide`), sayfa yüklemesi başına bir kez | `form_id`, `step`, `step_name`, `solution`, `reached_contact` (iletişim alanına yazıldı mı, değeri gönderilmez) |
+
+- Adlar bilerek `lead_form_` ile başlar: GA4 gelişmiş ölçümü zaten `form_start` / `form_submit` toplar, aynı adı kullanmak çift sayım yapar.
+- `pagehide` mobilde sekme değiştirmede her zaman tetiklenmez, yani abandon sayısı **alt sınırdır**. Sekme değiştirip dönüp gönderen kullanıcı yanlışlıkla abandon sayılmaz.
+- "WhatsApp'ta devam edin" bağlantısı (2. ve 3. adım) `contact_click` olarak sayılır ve abandon olarak raporlanmaz. Mesaj, ziyaretçinin o ana kadar seçtiği çözümle önceden doldurulur.
+- Bu yapı **kişiye geri dönüş sağlamaz**, yalnızca nerede bırakıldığını ölçer. Kişisel veriyle yarım kayıt (taslak) saklamak ayrı bir karardır: açık rıza + aydınlatma metni + veritabanı değişikliği gerektirir.
+
+### GTM'de yapılacaklar
+1. Üç özel olay tetikleyicisi (Custom Event): `lead_form_start`, `lead_form_step`, `lead_form_abandon`.
+2. Her biri için bir GA4 olay etiketi (ölçüm kimliği `G-WMPCDGT4TL`), ek izin `analytics_storage`. Parametreler: `form_id`, `step`, `step_name`, `solution`, abandon için ayrıca `reached_contact` (veri katmanı değişkenleri).
+3. Aynı olay için ikinci tetikleyici eklemeyin (çift sayım).
+
+### GA4'te nereden bakılır
+- **Raporlar > Etkileşim > Etkinlikler:** `lead_form_*` ve `generate_lead` sayıları.
+- **Keşfet > Huni keşfi:** adımlar `lead_form_start` > `lead_form_step` (step = 2) > `lead_form_step` (step = 3) > `generate_lead`. Parametreleri kullanabilmek için Yönetici > Özel tanımlar'da `step`, `step_name`, `solution`, `reached_contact` olay kapsamlı özel boyut olarak tanımlanmalı (tanımdan sonra veri akmaya başlar, geçmişe dönük değildir).
+- **Raporlar > Gerçek zamanlı:** yayında test için. GTM Önizleme (Tag Assistant) ile birlikte kullanın.
+
+### Google Ads bağlantısı
+1. GA4: Yönetici > Ürün bağlantıları > **Google Ads bağlantıları**, Ads hesabıyla bağlayın (iki tarafta da yönetici yetkisi gerekir).
+2. GA4: `generate_lead` olayını **Önemli etkinlik** (key event) yapın.
+3. Google Ads: Hedefler > Dönüşümler > Yeni dönüşüm > Web sitesi > **Google Analytics (GA4) önemli etkinliklerini içe aktar**, `generate_lead`'i seçin (birincil dönüşüm). `contact_click` için ikincil dönüşüm düşünülebilir.
+4. Daha doğru ölçüm için tercih edilen yol: GTM'de **Google Ads Dönüşüm İzleme** etiketi (dönüşüm kimliği + etiketi Ads'ten alınır), tetikleyici `generate_lead`, ek izin `ad_storage` + `ad_user_data`. Aynı dönüşüm hem GA4 içe aktarma hem Ads etiketiyle sayılmasın: yalnızca birini **birincil** yapın.
+5. Ayrıca GTM'de **Google etiketi** (Ads kimliği `AW-...`) ve yeniden pazarlama için `ad_personalization` izni gerekir. Bu adımları yapmadan önce Ads hesabındaki dönüşüm kimliği/etiketi elinizde olmalı.
+
+## Rapor temizliği: bot ve ekip trafiği
+
+### Spam olarak düşürülen gönderim dönüşüm sayılmaz
+- Honeypot, doldurma süresi ya da link-spam filtresine takılan gönderim ziyaretçiye normal başarı gibi görünür (`200` + `{ ok: true }`), kaydedilmez ve e-posta gitmez.
+- Gerçekten **kaydedilen** gönderim `{ ok: true, saved: true }` döner (`/api/contact`, `/api/quote`, `/api/appointment`, `/api/design-inquiries`). İstemci `generate_lead` olayını yalnızca `saved: true` varsa gönderir (`isRecordedSubmission`, `src/lib/analytics/lead.ts`). Böylece JavaScript çalıştıran botlar GA4 ve Google Ads'e sahte dönüşüm yazamaz.
+- Sözleşme: yeni bir form endpoint'i eklerseniz kaydı başarıyla yazdıktan sonra `saved: true` döndürmeli, spam düşürme yolunda döndürmemelidir.
+- Not: bu işaret bot için gözlemlenebilir bir farktır, ama yalnızca cevabı iki farklı yanıtla karşılaştıran hedefli bir bot için bir bilgi verir. Genel spam botları bunu kullanmaz.
+
+### Ekip tarayıcıları rapora girmez
+- Bir tarayıcıda herhangi bir sayfayı bir kez `?internal=1` ile açın (örnek: `https://www.arillasoft.com/tr?internal=1`). Tarayıcı `localStorage`'a işaretlenir ve o tarayıcıda **GTM hiç yüklenmez**: GA4, Google Ads ve Meta'ya hiçbir şey gitmez. İşaret hiçbir yere gönderilmez.
+- Kaldırmak için `?internal=0`. GTM etiketlerini Tag Assistant ile test edecekseniz önce `?internal=0` ile işareti kaldırın.
+- Her cihaz ve tarayıcıda (ve gizli pencerede ayrıca) bir kez yapılır. Bu yöntem IP'ye bağlı değildir, ev ve mobil bağlantılarda da çalışır.
+- Ek önlem olarak GA4'te IP tabanlı filtre de tanımlanabilir (Yönetici > Veri akışları > Etiket ayarları > İç trafiği tanımla, ardından Veri ayarları > Veri filtreleri, önce Test modunda). Google Ads'te ekip IP'leri Ayarlar > IP hariç tutma ile engellenir.

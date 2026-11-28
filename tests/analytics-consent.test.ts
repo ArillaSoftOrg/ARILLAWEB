@@ -17,6 +17,8 @@ import {
   shouldLoadGtm,
   toConsentModeState,
   updateGtmConsent,
+  resolveInternalTraffic,
+  INTERNAL_TRAFFIC_KEY,
 } from '../src/lib/analytics/gtm';
 import {
   LEAD_EVENT,
@@ -25,6 +27,8 @@ import {
   pushLead,
   contactMethodFromHref,
   pushContactClick,
+  pushFunnelEvent,
+  isRecordedSubmission,
   type LeadWindow,
 } from '../src/lib/analytics/lead';
 import { parseStoredConsent } from '../src/lib/cookie-consent-storage';
@@ -487,4 +491,63 @@ test('contact_click: pushed only while GTM is on the page, without personal data
   assert.equal(a.event, 'contact_click');
   assert.deepEqual(Object.keys(a).sort(), ['contact_method', 'event', 'event_id', 'placement']);
   assert.notEqual(a.event_id, b.event_id);
+});
+
+test('lead_form funnel: pushed only while GTM is on the page, with no personal data', () => {
+  const off: LeadWindow = {};
+  assert.equal(pushFunnelEvent(off, 'lead_form_start', { form_id: 'teklif_al', step: 1, step_name: 'Çözüm' }), false);
+  assert.equal(off.dataLayer, undefined);
+
+  const on: LeadWindow = { __arillaGtmLoaded: true };
+  assert.equal(
+    pushFunnelEvent(on, 'lead_form_abandon', {
+      form_id: 'teklif_al',
+      step: 3,
+      step_name: 'İletişim',
+      solution: 'QR_MENU',
+      reached_contact: true,
+    }),
+    true,
+  );
+  const [e] = on.dataLayer as Array<Record<string, unknown>>;
+  assert.equal(e.event, 'lead_form_abandon');
+  assert.deepEqual(Object.keys(e).sort(), ['event', 'form_id', 'reached_contact', 'solution', 'step', 'step_name']);
+  // Names differ from GA4 enhanced measurement (form_start / form_submit) to avoid double counting.
+  assert.ok(!['form_start', 'form_submit'].includes(String(e.event)));
+});
+
+test('recorded submission: spam dropped by the server (no `saved`) shows success but is not a conversion', () => {
+  assert.equal(isRecordedSubmission(200, { ok: true, saved: true }), true);
+  assert.equal(isRecordedSubmission(200, { ok: true }), false);
+  assert.equal(isRecordedSubmission(200, { ok: true, saved: 'true' }), false);
+  assert.equal(isRecordedSubmission(200, { ok: true, saved: false }), false);
+  assert.equal(isRecordedSubmission(400, { ok: true, saved: true }), false);
+  assert.equal(isRecordedSubmission(200, null), false);
+});
+
+test('internal traffic: ?internal=1 marks a browser, ?internal=0 clears it, storage errors mean visitor', () => {
+  const data = new Map<string, string>();
+  const storage = {
+    getItem: (k: string) => data.get(k) ?? null,
+    setItem: (k: string, v: string) => void data.set(k, v),
+    removeItem: (k: string) => void data.delete(k),
+  };
+  assert.equal(resolveInternalTraffic('', storage), false);
+  assert.equal(resolveInternalTraffic('?internal=1', storage), true);
+  assert.equal(data.get(INTERNAL_TRAFFIC_KEY), '1');
+  assert.equal(resolveInternalTraffic('', storage), true); // remembered on later pages
+  assert.equal(resolveInternalTraffic('?internal=yes', storage), true); // unknown value changes nothing
+  assert.equal(resolveInternalTraffic('?internal=0', storage), false);
+  assert.equal(resolveInternalTraffic('', storage), false);
+  const broken = {
+    getItem: () => {
+      throw new Error('blocked');
+    },
+    setItem: () => {
+      throw new Error('blocked');
+    },
+    removeItem: () => {},
+  };
+  assert.equal(resolveInternalTraffic('?internal=1', broken), false);
+  assert.equal(resolveInternalTraffic('', null), false);
 });

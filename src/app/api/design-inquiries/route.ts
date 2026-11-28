@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     notifyTeam(mailTemplates.designTeam(mailData), inquiry.id);
     if (mailData.email) queueMail(mailData.email, mailTemplates.designVisitor(mailData), inquiry.id);
 
-    return NextResponse.json({ ok: true, id: inquiry.id });
+    return NextResponse.json({ ok: true, saved: true, id: inquiry.id });
   } catch (error) {
     console.error("Design inquiry could not be created", error);
     return NextResponse.json(

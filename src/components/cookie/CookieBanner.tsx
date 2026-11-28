@@ -11,7 +11,7 @@ const LABELS = {
   description:
     'Zorunlu çerezleri her zaman kullanırız. Analitik ve pazarlama çerezlerini ise yalnızca onayınızla kullanırız.',
   acceptAll: 'Tümünü Kabul Et',
-  rejectOptional: 'Tümünü Reddet',
+  rejectOptional: 'Yalnızca Zorunlu Çerezler',
   preferences: 'Tercihleri Göster',
   policy: 'Çerez Politikası',
 };

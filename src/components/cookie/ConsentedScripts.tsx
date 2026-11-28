@@ -12,6 +12,7 @@ import {
   needsReloadAfterWithdrawal,
   pushVirtualPageView,
   recordRoute,
+  resolveInternalTraffic,
   shouldLoadGtm,
   updateGtmConsent,
   type ConsentChoices,
@@ -77,6 +78,14 @@ export function ConsentedScripts() {
   useEffect(() => {
     if (!isMounted || !hasDecided) return;
     if (!isAnalyticsEnvironment(process.env.NODE_ENV, window.location.hostname)) return;
+    // Team browsers (?internal=1) never load GTM, so they cannot reach GA4 / Ads / Meta at all.
+    let storage: Storage | null = null;
+    try {
+      storage = window.localStorage;
+    } catch {
+      /* storage blocked: treated as a normal visitor */
+    }
+    if (resolveInternalTraffic(window.location.search, storage)) return;
 
     const choices: ConsentChoices = { functional, analytics, marketing };
     const w = window as unknown as Parameters<typeof loadGtm>[0];
