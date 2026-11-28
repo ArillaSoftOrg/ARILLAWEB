@@ -22,9 +22,9 @@ const COPY = {
     ctaTitle: "Don't see your industry listed?",
     ctaDescription:
       "We build sectoral software for businesses outside this list too. Tell us how your business runs and we'll tell you what fits.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
   },
   tr: {
     eyebrow: 'Sektörel Yazılımlar',
@@ -36,9 +36,9 @@ const COPY = {
     ctaTitle: 'Sektörünüzü listede bulamadınız mı?',
     ctaDescription:
       'Bu listede yer almayan işletmeler için de sektörel yazılımlar geliştiriyoruz. İşletmenizin nasıl çalıştığını anlatın, size neyin uygun olduğunu söyleyelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
   },
 } as const;
 

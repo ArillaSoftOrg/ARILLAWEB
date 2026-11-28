@@ -78,9 +78,9 @@ const COPY = {
     learnMore: 'Learn more',
     ctaTitle: "Have a workflow that doesn't fit off-the-shelf software?",
     ctaDescription: "Tell us how your team works today. We'll help you scope a custom tool that fits.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
     serviceJsonServiceType: 'Custom Software Development',
     faqHeading: 'Frequently Asked Questions',
     faqs: [
@@ -161,9 +161,9 @@ const COPY = {
     learnMore: 'Detayları incele',
     ctaTitle: 'Hazır yazılımlara uymayan bir iş akışınız mı var?',
     ctaDescription: 'Ekibinizin bugün nasıl çalıştığını anlatın, size uygun özel çözümü birlikte tanımlayalım.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
     serviceJsonServiceType: 'Özel Yazılım Geliştirme',
     faqHeading: 'Sıkça Sorulan Sorular',
     faqs: [

@@ -348,7 +348,7 @@ function HeroSection() {
             className="relative z-10 flex w-full max-w-[640px] flex-col items-start text-left"
           >
             <h1
-              className="font-home-sans text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-home-fg sm:text-[56px] sm:leading-[60px] sm:tracking-[-0.03em]"
+              className="font-home-sans text-[34px] font-semibold leading-[40px] tracking-[-0.02em] text-home-fg min-[420px]:text-[40px] min-[420px]:leading-[44px] sm:text-[56px] sm:leading-[60px] sm:tracking-[-0.03em]"
             >
               {t("headline")}
             </h1>
@@ -395,7 +395,7 @@ function HeroSection() {
                   </Link>
                 </HomeButton>
               </div>
-              <p className="font-home-sans max-w-[38ch] text-[13px] leading-[18px] text-home-text-subtle">
+              <p className="font-home-sans max-w-[52ch] text-[13px] leading-[18px] text-home-text-subtle">
                 {t("microcopy")}
               </p>
             </div>

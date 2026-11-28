@@ -20,7 +20,7 @@
     "blog": "Blog",
     "kariyer": "Kariyer",
     "iletisim": "İletişim",
-    "teklifAl": "Ücretsiz Keşif Görüşmesi",
+    "teklifAl": "Ücretsiz Teklif Al",
     "menuToggle": "Menüyü aç/kapat"
   },
   "footer": {
@@ -179,16 +179,16 @@
       "description": "Modern yazılım çözümleri ile işletmenizi dijital geleceğe taşıyoruz. Web, mobil ve kurumsal yazılım geliştirme.",
       "sections": {
         "hero": {
-          "headline": "İş süreçlerinizi dijitalleştiren özel yazılım ve web çözümleri geliştiriyoruz.",
-          "body": "Kurumsal web sitelerinden yönetim panellerine, randevu sistemlerinden özel iş yazılımlarına kadar ihtiyacınıza göre tasarlanan dijital sistemleri geliştiriyor, yayına alıyor ve teknik desteğini sağlıyoruz.",
+          "headline": "İşletmenize Özel Web Tasarım ve Yazılım Çözümleri",
+          "body": "Profesyonel web siteleri, e-ticaret çözümleri, online randevu sistemleri ve işletmenize özel yazılımlar geliştiriyoruz. Dijital varlığınızı güçlendiriyor, iş süreçlerinizi kolaylaştırıyor ve büyümenizi destekliyoruz.",
           "benefits": [
-            "İhtiyaca Özel Sistemler",
-            "Verimli İş Süreçleri",
-            "Güvenilir Dijital Altyapı"
+            "İşletmenize Özel Tasarım",
+            "Önce İş, Sonra Ödeme",
+            "Profesyonel Teknik Destek"
           ],
-          "ctaPrimary": "Ücretsiz Keşif Görüşmesi",
+          "ctaPrimary": "Ücretsiz Teklif Al",
           "ctaSecondary": "Projelerimizi İncele",
-          "microcopy": "15 dakikalık ücretsiz keşif görüşmesi. Projeniz için net ihtiyaç ve kapsam belirlenir."
+          "microcopy": "Projenizi birlikte değerlendirelim. İhtiyaçlarınıza özel, ücretsiz ve bağlayıcı olmayan bir teklif hazırlayalım."
         },
         "capabilityStrip": {
           "heading": "Modern Teknoloji Altyapısıyla Çalışıyoruz",
@@ -608,7 +608,10 @@
         "finalCta": {
           "heading": "İşletmeniz için ne kurabileceğimizi konuşalım.",
           "body": "İhtiyacınızı anlatın. Web sitesinden işletme sistemlerine ve entegrasyonlara kadar doğru çözümün kapsamını birlikte belirleyelim.",
-          "cta": "Projenizi Konuşalım"
+          "cta": "Projenizi Konuşalım",
+          "whatsapp": "WhatsApp'tan Yazın",
+          "whatsappMessage": "Merhaba, projem hakkında bilgi almak istiyorum.",
+          "phoneLabel": "Ya da arayın:"
         }
       }
     },

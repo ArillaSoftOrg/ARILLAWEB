@@ -37,9 +37,9 @@ const COPY = {
     faqHeading: 'Frequently Asked Questions',
     ctaTitle: (title: string) => `Ready to talk about software for your ${title.toLowerCase()} business?`,
     ctaDescription: "Book a free discovery call and we'll walk through what fits your business.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
   },
   tr: {
     eyebrow: 'Sektörel Yazılımlar',
@@ -55,9 +55,9 @@ const COPY = {
     faqHeading: 'Sıkça Sorulan Sorular',
     ctaTitle: (title: string) => `${title.toLocaleLowerCase('tr-TR')} işletmeniz için yazılımı konuşmaya hazır mısınız?`,
     ctaDescription: 'Ücretsiz bir keşif görüşmesi ayarlayalım, işletmenize neyin uygun olduğunu birlikte belirleyelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
   },
 } as const;
 

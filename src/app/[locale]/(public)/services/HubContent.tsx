@@ -26,9 +26,9 @@ const COPY = {
     viewExamples: 'View examples',
     ctaTitle: 'Not sure which service fits?',
     ctaDescription: "Tell us about your business and what you're trying to solve. We'll recommend a starting point.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
   },
   tr: {
     eyebrow: 'Hizmetler',
@@ -42,9 +42,9 @@ const COPY = {
     viewExamples: 'Örnekleri incele',
     ctaTitle: 'Hangi hizmetin size uygun olduğundan emin değil misiniz?',
     ctaDescription: 'İşletmenizi ve çözmek istediğiniz problemi anlatın, size uygun başlangıç noktasını önerelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
   },
 } as const;
 

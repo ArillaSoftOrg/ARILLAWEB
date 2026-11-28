@@ -20,7 +20,7 @@
     "blog": "Blog",
     "kariyer": "Careers",
     "iletisim": "Contact",
-    "teklifAl": "Free Discovery Call",
+    "teklifAl": "Get a Free Quote",
     "menuToggle": "Toggle menu"
   },
   "footer": {
@@ -179,16 +179,16 @@
       "description": "We take your business to the digital future with modern software solutions. Web, mobile and enterprise software development.",
       "sections": {
         "hero": {
-          "headline": "We build custom software and web solutions that digitalize your business processes.",
-          "body": "From corporate websites to management panels, from appointment systems to custom business software, we design, launch, and provide ongoing technical support for digital systems built around your needs.",
+          "headline": "Custom Web Design and Software Solutions for Your Business",
+          "body": "We build professional websites, e-commerce solutions, online appointment systems and custom software for your business. We strengthen your digital presence, simplify your operations and support your growth.",
           "benefits": [
-            "Tailored Systems",
-            "Efficient Workflows",
-            "Reliable Digital Infrastructure"
+            "Design Tailored to Your Business",
+            "Work First, Pay After",
+            "Professional Technical Support"
           ],
-          "ctaPrimary": "Free Discovery Call",
+          "ctaPrimary": "Get a Free Quote",
           "ctaSecondary": "Explore Our Projects",
-          "microcopy": "A free 15-minute discovery call to define the exact needs and scope of your project."
+          "microcopy": "Let's review your project together. We'll prepare a free, no-obligation quote tailored to your needs."
         },
         "capabilityStrip": {
           "heading": "Built on Modern Technology Infrastructure",
@@ -608,7 +608,10 @@
         "finalCta": {
           "heading": "Let's talk about what we can build for your business.",
           "body": "Tell us what you need. Let's define the right scope together — from your website to business systems and integrations.",
-          "cta": "Let's Talk About Your Project"
+          "cta": "Let's Talk About Your Project",
+          "whatsapp": "Message on WhatsApp",
+          "whatsappMessage": "Hello, I'd like to get information about my project.",
+          "phoneLabel": "Or call:"
         }
       }
     },

@@ -43,9 +43,9 @@ const COPY = {
     ctaTitle: 'Need ongoing support for existing software?',
     ctaDescription:
       "Book a free discovery call and tell us what you have in place today. We'll walk through what an ongoing support arrangement could look like.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
     serviceJsonServiceType: 'Software Maintenance and Technical Support',
   },
   tr: {
@@ -81,9 +81,9 @@ const COPY = {
     ctaTitle: 'Mevcut yazılımınız için sürekli desteğe mi ihtiyacınız var?',
     ctaDescription:
       'Ücretsiz bir keşif görüşmesi ayırtın ve şu anda elinizde neyin bulunduğunu bize anlatın. Sizin için nasıl bir destek anlaşması kurgulanabileceğini birlikte değerlendirelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
     serviceJsonServiceType: 'Yazılım Bakım ve Teknik Destek',
   },
 } as const;

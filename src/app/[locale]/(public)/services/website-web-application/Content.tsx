@@ -80,9 +80,9 @@ const COPY = {
     viewExamples: 'View examples',
     ctaTitle: 'Ready to build your website or web application?',
     ctaDescription: "Tell us about your business and what you need. We'll recommend the right approach and scope.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
     serviceJsonServiceType: 'Website & Web Application Development',
     faqHeading: 'Frequently Asked Questions',
     faqs: [
@@ -162,9 +162,9 @@ const COPY = {
     viewExamples: 'Örnekleri görüntüle',
     ctaTitle: 'Web sitenizi veya web uygulamanızı hayata geçirmeye hazır mısınız?',
     ctaDescription: 'İşletmenizi ve ihtiyaçlarınızı bize anlatın. Size doğru yaklaşımı ve kapsamı önerelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
     serviceJsonServiceType: 'Web Sitesi ve Web Uygulama Geliştirme',
     faqHeading: 'Sıkça Sorulan Sorular',
     faqs: [

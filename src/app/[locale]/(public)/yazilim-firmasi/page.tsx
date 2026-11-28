@@ -96,7 +96,7 @@ export default async function YazilimFirmasiPage({ params }: Props) {
         eyebrow="Yazılım Firması"
         title="Özel Yazılım Firması"
         description="ArillaSoft, işletmeler için web, mobil ve kurumsal yazılım çözümleri geliştiren bir özel yazılım firmasıdır. Hazır paket çözümler yerine, işletmenizin gerçek süreçlerine göre tasarlanmış uçtan uca yazılımlar geliştiriyoruz."
-        primaryCta={{ label: 'Ücretsiz Keşif Görüşmesi', href: '/teklif-al' }}
+        primaryCta={{ label: 'Ücretsiz Teklif Al', href: '/teklif-al' }}
         secondaryCta={{ label: 'Hizmetlerimizi İnceleyin', href: servicesHubHref('tr') }}
       />
 
@@ -187,7 +187,7 @@ export default async function YazilimFirmasiPage({ params }: Props) {
       <CTASection
         heading="Projenizi konuşmaya hazır mısınız?"
         body="Ücretsiz bir keşif görüşmesi ayarlayalım, işletmenize uygun yazılım çözümünü birlikte netleştirelim."
-        primaryCta={{ label: 'Ücretsiz Keşif Görüşmesi Alın', href: '/teklif-al' }}
+        primaryCta={{ label: 'Ücretsiz Teklif Al', href: '/teklif-al' }}
         secondaryCta={{ label: 'Bize Ulaşın', href: '/kurumsal/iletisim' }}
       />
     </>

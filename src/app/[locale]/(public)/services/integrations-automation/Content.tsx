@@ -73,9 +73,9 @@ const COPY = {
     ctaTitle: 'Ready to connect your systems?',
     ctaDescription:
       "Tell us which tools you use today and where the manual work is. We'll recommend where automation makes the biggest difference.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
     serviceJsonServiceType: 'Integrations and Business Process Automation',
     learnMore: 'Learn more',
     faqHeading: 'Frequently Asked Questions',
@@ -146,9 +146,9 @@ const COPY = {
     ctaTitle: 'Sistemlerinizi bağlamaya hazır mısınız?',
     ctaDescription:
       'Bugün hangi araçları kullandığınızı ve manuel işlerin nerede yoğunlaştığını bize anlatın. Otomasyonun en büyük farkı nerede yaratacağını birlikte belirleyelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
     serviceJsonServiceType: 'Entegrasyon ve İş Süreci Otomasyonu',
     learnMore: 'Daha fazla bilgi',
     faqHeading: 'Sıkça Sorulan Sorular',

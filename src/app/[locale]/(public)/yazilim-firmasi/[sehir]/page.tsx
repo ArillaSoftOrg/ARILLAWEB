@@ -163,7 +163,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
         eyebrow={`${city.name} Yazılım Firması`}
         title={title}
         description={heroDescription}
-        primaryCta={{ label: 'Ücretsiz Keşif Görüşmesi', href: '/teklif-al' }}
+        primaryCta={{ label: 'Ücretsiz Teklif Al', href: '/teklif-al' }}
         secondaryCta={{ label: 'Hizmetlerimizi İnceleyin', href: servicesHubHref('tr') }}
       />
 
@@ -255,7 +255,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
       <CTASection
         heading={`${city.name}'daki projenizi konuşmaya hazır mısınız?`}
         body="Ücretsiz bir keşif görüşmesi ayarlayalım, işletmenize uygun yazılım çözümünü birlikte netleştirelim."
-        primaryCta={{ label: 'Ücretsiz Keşif Görüşmesi Alın', href: '/teklif-al' }}
+        primaryCta={{ label: 'Ücretsiz Teklif Al', href: '/teklif-al' }}
         secondaryCta={{ label: 'Bize Ulaşın', href: '/kurumsal/iletisim' }}
       />
 

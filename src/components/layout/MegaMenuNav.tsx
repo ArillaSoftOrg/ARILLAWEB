@@ -266,7 +266,7 @@ function MegaPanel({
                     display: 'flex',
                     alignItems: 'center',
                     boxSizing: 'border-box',
-                    // Same height as the navbar's "Ücretsiz Keşif Görüşmesi" button (~44px), black outline.
+                    // Same height as the navbar's "Ücretsiz Teklif Al" button (~44px), black outline.
                     minHeight: '44px',
                     marginTop: '4px',
                     padding: '8px 12px',

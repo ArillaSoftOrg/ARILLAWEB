@@ -72,9 +72,9 @@ const COPY = {
     ctaTitle: 'Ready to talk about your mobile app?',
     ctaDescription:
       "Book a free discovery call and we'll walk through whether an app, a web application, or both fits your business.",
-    ctaPrimary: 'Book a Free Discovery Call',
+    ctaPrimary: 'Get a Free Quote',
     ctaSecondary: 'Contact Us',
-    ctaBadge: 'Free Discovery Call',
+    ctaBadge: 'Free Quote',
     serviceJsonServiceType: 'Mobile Application Development',
     faqHeading: 'Frequently Asked Questions',
     faqs: [
@@ -146,9 +146,9 @@ const COPY = {
     ctaTitle: 'Mobil uygulamanız hakkında konuşmaya hazır mısınız?',
     ctaDescription:
       'Ücretsiz bir keşif görüşmesi planlayın; bir uygulamanın mı, bir web uygulamasının mı, yoksa her ikisinin mi işletmenize uygun olduğunu birlikte değerlendirelim.',
-    ctaPrimary: 'Ücretsiz Keşif Görüşmesi Alın',
+    ctaPrimary: 'Ücretsiz Teklif Al',
     ctaSecondary: 'Bize Ulaşın',
-    ctaBadge: 'Ücretsiz Keşif Görüşmesi',
+    ctaBadge: 'Ücretsiz Teklif Al',
     serviceJsonServiceType: 'Mobil Uygulama Geliştirme',
     faqHeading: 'Sıkça Sorulan Sorular',
     faqs: [
