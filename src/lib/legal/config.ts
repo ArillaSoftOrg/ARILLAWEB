@@ -19,7 +19,7 @@ export const LEGAL_PAGES_READY = true;
 export const LEGAL_PAGES_VISIBLE = LEGAL_PAGES_READY || process.env.NODE_ENV !== 'production';
 
 /** Shown on each page; replace with the real revision date when published. */
-export const LEGAL_LAST_UPDATED = '22 Kasım 2026';
+export const LEGAL_LAST_UPDATED = '29 Kasım 2026';
 
 export const LEGAL_PATHS = {
   privacy: '/kurumsal/gizlilik-politikasi',

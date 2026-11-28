@@ -9,6 +9,7 @@ import {
   isAnalyticsEnvironment,
   needsReloadAfterWithdrawal,
   isGoogleAdsCookie,
+  isMarketingCookie,
   isGoogleAnalyticsCookie,
   CONSENT_EVENTS,
   loadGtm,
@@ -550,4 +551,25 @@ test('internal traffic: ?internal=1 marks a browser, ?internal=0 clears it, stor
   };
   assert.equal(resolveInternalTraffic('?internal=1', broken), false);
   assert.equal(resolveInternalTraffic('', null), false);
+});
+
+test('v3 record (before Meta / remarketing disclosure) keeps functional but must re-ask for analytics/marketing', () => {
+  const r = parseStoredConsent(
+    rec({
+      version: 3,
+      hasDecided: true,
+      categories: { required: true, functional: true, analytics: true, marketing: true },
+      savedAt: 1,
+    }),
+  );
+  assert.equal(r.version, CONSENT_VERSION);
+  assert.equal(r.hasDecided, false);
+  assert.equal(r.categories.functional, true);
+  assert.equal(r.categories.analytics, false);
+  assert.equal(r.categories.marketing, false);
+});
+
+test('marketing cookies cleared on withdrawal include Google Ads and Meta pixel cookies only', () => {
+  for (const name of ['_gcl_au', '_gcl_aw', '_gac_UA-1', '_fbp', '_fbc']) assert.equal(isMarketingCookie(name), true, name);
+  for (const name of ['_ga', '_ga_ABC', 'cookie-consent', 'NEXT_LOCALE', 'fbp_other']) assert.equal(isMarketingCookie(name), false, name);
 });

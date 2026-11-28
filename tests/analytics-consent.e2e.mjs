@@ -82,7 +82,7 @@ async function open({ consent, cookies = [] } = {}) {
             hasDecided: true,
             categories: { required: true, functional: false, analytics: false, marketing: false, ...c },
             savedAt: Date.now(),
-            version: 3,
+            version: 4,
           }),
         );
         sessionStorage.setItem('__seeded', '1');

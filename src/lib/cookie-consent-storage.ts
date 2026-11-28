@@ -6,7 +6,7 @@ import {
 } from './cookie-config';
 
 /** Versions whose `functional` choice is still meaningful under the current schema. */
-const MIGRATABLE_VERSIONS = [1, 2];
+const MIGRATABLE_VERSIONS = [1, 2, 3];
 
 type UnknownRecord = Record<string, unknown>;
 
@@ -19,7 +19,7 @@ function isObject(value: unknown): value is UnknownRecord {
  *
  * - Current version: values are re-validated; anything that is not strictly
  *   `true` is treated as denied.
- * - Older versions (1, 2): only the `functional` choice is carried over so users
+ * - Older versions (1, 2, 3): only the `functional` choice is carried over so users
  *   keep their existing preference, but `hasDecided` is reset to false so the
  *   banner asks again about the new analytics/marketing categories. Those two
  *   are never inherited from old records.

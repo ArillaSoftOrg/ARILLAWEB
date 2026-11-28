@@ -297,6 +297,16 @@ export function isGoogleAdsCookie(name: string): boolean {
   return name.startsWith('_gcl_') || name === '_gac' || name.startsWith('_gac_');
 }
 
+/** Meta (Facebook / Instagram) pixel cookies, removed when marketing consent is withdrawn. */
+export function isMetaPixelCookie(name: string): boolean {
+  return name === '_fbp' || name === '_fbc';
+}
+
+/** Every first-party cookie that belongs to the marketing category. */
+export function isMarketingCookie(name: string): boolean {
+  return isGoogleAdsCookie(name) || isMetaPixelCookie(name);
+}
+
 /** Best-effort removal of matching cookies on the apex domain and current host. */
 export function clearGoogleTrackingCookies(
   cookieString: string,

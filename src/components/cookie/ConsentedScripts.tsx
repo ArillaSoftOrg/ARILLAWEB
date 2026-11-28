@@ -6,7 +6,7 @@ import { useCookieConsentContext } from './CookieConsentProvider';
 import {
   clearGoogleTrackingCookies,
   isAnalyticsEnvironment,
-  isGoogleAdsCookie,
+  isMarketingCookie,
   isGoogleAnalyticsCookie,
   loadGtm,
   needsReloadAfterWithdrawal,
@@ -113,7 +113,7 @@ export function ConsentedScripts() {
       clearGoogleTrackingCookies(document.cookie, window.location.hostname, write, isGoogleAnalyticsCookie);
     }
     if (previous.current.marketing && !marketing) {
-      clearGoogleTrackingCookies(document.cookie, window.location.hostname, write, isGoogleAdsCookie);
+      clearGoogleTrackingCookies(document.cookie, window.location.hostname, write, isMarketingCookie);
     }
     const reload = needsReloadAfterWithdrawal(previous.current, { analytics, marketing });
     previous.current = { analytics, marketing };

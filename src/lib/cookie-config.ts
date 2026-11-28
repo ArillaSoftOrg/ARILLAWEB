@@ -1,4 +1,4 @@
-export const CONSENT_VERSION = 3;
+export const CONSENT_VERSION = 4;
 export const CONSENT_STORAGE_KEY = 'cookie-consent';
 
 // Scope: app-level consent for first-party functional preferences (form drafts,
@@ -74,7 +74,7 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
     id: 'marketing',
     label: 'Pazarlama Çerezleri',
     description:
-      'İlgi alanlarınıza uygun içerik ve reklamlar sunmak ve reklam performansını ölçmek için kullanılır. Siz izin vermeden etkinleşmez.',
+      'Reklam performansını ölçmek, ilginize uygun reklamlar göstermek ve siteyi ziyaret etmiş kişilere yeniden pazarlama yapmak için kullanılır (Google Ads, Meta). Siz izin vermeden etkinleşmez.',
     required: false,
   },
 ];
@@ -149,6 +149,30 @@ export const COOKIE_ENTRIES: CookieEntry[] = [
     domain: 'arillasoft.com',
     duration: '3 ay',
     description: 'Google reklam dönüşümlerini ölçmek için kullanılır.',
+    category: 'marketing',
+    type: 'cookie',
+  },
+  {
+    name: '_gcl_aw',
+    domain: 'arillasoft.com',
+    duration: '3 ay',
+    description: 'Bir Google reklamına tıklayarak geldiğinizde, dönüşümü o reklama bağlamak için tıklama kimliğini saklar.',
+    category: 'marketing',
+    type: 'cookie',
+  },
+  {
+    name: '_fbp, _fbc',
+    domain: 'arillasoft.com',
+    duration: '3 ay',
+    description: 'Meta (Facebook / Instagram) pikseli tarafından reklam performansını ölçmek ve reklamları ilginize göre göstermek için kullanılır.',
+    category: 'marketing',
+    type: 'cookie',
+  },
+  {
+    name: 'IDE, fr (üçüncü taraf)',
+    domain: 'doubleclick.net, facebook.com',
+    duration: 'Sağlayıcıya göre değişir (ör. 3-13 ay)',
+    description: 'Google ve Meta tarafından, pazarlama izni verdiğinizde reklam gösterimi ve yeniden pazarlama için yerleştirilebilir.',
     category: 'marketing',
     type: 'cookie',
   },

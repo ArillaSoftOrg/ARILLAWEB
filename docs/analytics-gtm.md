@@ -198,3 +198,12 @@ Kodun `dataLayer`'a ittiği olaylar (kişisel veri yok, çerez onayı yoksa hiç
 - Kaldırmak için `?internal=0`. GTM etiketlerini Tag Assistant ile test edecekseniz önce `?internal=0` ile işareti kaldırın.
 - Her cihaz ve tarayıcıda (ve gizli pencerede ayrıca) bir kez yapılır. Bu yöntem IP'ye bağlı değildir, ev ve mobil bağlantılarda da çalışır.
 - Ek önlem olarak GA4'te IP tabanlı filtre de tanımlanabilir (Yönetici > Veri akışları > Etiket ayarları > İç trafiği tanımla, ardından Veri ayarları > Veri filtreleri, önce Test modunda). Google Ads'te ekip IP'leri Ayarlar > IP hariç tutma ile engellenir.
+
+## Reklam kişiselleştirme ve hukuki metinler (29 Kasım 2026)
+
+- Pazarlama izni artık Google Ads (dönüşüm, yeniden pazarlama, reklam kişiselleştirme) ve Meta pikselini kapsar. Gizlilik Politikası, KVKK Aydınlatma Metni, Çerez Politikası, çerez tablosu ve banner kategori açıklaması buna göre güncellendi (`src/lib/legal/content.ts`, `src/lib/cookie-config.ts`).
+- Çerez Politikası'ndaki "Meta pikseli kullanılmamaktadır" cümlesi kaldırıldı; container'da Meta Pixel etiketleri canlıydı ve metin gerçeği yansıtmıyordu.
+- `CONSENT_VERSION` 4'e çıktı. Eski (v3) kayıtlarda yalnızca işlevsel tercih korunur, analitik ve pazarlama için banner yeniden sorulur. Sebep: kullanıcılar Meta'nın kullanılmadığı yazılı bir metinle izin vermişti.
+- Pazarlama izni geri çekilince `_gcl_*`, `_gac*` ve Meta `_fbp` / `_fbc` çerezleri silinir (`isMarketingCookie`).
+- GA4 ↔ Google Ads bağlantısında "Kişiselleştirilmiş reklamcılık" açıldı. Yeni bir reklam ürünü eklenirse (ör. TikTok, LinkedIn) önce bu metinler güncellenmeli.
+- Metinler hukuk danışmanı tarafından incelenmelidir; kodlama sırasında hazırlanan taslak niteliğindedir.
