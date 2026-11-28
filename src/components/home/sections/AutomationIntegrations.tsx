@@ -17,7 +17,7 @@ const FLOW_EASE = [0.4, 0, 0.2, 1] as const;
 
 const LIME = "#C7F36B";
 const INK = "#101010";
-const MUTED = "#858580";
+const MUTED = "#6B6B66";
 const NODE_BG = "#FFFFFF";
 const NODE_BORDER = "#E8E7E3";
 
@@ -145,7 +145,7 @@ export default function AutomationIntegrations() {
                 variants={fadeUpItem}
                 className="font-home-sans flex items-center gap-1.5 rounded-home-full border border-home-border bg-home-bg px-3 py-1.5 text-[13px] font-medium text-home-text-secondary"
               >
-                {Icon && <Icon size={13} strokeWidth={2} className="text-home-text-muted" />}
+                {Icon && <Icon size={13} strokeWidth={2} className="text-home-text-subtle" />}
                 {capability}
               </m.span>
             );

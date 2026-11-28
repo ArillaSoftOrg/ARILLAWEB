@@ -171,9 +171,9 @@ export default function HowWeWork() {
                       )}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <AccordionTrigger className="focus-ring-lime w-full py-0 font-home-sans text-lg font-semibold text-home-fg hover:text-home-fg [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0 [&>svg]:text-home-text-muted">
+                      <AccordionTrigger className="focus-ring-lime w-full py-0 font-home-sans text-lg font-semibold text-home-fg hover:text-home-fg [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0 [&>svg]:text-home-text-subtle">
                         <span className="flex items-center gap-2.5">
-                          {Icon && <Icon size={16} strokeWidth={2} className="text-home-text-muted" />}
+                          {Icon && <Icon size={16} strokeWidth={2} className="text-home-text-subtle" />}
                           {step.title}
                         </span>
                       </AccordionTrigger>
@@ -226,7 +226,7 @@ const ProcessCard = memo(function ProcessCard({
           <div className="flex h-12 w-12 items-center justify-center rounded-home-md bg-home-primary-soft text-home-fg">
             {Icon && <Icon size={22} strokeWidth={1.75} />}
           </div>
-          <span className="font-home-sans text-xl font-semibold tabular-nums text-home-text-muted sm:text-2xl">
+          <span className="font-home-sans text-xl font-semibold tabular-nums text-home-text-subtle sm:text-2xl">
             {step.number} <span aria-hidden="true">/</span> {String(total).padStart(2, "0")}
           </span>
         </div>
@@ -236,7 +236,7 @@ const ProcessCard = memo(function ProcessCard({
         </p>
       </div>
       <div className="mt-6 border-t border-home-border pt-5">
-        <span className="font-home-sans text-xs font-medium uppercase tracking-[0.08em] text-home-text-muted">
+        <span className="font-home-sans text-xs font-medium uppercase tracking-[0.08em] text-home-text-subtle">
           {deliverablesLabel}
         </span>
         <div className="mt-3 flex flex-wrap gap-2">

@@ -220,7 +220,7 @@ function TestimonialCard({
       </blockquote>
       <div className="mt-auto pt-5">
         <p className="font-home-sans text-sm font-semibold text-home-fg">{testimonial.name}</p>
-        <p className="font-home-sans text-xs text-home-text-muted">
+        <p className="font-home-sans text-xs text-home-text-subtle">
           {testimonial.company} · {testimonial.service}
         </p>
       </div>
@@ -395,7 +395,7 @@ function HeroSection() {
                   </Link>
                 </HomeButton>
               </div>
-              <p className="font-home-sans max-w-[38ch] text-[13px] leading-[18px] text-home-text-muted">
+              <p className="font-home-sans max-w-[38ch] text-[13px] leading-[18px] text-home-text-subtle">
                 {t("microcopy")}
               </p>
             </div>

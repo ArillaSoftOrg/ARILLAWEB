@@ -69,8 +69,8 @@ export default function BrandLockup({
       data-descriptor-mode={descriptorMode}
       data-variant={variant}
     >
-      {/* 192px WebP (~12 KB): the mark renders at 48–62px; the 1024px PNG was 1.5 MB. */}
-      <img className={styles.mark} src="/logoarilla.webp" alt="" width={62} height={62} fetchPriority="high" />
+      {/* 124px WebP (2x of the 62px max): the mark renders at 48–62px; the 1024px PNG was 1.5 MB. */}
+      <img className={styles.mark} src="/logoarilla-124.webp" alt="" width={62} height={62} fetchPriority="high" />
 
       <span className={styles.wordStack}>
         <span className={styles.wordmark}>ARILLA</span>

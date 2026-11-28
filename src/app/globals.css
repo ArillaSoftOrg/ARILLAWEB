@@ -64,6 +64,7 @@
 
   --home-text-secondary: #60605C;
   --home-text-muted: #858580;
+  --home-text-subtle: #6B6B66;
   --home-text-inverse: #FFFFFF;
   --home-text-inverse-secondary: #B3B3B0;
 
@@ -114,6 +115,7 @@
 
   --color-home-text-secondary: var(--home-text-secondary);
   --color-home-text-muted: var(--home-text-muted);
+  --color-home-text-subtle: var(--home-text-subtle);
   --color-home-text-inverse: var(--home-text-inverse);
   --color-home-text-inverse-secondary: var(--home-text-inverse-secondary);
 

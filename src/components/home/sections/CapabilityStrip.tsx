@@ -52,7 +52,7 @@ function TechMarqueeItem({ name, hidden = false }: { name: string; hidden?: bool
             className="h-6 w-auto flex-none opacity-80 transition duration-200 ease-home-premium group-hover:scale-[1.02] group-hover:opacity-100 sm:h-7"
           />
         )}
-        <span className="font-home-sans whitespace-nowrap text-[15px] font-medium text-home-text-muted transition-colors duration-200 ease-home-premium group-hover:text-home-fg sm:text-base">
+        <span className="font-home-sans whitespace-nowrap text-[15px] font-medium text-home-text-subtle transition-colors duration-200 ease-home-premium group-hover:text-home-fg sm:text-base">
           {name}
         </span>
       </span>

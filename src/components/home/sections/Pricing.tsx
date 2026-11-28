@@ -155,7 +155,7 @@ export default function Pricing() {
                   <p
                     className={cn(
                       "font-home-sans mt-6 text-xs font-medium uppercase tracking-[0.06em]",
-                      isDark ? "text-home-text-inverse-secondary" : "text-home-text-muted"
+                      isDark ? "text-home-text-inverse-secondary" : "text-home-text-subtle"
                     )}
                   >
                     {plan.featuresIntro}
