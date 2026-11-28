@@ -71,6 +71,7 @@ export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurums
           { '@type': 'City', name: 'Antalya' },
           { '@type': 'Country', name: 'Türkiye' },
         ],
+        priceRange: '$$',
         parentOrganization: { '@id': ORGANIZATION_ID },
         sameAs,
       },
