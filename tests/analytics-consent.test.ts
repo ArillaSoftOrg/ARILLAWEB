@@ -416,7 +416,7 @@ test('success contract: only HTTP 200 with { ok: true } counts', () => {
 const flagsOf = (win: object) => GA4_FLAG_IDS.map((id) => (win as Record<string, unknown>)[`ga-disable-${id}`]);
 
 test('GTM and GA4 identifiers match the new analytics setup', () => {
-  assert.equal(GTM_ID, 'GTM-PSRXVQ67');
+  assert.equal(GTM_ID, 'GTM-K665RQ9T');
   assert.equal(GA4_ID, 'G-WMPCDGT4TL');
   assert.deepEqual([...GA4_FLAG_IDS], ['G-WMPCDGT4TL']);
 });
@@ -425,7 +425,7 @@ test('gtm.js is requested for the new container only', () => {
   const { win, doc, appended } = fakeDom();
   loadGtm(win, doc, all);
   assert.equal(appended.length, 1);
-  assert.equal(appended[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-PSRXVQ67');
+  assert.equal(appended[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-K665RQ9T');
 });
 
 test('marketing-only consent disables GA4 (ga-disable flag set)', () => {

@@ -22,7 +22,7 @@
  * This file has no React or alias imports so it can be unit-tested directly.
  */
 
-export const GTM_ID = 'GTM-PSRXVQ67';
+export const GTM_ID = 'GTM-K665RQ9T';
 /**
  * GA4 measurement ID. Not loaded here (the GA4 tag lives in the GTM container);
  * it is only used for Google's documented `ga-disable-<ID>` opt-out flag.
@@ -31,7 +31,7 @@ export const GA4_ID = 'G-WMPCDGT4TL';
 
 /**
  * Every measurement ID that gets the `ga-disable-<ID>` flag. Only the current ID: the container
- * (GTM-PSRXVQ67) is new and contains no tag for any earlier property. If a future migration needs
+ * (GTM-K665RQ9T) is new and contains no tag for any earlier property. If a future migration needs
  * a transition window, add the previous ID here until the container no longer uses it.
  */
 export const GA4_FLAG_IDS: readonly string[] = [GA4_ID];

@@ -149,7 +149,7 @@ export default function RandevuSistemiClient() {
         description="İşletmeniz için geliştirilmiş online randevu sistemi ile müşteri randevu takibini ve randevu yönetimini tek platformdan yapın. 7/24 açık rezervasyon sayfası, otomatik hatırlatmalar ve detaylı raporlama."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=RANDEVU_SISTEMI',
         }}
         secondaryButton={{
           label: 'Özellikleri Gör',
@@ -282,11 +282,11 @@ export default function RandevuSistemiClient() {
         description="Kurulum gerektirmeden demo hesabınızı oluşturun, randevu yönetimi ve müşteri randevu takibini canlı olarak görün."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=RANDEVU_SISTEMI',
         }}
         secondaryButton={{
           label: 'Fiyat Teklifi Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=RANDEVU_SISTEMI',
         }}
         badgeLabel="Ücretsiz Demo"
       />

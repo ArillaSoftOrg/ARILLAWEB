@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
-import { Zap, CheckCircle2, Lightbulb } from 'lucide-react';
+import { Zap, CheckCircle2, Lightbulb, ChevronDown, Clock, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { COMPANY_CONTACT, whatsappUrl } from '@/lib/constants/company';
 import TeklifAlClient from './TeklifAlClient';
 import { HomeButton } from '@/components/home/ui/HomeButton';
 import '@/lib/home-fonts';
@@ -88,18 +90,64 @@ export default async function TeklifAlPage({ params }: Props) {
           <p className="font-home-sans mx-auto mt-5 max-w-[56ch] text-[17px] leading-[26px] text-home-text-secondary sm:mt-6 sm:text-[18px] sm:leading-[28px]">
             Yazılım geliştirme, web tasarımı veya sektörel yazılım çözümü için ihtiyaçlarınızı bize iletin. Uzman ekibimiz size özel bir teklif hazırlayacak.
           </p>
+          <p className="font-home-sans mt-4 text-[14px] font-medium text-home-text-muted">
+            3 kısa adım · yaklaşık 1 dakika · ücretsiz
+          </p>
         </div>
       </section>
 
       {/* Form */}
-      <section id="form" className="scroll-mt-24 px-5 py-14 sm:px-6 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[760px]">
+      <section id="form" className="scroll-mt-24 px-5 py-12 sm:px-6 sm:py-16 lg:py-20">
+        <div className="mx-auto grid max-w-[1080px] gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <div className="rounded-home-xl border border-home-border bg-home-bg p-6 sm:p-10">
-            <h2 className="font-home-sans mb-8 text-2xl font-semibold tracking-[-0.01em] text-home-fg">
-              Teklif Talep Formu
-            </h2>
-            <TeklifAlClient />
+            <h2 className="sr-only">Teklif Talep Formu</h2>
+            {/* useSearchParams (for ?solution=) needs a Suspense boundary so the page stays prerendered. */}
+            <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
+              <TeklifAlClient />
+            </Suspense>
           </div>
+
+          <aside aria-label="İletişim ve güven bilgileri" className="space-y-4 lg:sticky lg:top-[calc(var(--header-h)+24px)]">
+            <div className="rounded-home-xl border border-home-border bg-home-surface-warm p-6">
+              <ul className="space-y-4">
+                {[
+                  { icon: Clock, title: '1-2 iş günü içinde dönüş', text: 'Detaylı ve yazılı bir teklif hazırlarız.' },
+                  { icon: ShieldCheck, title: 'Ücretsiz ve bağlayıcı değil', text: 'Teklif almak hiçbir yükümlülük doğurmaz.' },
+                ].map(({ icon: Icon, title, text }) => (
+                  <li key={title} className="flex gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-home-md bg-home-primary text-home-primary-foreground">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="font-home-sans block text-[15px] font-semibold text-home-fg">{title}</span>
+                      <span className="font-home-sans mt-0.5 block text-[14px] leading-5 text-home-text-secondary">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-home-xl border border-home-border bg-home-bg p-6">
+              <p className="font-home-sans text-[15px] font-semibold text-home-fg">Formu doldurmak istemez misiniz?</p>
+              <p className="font-home-sans mt-1 text-[14px] leading-5 text-home-text-secondary">
+                Doğrudan bize ulaşabilirsiniz.
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <HomeButton variant="outline" asChild className="justify-start">
+                  <a href={whatsappUrl('Merhaba, teklif almak istiyorum.')} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp ile yazın
+                  </a>
+                </HomeButton>
+                <HomeButton variant="outline" asChild className="justify-start">
+                  <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`}>
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {COMPANY_CONTACT.phone}
+                  </a>
+                </HomeButton>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -146,9 +194,7 @@ export default async function TeklifAlPage({ params }: Props) {
               <details key={item.q} className="group border-b border-home-border last:border-b-0">
                 <summary className="font-home-sans flex cursor-pointer list-none items-center justify-between gap-4 px-2 py-4 text-[15px] font-medium text-home-fg [&::-webkit-details-marker]:hidden">
                   {item.q}
-                  <span aria-hidden="true" className="text-home-text-muted transition-transform duration-200 group-open:rotate-180">
-                    ▾
-                  </span>
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-home-text-muted transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <p className="font-home-sans px-2 pb-4 text-[15px] leading-6 text-home-text-secondary">{item.a}</p>
               </details>

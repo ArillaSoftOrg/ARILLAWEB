@@ -466,7 +466,7 @@ export default function KuaforRandevuSistemiClient() {
         description="Müşterileriniz 7/24 istediği saatte randevu alabilsin. Siz telefonu açmak zorunda olmayın. Otomatik bildirimler, performans raporları, güvenli işlem."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KUAFOR_RANDEVU',
         }}
         secondaryButton={{
           label: 'Tüm Özellikler',
@@ -539,7 +539,7 @@ export default function KuaforRandevuSistemiClient() {
               İşletmeniz için hemen kullanmaya başlayın
             </h2>
             <Link
-              href="/teklif-al"
+              href="/teklif-al?solution=KUAFOR_RANDEVU"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -585,11 +585,11 @@ export default function KuaforRandevuSistemiClient() {
         description="Müşteri kaybını durdurun. Boş saatları doldurun. Operasyonunuzu otomatikleştirin. Hemen başlayın, ilk ay %30 indirim."
         primaryButton={{
           label: 'Ücretsiz Teklif Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KUAFOR_RANDEVU',
         }}
         secondaryButton={{
           label: 'Fiyat Teklifi Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KUAFOR_RANDEVU',
         }}
         badgeLabel="İlk Ay %30 İndirim"
       />

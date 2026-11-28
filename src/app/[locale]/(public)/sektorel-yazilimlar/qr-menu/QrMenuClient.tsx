@@ -468,7 +468,7 @@ export default function QrMenuClient() {
         description="QR kod ile anında erişilen, anlık güncellenebilen, çok dilli dijital menü çözümü. Müşteri deneyimini dönüştürün, maliyetleri azaltın."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=QR_MENU',
         }}
         secondaryButton={{
           label: 'Tüm Özellikler',
@@ -538,7 +538,7 @@ export default function QrMenuClient() {
               İşletmeniz için hemen kullanmaya başlayın
             </h2>
             <Link
-              href="/teklif-al"
+              href="/teklif-al?solution=QR_MENU"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -587,11 +587,11 @@ export default function QrMenuClient() {
         description="Projenizi bizimle paylaşın. 24 saat içinde size özel teklifimizi hazırlayalım. İlk ayı %30 indirimle başlatabilirsiniz."
         primaryButton={{
           label: 'Ücretsiz Teklif Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=QR_MENU',
         }}
         secondaryButton={{
           label: 'Fiyat Teklifi Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=QR_MENU',
         }}
         badgeLabel="Sınırlı Süre Teklif"
       />

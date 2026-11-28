@@ -474,7 +474,7 @@ export default function KlinikRandevuSistemiClient() {
         description="Doktorlar, uzmanlar, diş hekimleri ve terapistler için tasarlanmış. Hasta kayıtları, sigorta doğrulama, otomatik hatırlatmalar, güvenli işlem."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KLINIK_RANDEVU',
         }}
         secondaryButton={{
           label: 'Tüm Özellikler',
@@ -544,7 +544,7 @@ export default function KlinikRandevuSistemiClient() {
               İşletmeniz için hemen kullanmaya başlayın
             </h2>
             <Link
-              href="/teklif-al"
+              href="/teklif-al?solution=KLINIK_RANDEVU"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -593,11 +593,11 @@ export default function KlinikRandevuSistemiClient() {
         description="Hasta no-show\'larını azaltın. Operasyonunuzu otomatikleştirin. Hasta memnuniyetini arttırın. Hemen başlayın, ilk ay %40 indirim."
         primaryButton={{
           label: 'Ücretsiz Teklif Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KLINIK_RANDEVU',
         }}
         secondaryButton={{
           label: 'Fiyat Teklifi Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=KLINIK_RANDEVU',
         }}
         badgeLabel="İlk Ay %40 İndirim"
       />

@@ -227,7 +227,7 @@ export default function CustomSoftwareAdminPanelsContent({ locale }: { locale: L
         ]}
         heading={copy.h1}
         intro={copy.heroParagraph}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=OZEL_YAZILIM' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
       <ServiceFeatureGrid
@@ -263,7 +263,7 @@ export default function CustomSoftwareAdminPanelsContent({ locale }: { locale: L
       <ServiceCta
         title={copy.ctaTitle}
         description={copy.ctaDescription}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=OZEL_YAZILIM' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
     </main>

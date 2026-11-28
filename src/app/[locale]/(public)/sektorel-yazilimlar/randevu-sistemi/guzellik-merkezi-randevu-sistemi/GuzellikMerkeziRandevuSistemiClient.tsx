@@ -473,7 +473,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         description="Stilistler, terapistler, estetisyenler için tasarlanmış. Hizmet paketleri, sadakat programı, müşteri takibi, satış raporları."
         primaryButton={{
           label: 'Ücretsiz Demo Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=GUZELLIK_RANDEVU',
         }}
         secondaryButton={{
           label: 'Tüm Özellikler',
@@ -543,7 +543,7 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
               İşletmeniz için hemen kullanmaya başlayın
             </h2>
             <Link
-              href="/teklif-al"
+              href="/teklif-al?solution=GUZELLIK_RANDEVU"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -592,11 +592,11 @@ export default function GuzellikMerkeziRandevuSistemiClient() {
         description="Müşteri kaybını durdurun. Paket satışlarını arttırın. Müşteri sadakatini güçlendirin. Hemen başlayın, ilk ay %35 indirim."
         primaryButton={{
           label: 'Ücretsiz Teklif Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=GUZELLIK_RANDEVU',
         }}
         secondaryButton={{
           label: 'Fiyat Teklifi Al',
-          href: '/teklif-al',
+          href: '/teklif-al?solution=GUZELLIK_RANDEVU',
         }}
         badgeLabel="İlk Ay %35 İndirim"
       />

@@ -235,7 +235,7 @@ export default function WebsiteWebApplicationContent({ locale }: { locale: Local
         ]}
         heading={copy.h1}
         intro={copy.heroParagraph}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=WEB_GELISTIRME' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
       <ServiceFeatureGrid
@@ -279,7 +279,7 @@ export default function WebsiteWebApplicationContent({ locale }: { locale: Local
       <ServiceCta
         title={copy.ctaTitle}
         description={copy.ctaDescription}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=WEB_GELISTIRME' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
     </main>

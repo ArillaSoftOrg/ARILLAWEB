@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { quoteSchema } from '@/lib/validations/quote';
-import { teklifAlSchema } from '@/lib/validations/teklif-al';
+import { BUDGET_LABELS, TIMELINE_LABELS, teklifAlSchema } from '@/lib/validations/teklif-al';
 import { notifyTeam, queueMail } from '@/lib/mail';
 import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
@@ -21,6 +21,19 @@ const SOLUTION_MAP = {
   MOBIL_UYGULAMA: { label: 'Mobil Uygulama', projectType: 'MOBILE_APPLICATION', targetPlatform: 'BOTH_MOBILE' },
   OZEL_YAZILIM: { label: 'Özel Yazılım', projectType: 'CUSTOM_SOFTWARE', targetPlatform: 'ALL_PLATFORMS' },
 } as const;
+
+// Visitor-facing summary of a short-form lead: used for the stored description and both mails.
+function shortSummary(d: {
+  solution: keyof typeof SOLUTION_MAP;
+  message?: string;
+  budgetRange?: keyof typeof BUDGET_LABELS;
+  timeline?: keyof typeof TIMELINE_LABELS;
+}) {
+  const lines = [`[${SOLUTION_MAP[d.solution].label}]${d.message ? ` ${d.message}` : ''}`];
+  if (d.budgetRange) lines.push(`Bütçe: ${BUDGET_LABELS[d.budgetRange]}`);
+  if (d.timeline) lines.push(`Zamanlama: ${TIMELINE_LABELS[d.timeline]}`);
+  return lines.join('\n');
+}
 
 export async function POST(req: Request) {
   if (!rateLimit(`quote:${clientIp(req.headers)}`, 5, 10 * 60_000)) {
@@ -83,11 +96,12 @@ export async function POST(req: Request) {
           fullName: d.fullName,
           email: d.email,
           phone: d.phone,
-          company: d.company,
+          company: d.company || null,
           projectType: solution.projectType,
-          budgetRange: 'UNDECIDED',
+          budgetRange: d.budgetRange ?? 'UNDECIDED',
           targetPlatform: solution.targetPlatform,
-          description: `[${solution.label}] ${d.message}`,
+          deliveryExpectation: d.timeline ? TIMELINE_LABELS[d.timeline] : null,
+          description: shortSummary(d),
         },
       })).id;
     }
@@ -104,8 +118,8 @@ export async function POST(req: Request) {
           fullName: short!.data!.fullName,
           email: short!.data!.email,
           phone: short!.data!.phone,
-          company: short!.data!.company,
-          summary: `[${SOLUTION_MAP[short!.data!.solution].label}] ${short!.data!.message}`,
+          company: short!.data!.company || null,
+          summary: shortSummary(short!.data!),
         };
     notifyTeam(mailTemplates.quoteTeam(q), savedId);
     queueMail(q.email, mailTemplates.quoteVisitor(q), savedId);

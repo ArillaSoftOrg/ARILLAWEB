@@ -212,7 +212,7 @@ export default function MobileApplicationContent({ locale }: { locale: Locale })
         ]}
         heading={copy.h1}
         intro={copy.heroParagraph}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=MOBIL_UYGULAMA' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
       <ServiceFeatureGrid
@@ -250,7 +250,7 @@ export default function MobileApplicationContent({ locale }: { locale: Locale })
       <ServiceCta
         title={copy.ctaTitle}
         description={copy.ctaDescription}
-        primary={{ label: copy.ctaPrimary, href: '/teklif-al' }}
+        primary={{ label: copy.ctaPrimary, href: '/teklif-al?solution=MOBIL_UYGULAMA' }}
         secondary={{ label: copy.ctaSecondary, href: '/kurumsal/iletisim' }}
       />
     </main>
