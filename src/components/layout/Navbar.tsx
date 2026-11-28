@@ -297,9 +297,11 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
               </span>
             </Link>
 
+            {/* Temporarily hidden on every breakpoint (chat opener not working on mobile).
+                To bring it back, replace `hidden` with `flex md:hidden`. */}
             <button
               type="button"
-              className="navbar-support-mobile-btn md:hidden flex items-center justify-center navbar-menu-toggle"
+              className="navbar-support-mobile-btn hidden items-center justify-center navbar-menu-toggle"
               onClick={() => requestSupportChatOpen()}
               style={{ background: 'transparent', border: 'none', padding: '12px', cursor: 'pointer' }}
               aria-label={tChat('toggleAriaLabel')}
