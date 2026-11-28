@@ -81,3 +81,41 @@ export function trackLead(input: LeadEventInput): boolean {
   if (typeof window === 'undefined') return false;
   return pushLead(window as unknown as LeadWindow, input);
 }
+
+// --- contact clicks (WhatsApp / phone / e-mail) -----------------------------------------------
+
+export type ContactMethod = 'whatsapp' | 'phone' | 'email';
+export type ContactPlacement = 'footer' | 'page';
+
+export const CONTACT_CLICK_EVENT = 'contact_click';
+
+/**
+ * Classifies a link target. Only the three channels the site advertises count; every other
+ * link (including `https://wa.me.evil.test/`) is ignored.
+ */
+export function contactMethodFromHref(href: string | null | undefined): ContactMethod | null {
+  if (!href) return null;
+  if (/^tel:/i.test(href)) return 'phone';
+  if (/^mailto:/i.test(href)) return 'email';
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)(\/|\?|$)/i.test(href)) return 'whatsapp';
+  return null;
+}
+
+/**
+ * Pushes `contact_click` (no personal data: the phone number / address / message is never sent).
+ * Every click is its own event with a fresh `event_id`. No-op while GTM is not on the page.
+ */
+export function pushContactClick(
+  win: LeadWindow,
+  input: { contact_method: ContactMethod; placement: ContactPlacement },
+): boolean {
+  if (!win.__arillaGtmLoaded) return false;
+  win.dataLayer = win.dataLayer || [];
+  win.dataLayer.push({
+    event: CONTACT_CLICK_EVENT,
+    contact_method: input.contact_method,
+    placement: input.placement,
+    event_id: createEventId(),
+  });
+  return true;
+}

@@ -12,7 +12,7 @@ const FAQSection = dynamic(() => import('@/components/layout/FAQSection'));
 const NewsletterSection = dynamic(() => import('@/components/layout/NewsletterSection'));
 const LegalLinksBar = dynamic(() => import('@/components/legal/LegalLinksBar'));
 import { LEGAL_PAGES_VISIBLE, isLegalPath } from '@/lib/legal/config';
-import { isBlogPublicPath, publicPathToSlug, stripLocale } from '@/lib/public-paths';
+import { isBlogPublicPath, isLeanLandingPath, publicPathToSlug, stripLocale } from '@/lib/public-paths';
 import type { PublicFaq } from '@/lib/faq-actions';
 
 type PublicChromeProps = {
@@ -37,7 +37,8 @@ export default function PublicChrome({ children, announcement, maintenance, faqs
   // Legal pages stay reachable during maintenance (only once they are published,
   // see LEGAL_PAGES_VISIBLE), so privacy information is never taken offline.
   const showMaintenance = maintenance !== null && !(isLegalPage && LEGAL_PAGES_VISIBLE);
-  const showPageExtras = !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage;
+  const isLeanPath = isLeanLandingPath(publicPath);
+  const showPageExtras = !showMaintenance && !isBlogPath && !isHomePath && !isLegalPage && !isLeanPath;
 
   // Admin-managed FAQs are shown only on the pages the FAQ admin lets you pick (FAQ_PAGES).
   const faqSlug = showPageExtras ? publicPathToSlug(publicPath) : null;
@@ -55,9 +56,9 @@ export default function PublicChrome({ children, announcement, maintenance, faqs
       </main>
       {showPageExtras && <FAQSection faqs={pageFaqs} />}
       {showPageExtras && <NewsletterSection />}
-      {!showMaintenance && !isBlogPath && <Footer />}
-      {/* Blog hides the full Footer; keep cookie preferences and legal links reachable. */}
-      {!showMaintenance && isBlogPath && <LegalLinksBar />}
+      {!showMaintenance && !isBlogPath && !isLeanPath && <Footer />}
+      {/* Blog and lean landing pages hide the full Footer; keep cookie preferences and legal links reachable. */}
+      {!showMaintenance && (isBlogPath || isLeanPath) && <LegalLinksBar />}
     </>
   );
 }

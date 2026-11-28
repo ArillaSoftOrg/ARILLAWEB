@@ -26,6 +26,14 @@ export function publicPathToSlug(publicPath: string): string | null {
   return null;
 }
 
+/**
+ * Ad / conversion landing pages: no newsletter, FAQ block or full footer under the form, only the
+ * slim legal bar, so nothing competes with the single call to action.
+ */
+export function isLeanLandingPath(publicPath: string): boolean {
+  return publicPath === '/teklif-al';
+}
+
 export function isBlogPublicPath(publicPath: string): boolean {
   return publicPath === '/kurumsal/blog' || publicPath.startsWith('/kurumsal/blog/');
 }

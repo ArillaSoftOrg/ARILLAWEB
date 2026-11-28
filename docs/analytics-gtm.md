@@ -125,7 +125,9 @@ Sözleşme:
 
 Ek davranış: izin tercihi bir sekmede değişince diğer açık sekmeler de güncellenir (`storage` olayı). Bir sekmede izin geri çekilirse diğer sekmeler çerezleri silip yeniden yüklenir.
 
-## Diğer reklam olayları için sözleşme (henüz uygulanmadı; `generate_lead` yalnızca iletişim formunda uygulandı)
+## Diğer reklam olayları için sözleşme
+
+Uygulananlar: `generate_lead` (`contact`, `teklif_al`, `appointment` = `/randevual`, `design_inquiry`) ve `contact_click` (WhatsApp, `tel:`, `mailto:`; `ConsentedScripts` içinde belge düzeyinde tek dinleyici, `placement` = `footer` veya `page`). `newsletter_signup` ve `HeroBookingForm` henüz yok. `contact_click` ikincil bir olaydır: Ads'te birincil dönüşüm yapmayın.
 
 Kurallar:
 

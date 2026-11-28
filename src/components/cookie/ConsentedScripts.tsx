@@ -16,6 +16,7 @@ import {
   updateGtmConsent,
   type ConsentChoices,
 } from '@/lib/analytics/gtm';
+import { contactMethodFromHref, pushContactClick } from '@/lib/analytics/lead';
 
 /**
  * Loads consent-gated third-party scripts (currently Google Tag Manager).
@@ -55,6 +56,23 @@ export function ConsentedScripts() {
       });
     }, 0);
   }, [isMounted, pathname]);
+
+  // WhatsApp / phone / e-mail link clicks, observed once at document level so every link on the
+  // site is covered without touching each component. No-op until GTM is on the page.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!target) return;
+      const method = contactMethodFromHref(target.getAttribute('href'));
+      if (!method) return;
+      pushContactClick(window as unknown as Parameters<typeof pushContactClick>[0], {
+        contact_method: method,
+        placement: target.closest('footer') ? 'footer' : 'page',
+      });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 
   useEffect(() => {
     if (!isMounted || !hasDecided) return;
