@@ -140,7 +140,8 @@ try {
   });
 
   await scenario('newsletter sends the anti-spam fields', async () => {
-    const { context, page, apiCalls } = await open('/tr/teklif-al');
+    // /tr/teklif-al is a lean landing page (no newsletter block); use a page that has one.
+    const { context, page, apiCalls } = await open('/tr/hizmetler');
     const form = page.locator('form:has(#newsletter-email)');
     await form.locator('#newsletter-email').fill('abone@example.com');
     await form.locator('button[type="submit"]').click();

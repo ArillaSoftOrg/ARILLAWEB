@@ -31,7 +31,8 @@ export const SOLUTION_LABELS: Record<(typeof SOLUTION_VALUES)[number], string> =
   KUAFOR_RANDEVU: 'Kuaför Randevu Sistemi',
   KLINIK_RANDEVU: 'Klinik Randevu Sistemi',
   GUZELLIK_RANDEVU: 'Güzellik Merkezi Randevu Sistemi',
-  WEB_GELISTIRME: 'Web Geliştirme',
+  // Display label only: the API keeps its own label ("Web Geliştirme") in SOLUTION_MAP.
+  WEB_GELISTIRME: 'Web Tasarımı ve Geliştirme',
   MOBIL_UYGULAMA: 'Mobil Uygulama',
   OZEL_YAZILIM: 'Özel Yazılım',
 };

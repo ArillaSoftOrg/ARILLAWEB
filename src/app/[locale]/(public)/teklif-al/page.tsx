@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
-import { Zap, CheckCircle2, Lightbulb, ChevronDown, Clock, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { Zap, CheckCircle2, Lightbulb, ChevronDown, Clock, MessageCircle, Phone, BadgeCheck, Headset, MapPin } from 'lucide-react';
 import { COMPANY_CONTACT, whatsappUrl } from '@/lib/constants/company';
 import TeklifAlClient from './TeklifAlClient';
 import { HomeButton } from '@/components/home/ui/HomeButton';
@@ -78,28 +78,41 @@ export default async function TeklifAlPage({ params }: Props) {
   setRequestLocale(locale);
   return (
     <main className="bg-home-bg">
-      {/* Hero */}
+      {/* Hero: kept compact so the form is visible in the first viewport */}
       <section
-        className="bg-home-surface-warm px-5 pb-14 sm:px-6 sm:pb-16 lg:pb-20"
-        style={{ paddingTop: 'calc(var(--header-h) + 48px)' }}
+        className="bg-home-surface-warm px-5 pb-4 sm:px-6 sm:pb-5"
+        style={{ paddingTop: 'calc(var(--header-h) + 16px)' }}
       >
         <div className="mx-auto max-w-[760px] text-center">
-          <h1 className="font-home-sans text-[40px] font-semibold leading-[44px] tracking-[-0.02em] text-home-fg sm:text-[56px] sm:leading-[60px] sm:tracking-[-0.03em]">
+          <h1 className="font-home-sans text-[28px] font-semibold leading-[34px] tracking-[-0.02em] text-home-fg sm:text-[36px] sm:leading-[42px] sm:tracking-[-0.025em]">
             Projeniz İçin Teklif Alın
           </h1>
-          <p className="font-home-sans mx-auto mt-5 max-w-[56ch] text-[17px] leading-[26px] text-home-text-secondary sm:mt-6 sm:text-[18px] sm:leading-[28px]">
-            Yazılım geliştirme, web tasarımı veya sektörel yazılım çözümü için ihtiyaçlarınızı bize iletin. Uzman ekibimiz size özel bir teklif hazırlayacak.
+          <p className="font-home-sans mx-auto mt-2 max-w-[760px] text-[15px] leading-6 text-home-text-secondary sm:text-[16px]">
+            İhtiyacınızı bize iletin, size özel bir teklif hazırlayalım.{' '}
+            <span className="whitespace-nowrap">3 kısa adım · yaklaşık 1 dakika · ücretsiz</span>
           </p>
-          <p className="font-home-sans mt-4 text-[14px] font-medium text-home-text-muted">
-            3 kısa adım · yaklaşık 1 dakika · ücretsiz
-          </p>
+          {/* Mobile: the contact alternatives are visible without scrolling past the form */}
+          <div className="mt-3 flex items-center justify-center gap-2 lg:hidden">
+            <HomeButton variant="secondary" asChild className="px-4 text-[14px]">
+              <a href={whatsappUrl('Merhaba, teklif almak istiyorum.')} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+            </HomeButton>
+            <HomeButton variant="secondary" asChild className="px-4 text-[14px]">
+              <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`}>
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Ara
+              </a>
+            </HomeButton>
+          </div>
         </div>
       </section>
 
       {/* Form */}
-      <section id="form" className="scroll-mt-24 px-5 py-12 sm:px-6 sm:py-16 lg:py-20">
-        <div className="mx-auto grid max-w-[1080px] gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-          <div className="rounded-home-xl border border-home-border bg-home-bg p-6 sm:p-10">
+      <section id="form" className="scroll-mt-20 px-5 pb-10 pt-3 sm:px-6 sm:pb-14 sm:pt-4">
+        <div className="mx-auto grid max-w-[1080px] gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+          <div className="rounded-home-xl border border-home-border bg-home-bg p-5 sm:p-6">
             <h2 className="sr-only">Teklif Talep Formu</h2>
             {/* useSearchParams (for ?solution=) needs a Suspense boundary so the page stays prerendered. */}
             <Suspense fallback={<div className="min-h-[420px]" aria-hidden="true" />}>
@@ -107,12 +120,37 @@ export default async function TeklifAlPage({ params }: Props) {
             </Suspense>
           </div>
 
-          <aside aria-label="İletişim ve güven bilgileri" className="space-y-4 lg:sticky lg:top-[calc(var(--header-h)+24px)]">
-            <div className="rounded-home-xl border border-home-border bg-home-surface-warm p-6">
+          <aside aria-label="İletişim ve avantajlar" className="space-y-4 lg:sticky lg:top-[calc(var(--header-h)+16px)]">
+            {/* Direct contact first: the strongest alternative to the form */}
+            <div className="rounded-home-xl border border-home-border bg-home-bg p-5">
+              <p className="font-home-sans text-[16px] font-semibold text-home-fg">Hemen konuşalım</p>
+              <p className="font-home-sans mt-1 text-[14px] leading-5 text-home-text-secondary">
+                Formu doldurmadan doğrudan bize ulaşabilirsiniz.
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <HomeButton variant="primary" asChild className="w-full">
+                  <a href={whatsappUrl('Merhaba, teklif almak istiyorum.')} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    WhatsApp ile yazın
+                  </a>
+                </HomeButton>
+                <HomeButton variant="outline" asChild className="w-full">
+                  <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`}>
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {COMPANY_CONTACT.phone}
+                  </a>
+                </HomeButton>
+              </div>
+            </div>
+
+            {/* Only claims that the site already states elsewhere (FAQ, services, mail copy, company data) */}
+            <div className="rounded-home-xl border border-home-border bg-home-surface-warm p-5">
               <ul className="space-y-4">
                 {[
                   { icon: Clock, title: '1-2 iş günü içinde dönüş', text: 'Detaylı ve yazılı bir teklif hazırlarız.' },
-                  { icon: ShieldCheck, title: 'Ücretsiz ve bağlayıcı değil', text: 'Teklif almak hiçbir yükümlülük doğurmaz.' },
+                  { icon: BadgeCheck, title: 'Teklif ücretsiz', text: '15 dakikalık ücretsiz keşif görüşmesiyle kapsamı netleştiririz.' },
+                  { icon: Headset, title: 'Bakım ve teknik destek', text: 'Proje sonrası ihtiyaca göre devam eden destek modeli kurulabilir.' },
+                  { icon: MapPin, title: 'Antalya merkezli ekip', text: COMPANY_CONTACT.locationShort },
                 ].map(({ icon: Icon, title, text }) => (
                   <li key={title} className="flex gap-3">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-home-md bg-home-primary text-home-primary-foreground">
@@ -125,27 +163,6 @@ export default async function TeklifAlPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            <div className="rounded-home-xl border border-home-border bg-home-bg p-6">
-              <p className="font-home-sans text-[15px] font-semibold text-home-fg">Formu doldurmak istemez misiniz?</p>
-              <p className="font-home-sans mt-1 text-[14px] leading-5 text-home-text-secondary">
-                Doğrudan bize ulaşabilirsiniz.
-              </p>
-              <div className="mt-4 flex flex-col gap-2">
-                <HomeButton variant="outline" asChild className="justify-start">
-                  <a href={whatsappUrl('Merhaba, teklif almak istiyorum.')} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    WhatsApp ile yazın
-                  </a>
-                </HomeButton>
-                <HomeButton variant="outline" asChild className="justify-start">
-                  <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`}>
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    {COMPANY_CONTACT.phone}
-                  </a>
-                </HomeButton>
-              </div>
             </div>
           </aside>
         </div>
