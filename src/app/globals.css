@@ -1135,18 +1135,18 @@ body {
   outline-offset: 2px;
 }
 
-/* Mobile language switcher (on the dark mobile menu panel) */
+/* Mobile language switcher (on the light mobile menu panel; same as the desktop switcher) */
 .navbar-locale-mobile {
-  color: #94a3b8;
+  color: #64748b;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #e2e8f0;
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
 }
 
 .navbar-locale-mobile:hover,
 .navbar-locale-mobile:focus-visible {
-  color: #c7f36b;
-  background: rgba(199, 243, 107, 0.08);
+  color: #101010;
+  background: #f1fad8;
   border-color: #c7f36b;
 }
 

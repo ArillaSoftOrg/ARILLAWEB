@@ -334,15 +334,16 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
             left: '12px',
             right: '12px',
             zIndex: 100,
-            background: '#1a1a1a',
-            border: '1px solid rgba(255,255,255,0.1)',
+            // Same light surface as the desktop mega-menu panel.
+            background: '#FFFFFF',
+            border: '1px solid rgba(0,0,0,0.08)',
             borderRadius: '16px',
-            boxShadow: '0 12px 40px rgba(0,0,0,0.3)',
+            boxShadow: '0 20px 50px rgba(15,23,42,0.14)',
             padding: '12px',
             maxHeight: 'calc(100dvh - 72px)',
             overflowY: 'auto',
           }}
-          className="lg:hidden top-14 text-slate-100 md:bg-white md:border-slate-200 md:text-slate-900"
+          className="lg:hidden top-14 text-slate-900"
         >
           <nav style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
             <MobileNavAccordion locale={locale} pathname={pathname} onNavigate={() => setIsOpen(false)} />
@@ -355,7 +356,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
                 onClick={() => setIsOpen(false)}
                 className="navbar-locale-mobile font-home-sans text-[12px] font-medium"
                 style={{
-                  marginTop: '4px',
+                  marginTop: '8px',
                   padding: '10px 14px',
                   borderRadius: '8px',
                   textDecoration: 'none',
@@ -373,7 +374,8 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
               className="navbar-cta font-home-sans text-[15px] font-medium"
               style={{
                 marginTop: '8px',
-                padding: '11px 20px',
+                padding: '13px 20px',
+                minHeight: '44px',
                 borderRadius: '8px',
                 textAlign: 'center',
                 textDecoration: 'none',
