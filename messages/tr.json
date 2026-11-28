@@ -267,44 +267,6 @@
             "Conversion"
           ]
         },
-        "businessSystems": {
-          "heading": "Web sitenizin arkasında çalışan iş sistemlerini de geliştiriyoruz.",
-          "body": "Her işletmenin çalışma şekli farklıdır. Hazır yazılımların yeterli olmadığı durumlarda randevu, rezervasyon, müşteri yönetimi, sipariş veya operasyon süreçlerinize göre özel sistemler geliştiriyoruz.",
-          "coreLabel": "İşletme Sistemi",
-          "capabilities": [
-            {
-              "id": "appointments",
-              "title": "Randevu Sistemleri",
-              "description": "Müşteriler uygun saatleri görür, randevu oluşturur; işletme tüm süreci merkezi panelden yönetir."
-            },
-            {
-              "id": "reservations",
-              "title": "Rezervasyon Sistemleri",
-              "description": "Otel, restoran veya hizmet işletmelerine göre özelleştirilebilir rezervasyon akışları."
-            },
-            {
-              "id": "crm",
-              "title": "Müşteri Yönetimi",
-              "description": "Müşteri kayıtları, geçmiş işlemler ve ilişkili verilerin tek yerde yönetilmesi."
-            },
-            {
-              "id": "admin",
-              "title": "Admin Panelleri",
-              "description": "İşletmenin içerik, kullanıcı, sipariş veya operasyon verilerini kontrol edebileceği özel paneller."
-            },
-            {
-              "id": "dashboards",
-              "title": "Dashboardlar",
-              "description": "İşletmenin önemli metriklerini ve süreçlerini tek ekranda takip etmesini sağlayan arayüzler."
-            },
-            {
-              "id": "workflows",
-              "title": "Özel İş Akışları",
-              "description": "Hazır ürünlere uymayan süreçler için işletmenin çalışma biçimine göre geliştirilen sistemler."
-            }
-          ],
-          "highlight": "Yazılımı işletmenize uyduruyoruz; işletmenizi yazılıma değil."
-        },
         "industrySolutions": {
           "heading": "Her işletmenin web sitesi aynı işi yapmak zorunda değil.",
           "body": "Dijital altyapıyı sektörünüzün ve operasyonunuzun gerçek ihtiyaçlarına göre şekillendiriyoruz.",

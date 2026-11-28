@@ -15,7 +15,6 @@ import { fadeUp, scaleIn } from "@/components/home/motion";
 import CapabilityStrip from "@/components/home/sections/CapabilityStrip";
 import WebsiteAsBusinessTool from "@/components/home/sections/WebsiteAsBusinessTool";
 import WebCommerce from "@/components/home/sections/WebCommerce";
-import BusinessSystems from "@/components/home/sections/BusinessSystems";
 import IndustrySolutions from "@/components/home/sections/IndustrySolutions";
 import AutomationIntegrations from "@/components/home/sections/AutomationIntegrations";
 import SeoGeoPerformance from "@/components/home/sections/SeoGeoPerformance";
@@ -450,7 +449,6 @@ export default function HomeClient() {
       <WebsiteAsBusinessTool />
       <WebCommerce />
       <SiteExamplesPreviewSection />
-      <BusinessSystems />
       <IndustrySolutions />
       <AutomationIntegrations />
       <SeoGeoPerformance />

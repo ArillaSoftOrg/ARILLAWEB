@@ -267,44 +267,6 @@
             "Conversion"
           ]
         },
-        "businessSystems": {
-          "heading": "We also build the business systems running behind your website.",
-          "body": "Every business works differently. When off-the-shelf software isn't enough, we build custom systems around your appointment, reservation, customer management, order, or operational processes.",
-          "coreLabel": "Business System",
-          "capabilities": [
-            {
-              "id": "appointments",
-              "title": "Appointment Systems",
-              "description": "Customers see available times and book instantly; your business manages the whole process from a central panel."
-            },
-            {
-              "id": "reservations",
-              "title": "Reservation Systems",
-              "description": "Reservation flows customizable for hotels, restaurants, or service businesses."
-            },
-            {
-              "id": "crm",
-              "title": "Customer Management",
-              "description": "Customer records, transaction history, and related data managed in one place."
-            },
-            {
-              "id": "admin",
-              "title": "Admin Panels",
-              "description": "Custom panels for controlling your content, users, orders, or operational data."
-            },
-            {
-              "id": "dashboards",
-              "title": "Dashboards",
-              "description": "Interfaces that let a business track its key metrics and processes on a single screen."
-            },
-            {
-              "id": "workflows",
-              "title": "Custom Workflows",
-              "description": "Systems built around how your business actually works, for processes off-the-shelf products don't fit."
-            }
-          ],
-          "highlight": "We fit the software to your business — not your business to the software."
-        },
         "industrySolutions": {
           "heading": "Every business's website doesn't have to do the same job.",
           "body": "We shape the digital infrastructure around the real needs of your industry and operations.",
