@@ -32,11 +32,7 @@ export function rateLimit(key: string, limit: number, windowMs: number): boolean
   return bucket.count <= limit;
 }
 
-/** Best-effort client IP from proxy headers (Vercel sets x-forwarded-for). */
-export function clientIp(headers: Headers): string {
-  const forwarded = headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return headers.get('x-real-ip') ?? 'unknown';
-}
+/** Visitor IP; Cloudflare-aware (see ./client-ip.ts). */
+export { clientIp } from './client-ip';
 
 export const TOO_MANY_REQUESTS = { error: 'Çok fazla istek gönderdiniz. Lütfen biraz sonra tekrar deneyin.' };

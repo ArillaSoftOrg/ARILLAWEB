@@ -19,6 +19,15 @@ import {
  * Errors are logged without any personal data and never reach the visitor.
  */
 export function queueMetaLead(req: Request, body: Record<string, unknown>, formId: string, user: MetaLeadUser): void {
+  // Called after the submission is stored: nothing in here may turn that into an error response.
+  try {
+    prepareAndQueue(req, body, formId, user);
+  } catch (e) {
+    console.error('meta capi lead skipped', e instanceof Error ? e.name : 'error');
+  }
+}
+
+function prepareAndQueue(req: Request, body: Record<string, unknown>, formId: string, user: MetaLeadUser): void {
   const ctx = parseMetaCapiContext(body[META_CAPI_FIELD]);
   if (!ctx) return;
   const token = process.env.META_CAPI_ACCESS_TOKEN;

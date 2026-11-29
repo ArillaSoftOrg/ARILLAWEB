@@ -13,7 +13,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "test:preview": "node tests/live-preview.responsive.mjs",
-    "test:analytics": "node --import tsx --test tests/analytics-consent.test.ts tests/meta-capi.test.ts",
+    "test:analytics": "node --import tsx --test tests/analytics-consent.test.ts tests/meta-capi.test.ts tests/client-ip.test.ts",
     "test:analytics:e2e": "node tests/analytics-consent.e2e.mjs",
     "test:forms": "node --import tsx --test tests/forms-protection.test.ts",
     "test:forms:e2e": "node tests/forms-protection.e2e.mjs",
