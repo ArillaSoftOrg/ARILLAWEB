@@ -6,6 +6,7 @@ import { mailTemplates } from "@/lib/mail-templates";
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from "@/lib/rate-limit";
 import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from "@/lib/form-guard";
 import { looksLikeLinkSpam } from "@/lib/spam-guard";
+import { queueMetaLead } from "@/lib/analytics/meta-capi-server";
 
 export async function POST(request: Request) {
   if (!rateLimit(`design:${clientIp(request.headers)}`, 5, 10 * 60_000)) {
@@ -81,6 +82,7 @@ export async function POST(request: Request) {
       sector: project.category?.name ?? parsed.data.sector,
     };
     // The inquiry is already saved; mail can never undo or lose it.
+    queueMetaLead(request, guarded.body, "design_inquiry", { email: mailData.email, phone: mailData.phone, fullName: mailData.fullName });
     notifyTeam(mailTemplates.designTeam(mailData), inquiry.id);
     if (mailData.email) queueMail(mailData.email, mailTemplates.designVisitor(mailData), inquiry.id);
 

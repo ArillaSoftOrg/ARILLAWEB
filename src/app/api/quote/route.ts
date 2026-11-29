@@ -7,6 +7,7 @@ import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
 import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from '@/lib/form-guard';
 import { looksLikeLinkSpam } from '@/lib/spam-guard';
+import { queueMetaLead } from '@/lib/analytics/meta-capi-server';
 
 // Two forms post here: the detailed QuoteForm (quoteSchema) and the short /teklif-al form
 // (teklifAlSchema). Both are stored as a QuoteRequest row.
@@ -121,6 +122,7 @@ export async function POST(req: Request) {
           company: short!.data!.company || null,
           summary: shortSummary(short!.data!),
         };
+    queueMetaLead(req, guarded.body, detailed.success ? 'quote' : 'teklif_al', { email: q.email, phone: q.phone, fullName: q.fullName });
     notifyTeam(mailTemplates.quoteTeam(q), savedId);
     queueMail(q.email, mailTemplates.quoteVisitor(q), savedId);
     return NextResponse.json({ ok: true, saved: true });

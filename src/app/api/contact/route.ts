@@ -6,6 +6,7 @@ import { isCareerSubject, mailTemplates } from "@/lib/mail-templates";
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from "@/lib/rate-limit";
 import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from "@/lib/form-guard";
 import { looksLikeLinkSpam } from "@/lib/spam-guard";
+import { queueMetaLead } from "@/lib/analytics/meta-capi-server";
 
 const CV_MAX_BYTES = 3 * 1024 * 1024;
 const CV_EXT = /\.(pdf|docx?)$/i;
@@ -61,6 +62,7 @@ export async function POST(req: Request) {
         const saved = await prisma.contactMessage.create({ data, select: { id: true } });
 
         const career = isCareerSubject(data.subject);
+        if (!career) queueMetaLead(req, guarded.body, "contact", { email: data.email, phone: data.phone, fullName: data.fullName });
         const teamMail = career ? mailTemplates.careerTeam(data) : mailTemplates.contactTeam(data);
         notifyTeam(career && cv ? { ...teamMail, attachments: [cv] } : teamMail, saved.id);
         queueMail(data.email, career ? mailTemplates.careerApplicant(data) : mailTemplates.contactVisitor(data), saved.id);

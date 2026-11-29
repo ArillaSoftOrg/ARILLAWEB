@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { whatsappUrl as buildWhatsappUrl } from "@/lib/constants/company";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
-import { createEventId, isRecordedSubmission, trackLead } from '@/lib/analytics/lead';
+import { createEventId, isRecordedSubmission, trackLead, metaCapiFields } from '@/lib/analytics/lead';
 
 type DesignInquiryFormProps = {
   projectId: string;
@@ -59,6 +59,7 @@ export default function DesignInquiryForm({
           designCode,
           sector,
           ...fields(),
+          ...metaCapiFields(eventId),
         }),
       });
       const body = await response.json();

@@ -1,4 +1,4 @@
-export const CONSENT_VERSION = 4;
+export const CONSENT_VERSION = 5;
 export const CONSENT_STORAGE_KEY = 'cookie-consent';
 
 // Scope: app-level consent for first-party functional preferences (form drafts,
@@ -74,7 +74,7 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
     id: 'marketing',
     label: 'Pazarlama Çerezleri',
     description:
-      'Reklam performansını ölçmek, ilginize uygun reklamlar göstermek ve siteyi ziyaret etmiş kişilere yeniden pazarlama yapmak için kullanılır (Google Ads, Meta). Siz izin vermeden etkinleşmez.',
+      'Reklam performansını ölçmek, ilginize uygun reklamlar göstermek ve siteyi ziyaret etmiş kişilere yeniden pazarlama yapmak için kullanılır (Google Ads, Meta). Form gönderdiğinizde iletişim bilgileriniz şifrelenmiş (hash) olarak Meta’ya iletilir. Siz izin vermeden etkinleşmez.',
     required: false,
   },
 ];

@@ -207,3 +207,16 @@ Kodun `dataLayer`'a ittiği olaylar (kişisel veri yok, çerez onayı yoksa hiç
 - Pazarlama izni geri çekilince `_gcl_*`, `_gac*` ve Meta `_fbp` / `_fbc` çerezleri silinir (`isMarketingCookie`).
 - GA4 ↔ Google Ads bağlantısında "Kişiselleştirilmiş reklamcılık" açıldı. Yeni bir reklam ürünü eklenirse (ör. TikTok, LinkedIn) önce bu metinler güncellenmeli.
 - Metinler hukuk danışmanı tarafından incelenmelidir; kodlama sırasında hazırlanan taslak niteliğindedir.
+
+## Meta Conversions API (sunucu tarafı Lead)
+
+- Kod: `src/lib/analytics/meta-capi.ts` (saf fonksiyonlar), `src/lib/analytics/meta-capi-server.ts` (gönderim), formlarda `metaCapiFields(eventId)` (`src/lib/analytics/lead.ts`). Testler: `tests/meta-capi.test.ts` (`npm run test:analytics` içinde).
+- Tarayıcı, form POST'una `meta_capi` alanını **yalnızca** GTM sayfadaysa (üretim host'u, ekip tarayıcısı değil) ve ziyaretçi **pazarlama** izni verdiyse ekler: `event_id`, sorgu dizesiz sayfa URL'si, `_fbp`, `_fbc` (yoksa `fbclid`'den üretilir). Kişisel veri taşımaz.
+- Sunucu, kayıt **başarıyla saklandıktan sonra** ve yanıt döndükten sonra (`after()`) Meta'ya `Lead` gönderir. E-posta, telefon (90 ile), ad ve soyad normalize edilip SHA-256 ile hash'lenir; IP ve user agent Meta'nın istediği gibi açık gönderilir. Kariyer başvuruları gönderilmez.
+- Tekilleştirme: sunucu olayı, GTM'deki Pixel `Lead` etiketiyle **aynı `event_id`'yi** kullanır (`{{DLV event_id}}`), Meta ikisini tek dönüşüm sayar.
+- Ortam değişkenleri (Vercel, yalnızca Production):
+  - `META_CAPI_ACCESS_TOKEN` (zorunlu; yoksa hiçbir şey gönderilmez). Events Manager > veri seti > Ayarlar > "Erişim jetonu oluşturun".
+  - `META_PIXEL_ID` (opsiyonel, varsayılan `2302537390311548`).
+  - `META_CAPI_TEST_EVENT_CODE` (opsiyonel; yalnızca Events Manager "Olayları test edin" sırasında ayarlayın, sonra silin).
+- `VERCEL_ENV` production değilse (preview) gönderim yapılmaz.
+- Onay sürümü 5: bu değişiklik pazarlama izninin kapsamını genişlettiği için v4 kayıtlar analitik/pazarlama için yeniden sorulur.

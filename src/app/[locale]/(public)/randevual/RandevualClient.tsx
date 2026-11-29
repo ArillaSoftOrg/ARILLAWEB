@@ -8,7 +8,7 @@ import { getTodayDateStr, type SlotStatus } from '@/lib/availability';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
 import { useSpamTrap } from '@/components/forms/useSpamTrap';
-import { createEventId, isRecordedSubmission, trackLead } from '@/lib/analytics/lead';
+import { createEventId, isRecordedSubmission, trackLead, metaCapiFields } from '@/lib/analytics/lead';
 
 interface DraftData {
   service?: string;
@@ -139,7 +139,7 @@ export default function RandevualClient() {
     const res = await fetch('/api/appointment', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ service: serviceText, date, time, name, phone: phone || undefined, email: email || undefined, message, ...fields() }),
+      body: JSON.stringify({ service: serviceText, date, time, name, phone: phone || undefined, email: email || undefined, message, ...fields(), ...metaCapiFields(eventId) }),
     });
 
     if (!res.ok) {

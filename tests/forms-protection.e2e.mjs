@@ -64,7 +64,7 @@ async function open(path) {
           hasDecided: true,
           categories: { required: true, functional: false, analytics: false, marketing: false },
           savedAt: Date.now(),
-          version: 4,
+          version: 5,
         }),
       );
     } catch {

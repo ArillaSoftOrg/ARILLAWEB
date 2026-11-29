@@ -28,7 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
-import { createEventId, isRecordedSubmission, isSubmissionSuccess, trackFunnel, trackLead } from '@/lib/analytics/lead';
+import { createEventId, isRecordedSubmission, isSubmissionSuccess, trackFunnel, trackLead, metaCapiFields } from '@/lib/analytics/lead';
 import { whatsappUrl } from '@/lib/constants/company';
 import {
   BUDGET_LABELS,
@@ -310,6 +310,7 @@ export default function TeklifAlClient() {
           ...data,
           message: buildMessage(data.solution, details, data.message),
           ...fields(),
+          ...metaCapiFields(eventId),
         }),
       });
       const body: unknown = await res.json().catch(() => null);

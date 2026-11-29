@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from 'next-intl';
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact";
 import { useSpamTrap } from "@/components/forms/useSpamTrap";
-import { createEventId, isRecordedSubmission, isSubmissionSuccess, trackLead } from "@/lib/analytics/lead";
+import { createEventId, isRecordedSubmission, isSubmissionSuccess, trackLead, metaCapiFields } from "@/lib/analytics/lead";
 import { CheckCircle, AlertCircle, Loader2, Send } from "lucide-react";
 import "@/lib/home-fonts";
 import { LegalNoticeLink } from '@/components/legal/LegalNoticeLink';
@@ -51,7 +51,7 @@ export default function ContactFormDark() {
             const res = await fetch("/api/contact", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...data, ...fields() }),
+                body: JSON.stringify({ ...data, ...fields(), ...metaCapiFields(eventId) }),
             });
             const body: unknown = await res.json().catch(() => null);
             // Success is the endpoint's contract (HTTP 200 and { ok: true }), not just a 2xx status.

@@ -15,6 +15,8 @@
  *
  * No React or alias imports, so it can be unit-tested directly.
  */
+import { CONSENT_STORAGE_KEY } from '../cookie-config';
+import { parseStoredConsent } from '../cookie-consent-storage';
 
 export type LeadFormId = 'contact' | 'quote' | 'teklif_al' | 'appointment' | 'design_inquiry';
 
@@ -91,6 +93,84 @@ export function pushLead(win: LeadWindow, input: LeadEventInput): boolean {
 export function trackLead(input: LeadEventInput): boolean {
   if (typeof window === 'undefined') return false;
   return pushLead(window as unknown as LeadWindow, input);
+}
+
+// --- Meta Conversions API context (sent with the form POST) -----------------------------------
+
+/** Body field name; must equal META_CAPI_FIELD in ./meta-capi.ts (checked by a unit test). */
+export const META_CAPI_BODY_FIELD = 'meta_capi';
+
+export type MetaCapiInput = {
+  /** GTM is on the page: production host, not a team browser, analytics or marketing consent. */
+  gtmLoaded: boolean;
+  /** Raw consent record from localStorage. */
+  consentRaw: string | null;
+  /** document.cookie */
+  cookie: string;
+  /** location.href */
+  href: string;
+  eventId: string;
+  nowMs?: number;
+};
+
+function readCookie(cookie: string, name: string): string | undefined {
+  for (const part of cookie.split(';')) {
+    const [k, ...v] = part.trim().split('=');
+    if (k === name) {
+      try {
+        return decodeURIComponent(v.join('='));
+      } catch {
+        return undefined;
+      }
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Returns `{ meta_capi: {...} }` to spread into a form POST body, or `{}`.
+ * Only with GTM on the page AND an explicit, current marketing consent: otherwise the server never
+ * sends this visitor's lead to Meta. Carries no personal data itself: the event id, the page URL
+ * without query string, and Meta's own `_fbp` / `_fbc` browser ids.
+ */
+export function buildMetaCapiFields(input: MetaCapiInput): Record<string, unknown> {
+  if (!input.gtmLoaded || !input.eventId) return {};
+  const consent = parseStoredConsent(input.consentRaw);
+  if (!consent.hasDecided || !consent.categories.marketing) return {};
+
+  let url: URL;
+  try {
+    url = new URL(input.href);
+  } catch {
+    return {};
+  }
+  const ctx: Record<string, string> = {
+    event_id: input.eventId,
+    source_url: `${url.origin}${url.pathname}`,
+  };
+  const fbp = readCookie(input.cookie, '_fbp');
+  if (fbp) ctx.fbp = fbp;
+  const fbc = readCookie(input.cookie, '_fbc');
+  const fbclid = url.searchParams.get('fbclid');
+  if (fbc) ctx.fbc = fbc;
+  else if (fbclid) ctx.fbc = `fb.1.${input.nowMs ?? Date.now()}.${fbclid}`;
+  return { [META_CAPI_BODY_FIELD]: ctx };
+}
+
+/** Browser wrapper used by the forms. Safe on the server and in private mode (returns {}). */
+export function metaCapiFields(eventId: string): Record<string, unknown> {
+  if (typeof window === 'undefined') return {};
+  try {
+    return buildMetaCapiFields({
+      gtmLoaded: (window as unknown as LeadWindow).__arillaGtmLoaded === true,
+      consentRaw: window.localStorage.getItem(CONSENT_STORAGE_KEY),
+      cookie: document.cookie,
+      href: window.location.href,
+      eventId,
+    });
+  } catch {
+    return {};
+  }
 }
 
 // --- form funnel (start / step / abandon) -----------------------------------------------------

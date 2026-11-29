@@ -8,6 +8,7 @@ import { mailTemplates } from '@/lib/mail-templates';
 import { clientIp, rateLimit, TOO_MANY_REQUESTS } from '@/lib/rate-limit';
 import { WINDOW_10M, WINDOW_1H, dropLinkSpam, guardedBody, tooManyResponse } from '@/lib/form-guard';
 import { looksLikeLinkSpam } from '@/lib/spam-guard';
+import { queueMetaLead } from '@/lib/analytics/meta-capi-server';
 
 const CONFLICT_ERROR = 'Seçtiğiniz saat artık uygun değil. Lütfen farklı bir saat seçiniz.';
 
@@ -138,6 +139,7 @@ export async function POST(req: NextRequest) {
       },
     });
     // The appointment is already saved; mail can never undo or lose it.
+    queueMetaLead(req, guarded.body, 'appointment', { email: data.email, phone: data.phone, fullName: data.name });
     notifyTeam(mailTemplates.appointmentTeam(data), saved.id);
     if (data.email) queueMail(data.email, mailTemplates.appointmentVisitor(data), saved.id);
     return NextResponse.json({ ok: true, saved: true });
