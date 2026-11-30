@@ -68,7 +68,11 @@ export function ConsentedScripts() {
       if (!method) return;
       pushContactClick(window as unknown as Parameters<typeof pushContactClick>[0], {
         contact_method: method,
-        placement: target.closest('footer') ? 'footer' : 'page',
+        placement: target.closest('[data-campaign-banner]')
+          ? 'campaign_banner'
+          : target.closest('footer')
+            ? 'footer'
+            : 'page',
       });
     };
     document.addEventListener('click', onClick);

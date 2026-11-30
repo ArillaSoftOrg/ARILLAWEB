@@ -784,31 +784,303 @@ body {
     filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.2));
   }
 }
-/* Announcement bar marquee animation */
-.announcement-marquee-track {
-  animation: announcement-scroll linear infinite;
+/* ── Campaign banner V2 ──────────────────────────────────────────────────────
+   Every rule is scoped to .cb-* so the banner cannot restyle the navbar, hero or
+   theme, and nothing outside can leak in (all values come from --cb-* vars set on
+   the shell). The banner sits ABOVE the navbar (top: 0); the navbar and <main>
+   are offset by --bar-h, which the banner sets while it renders. Responsive
+   rules use a container query so the admin preview frame behaves like a phone. */
+.cb-shell {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--cb-h);
+  container: cb / inline-size;
 }
 
-/* Pause on hover — desktop only */
+.cb-shell--inline {
+  position: relative;
+  z-index: auto;
+}
+
+.cb-root {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  contain: layout paint;
+  background: var(--cb-bg);
+  color: var(--cb-fg);
+  font-family: var(--font-body, system-ui), system-ui, sans-serif;
+  font-size: var(--cb-fs-m);
+  font-weight: var(--cb-fw);
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  text-align: left;
+}
+
+@container cb (min-width: 768px) {
+  .cb-root {
+    font-size: var(--cb-fs-d);
+  }
+}
+
+.cb-main {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cb-main--link {
+  cursor: pointer;
+}
+
+.cb-main--link:hover .cb-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.cb-main--link:focus-visible {
+  outline: 2px solid var(--cb-fg);
+  outline-offset: -3px;
+}
+
+.cb-static {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cb-static .cb-text,
+.cb-static .cb-desc {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-marquee {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 20px, #000 calc(100% - 20px), transparent 100%);
+}
+
+.cb-track {
+  display: flex;
+  flex: none;
+  width: max-content;
+  will-change: transform;
+  animation-name: cb-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.cb-track[data-ready='true'] {
+  animation-play-state: running;
+}
+
+.cb-track[data-dir='ltr'] {
+  animation-direction: reverse;
+}
+
 @media (hover: hover) {
-  .announcement-marquee-track:hover {
+  .cb-marquee[data-pause-hover='true']:hover .cb-track[data-ready='true'] {
     animation-play-state: paused;
   }
 }
 
-@keyframes announcement-scroll {
+/* Keyboard users focusing the banner link get the same pause. */
+.cb-main:focus-visible .cb-track[data-ready='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes cb-scroll {
   from {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(var(--cb-shift, -50%), 0, 0);
   }
 }
 
-/* Respect prefers-reduced-motion */
+.cb-seg {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: var(--cb-gap);
+  white-space: nowrap;
+}
+
+.cb-desc {
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.cb-countdown {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.cb-actions {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 6px 0 8px;
+  max-width: 62%;
+}
+
+.cb-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  height: min(32px, calc(var(--cb-h) - 8px));
+  padding: 0 14px;
+  border: 1px solid var(--cb-cta-border);
+  border-radius: var(--cb-cta-radius);
+  background: var(--cb-cta-bg);
+  color: var(--cb-cta-fg);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 0.15s ease, filter 0.15s ease, transform 0.15s ease;
+}
+
+.cb-cta-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cb-cta-arrow {
+  display: inline-flex;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.cb-cta:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.cb-cta:hover .cb-cta-arrow {
+  transform: translateX(2px);
+}
+
+.cb-cta:active {
+  transform: translateY(1px);
+}
+
+.cb-cta:focus-visible {
+  outline: 2px solid var(--cb-fg);
+  outline-offset: 2px;
+}
+
+.cb-close {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cb-close);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+/* 40px wide hit area (extends right, never over the CTA on the left). */
+.cb-close::before {
+  content: '';
+  position: absolute;
+  inset: -6px -8px -6px 0;
+}
+
+.cb-close:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--cb-close) 16%, transparent);
+}
+
+.cb-close:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--cb-close);
+  outline-offset: 0;
+}
+
+.cb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Narrow phones: tighter CTA, arrow hidden, text area keeps at least ~38% of the width. */
+@container cb (max-width: 480px) {
+  .cb-cta {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .cb-actions {
+    padding-left: 4px;
+  }
+}
+
+@container cb (max-width: 360px) {
+  .cb-cta-arrow {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .announcement-marquee-track {
+  .cb-track {
     animation: none;
+  }
+  .cb-cta,
+  .cb-cta-arrow,
+  .cb-close {
+    transition: none;
   }
 }
 

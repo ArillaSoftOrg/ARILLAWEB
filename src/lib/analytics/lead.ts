@@ -18,6 +18,8 @@
 import { CONSENT_STORAGE_KEY } from '../cookie-config';
 import { parseStoredConsent } from '../cookie-consent-storage';
 
+import { readAttribution, resetCampaignKeys, type CampaignWindow } from './campaign';
+
 export type LeadFormId = 'contact' | 'quote' | 'teklif_al' | 'appointment' | 'design_inquiry';
 
 export type LeadWindow = {
@@ -80,12 +82,16 @@ export function pushLead(win: LeadWindow, input: LeadEventInput): boolean {
   if (seen.length > MAX_REMEMBERED_IDS) seen.shift();
 
   win.dataLayer = win.dataLayer || [];
+  // Conversion credited to a campaign banner the visitor clicked in this tab (see campaign.ts).
+  const campaign = readAttribution(win as CampaignWindow);
   win.dataLayer.push({
     event: LEAD_EVENT,
     form_id: input.form_id,
     event_id: input.event_id,
     ...(input.solution ? { solution: input.solution } : {}),
+    ...(campaign ?? {}),
   });
+  if (campaign) resetCampaignKeys(win.dataLayer);
   return true;
 }
 
@@ -218,7 +224,7 @@ export function trackFunnel(name: FunnelEventName, input: FunnelEventInput): boo
 // --- contact clicks (WhatsApp / phone / e-mail) -----------------------------------------------
 
 export type ContactMethod = 'whatsapp' | 'phone' | 'email';
-export type ContactPlacement = 'footer' | 'page';
+export type ContactPlacement = 'footer' | 'page' | 'campaign_banner';
 
 export const CONTACT_CLICK_EVENT = 'contact_click';
 
@@ -244,11 +250,16 @@ export function pushContactClick(
 ): boolean {
   if (!win.__arillaGtmLoaded) return false;
   win.dataLayer = win.dataLayer || [];
+  // A WhatsApp/phone click is contact INTENT, not a held conversation; it only carries the campaign
+  // for attribution. The banner's own CTA event is campaign_banner_cta_click (a different metric).
+  const campaign = readAttribution(win as CampaignWindow);
   win.dataLayer.push({
     event: CONTACT_CLICK_EVENT,
     contact_method: input.contact_method,
     placement: input.placement,
     event_id: createEventId(),
+    ...(campaign ?? {}),
   });
+  if (campaign) resetCampaignKeys(win.dataLayer);
   return true;
 }

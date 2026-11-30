@@ -64,7 +64,9 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
   const publicHeaderClassName = '';
   const publicHeaderStyle = {
     position: 'fixed' as const,
-    top: 0,
+    // Sits directly under the campaign banner (which is at top: 0 and sets --bar-h). Content is
+    // offset by the same amount, so the hero stays behind the transparent navbar as without a banner.
+    top: 'var(--bar-h, 0px)',
     left: 0,
     right: 0,
     zIndex: 50,
@@ -191,7 +193,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
               borderRadius: '16px',
               boxShadow: '0 12px 40px rgba(0,0,0,0.4)',
               padding: '12px',
-              maxHeight: 'calc(100dvh - 72px)',
+              maxHeight: 'calc(100dvh - 72px - var(--bar-h, 0px))',
               overflowY: 'auto',
             }}
           >
@@ -340,7 +342,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
             borderRadius: '16px',
             boxShadow: '0 20px 50px rgba(15,23,42,0.14)',
             padding: '12px',
-            maxHeight: 'calc(100dvh - 72px)',
+            maxHeight: 'calc(100dvh - 72px - var(--bar-h, 0px))',
             overflowY: 'auto',
           }}
           className="lg:hidden top-14 text-slate-900"

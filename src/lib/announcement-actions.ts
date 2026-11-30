@@ -4,31 +4,19 @@ import { assertAdmin } from '@/lib/admin-guard';
 import { prisma } from './prisma';
 import { revalidatePath, unstable_cache, unstable_noStore as noStore, updateTag } from 'next/cache';
 import { z } from 'zod';
+import {
+  DEFAULT_FORM_VALUES,
+  LEGACY_SPEED_SECONDS,
+  LIMITS,
+  normalizeConfig,
+  validateCampaign,
+  type AnnouncementConfig,
+  type CampaignFormValues,
+} from './campaign-banner/model';
 
 // ── Types ──────────────────────────────────────────────────────────────────
-
-export type AnnouncementConfig = {
-  id: string;
-  name: string;
-  priority: number;
-  enabled: boolean;
-  text: string;
-  description: string | null;
-  backgroundColor: string;
-  textColor: string;
-  dismissible: boolean;
-  countdownEnabled: boolean;
-  countdownMode: 'fixed' | 'daily';
-  startsAt: string | null;
-  expiresAt: string | null;
-  dailyResetHour: number;
-  dailyResetMinute: number;
-  scrollEnabled: boolean;
-  scrollSpeed: 'slow' | 'normal' | 'fast';
-  targetMode: string;
-  targetRoutes: string[];
-  updatedAt: string;
-};
+// Banner types live in ./campaign-banner/model (a 'use server' module must not re-export them:
+// Next treats every re-export here as a server action).
 
 export type CampaignBarSummary = {
   id: string;
@@ -40,91 +28,104 @@ export type CampaignBarSummary = {
   updatedAt: string;
 };
 
+export type ActiveCampaignBars = { configs: AnnouncementConfig[]; snapshotAt: number };
+
 export type ActionResult =
   | { success: true }
   | { success: false; errors?: Record<string, string[]>; formErrors?: string[]; message?: string };
 
-// ── Zod Validation Schema ──────────────────────────────────────────────────
+// ── Validation ─────────────────────────────────────────────────────────────
+// Zod checks shape and ranges; cross-field rules (contrast, height vs font size, safe links,
+// dates, targeting) live in validateCampaign, which the admin form also runs before saving.
+
+const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Geçerli hex rengi girin');
+const int = (min: number, max: number) => z.number().int().min(min).max(max);
 
 const announcementBaseSchema = z.object({
-  name: z.string().min(1, 'Kampanya adı gereklidir').max(100),
-  priority: z.number().int().min(0).max(9999),
+  name: z.string().trim().min(1, 'Kampanya adı gereklidir').max(100),
+  priority: int(0, 9999),
   enabled: z.boolean(),
-  text: z.string().min(1, 'Duyuru metni gereklidir'),
-  description: z.string().nullable().optional(),
-  backgroundColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Geçerli hex rengi girin'),
-  textColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Geçerli hex rengi girin'),
+  text: z.string().min(1, 'Duyuru metni gereklidir').max(LIMITS.textMax),
+  description: z.string().max(LIMITS.descriptionMax).nullable().optional(),
+  backgroundColor: hexColor,
+  textColor: hexColor,
   dismissible: z.boolean(),
   countdownEnabled: z.boolean(),
   countdownMode: z.enum(['fixed', 'daily']),
   startsAt: z.string().datetime({ offset: true }).nullable().optional(),
   expiresAt: z.string().datetime({ offset: true }).nullable().optional(),
-  dailyResetHour: z.number().int().min(0).max(23),
-  dailyResetMinute: z.number().int().min(0).max(59),
+  dailyResetHour: int(0, 23),
+  dailyResetMinute: int(0, 59),
   scrollEnabled: z.boolean(),
-  scrollSpeed: z.enum(['slow', 'normal', 'fast']),
   targetMode: z.enum(['all', 'sectoral', 'selected', 'exclude']),
-  targetRoutes: z.array(z.string()),
+  targetRoutes: z.array(z.string().trim().min(1).max(200)).max(100),
+  // V2
+  scrollDurationSec: z.number().min(LIMITS.scrollDurationSec.min).max(LIMITS.scrollDurationSec.max),
+  scrollDirection: z.enum(['rtl', 'ltr']),
+  scrollGapPx: int(LIMITS.scrollGapPx.min, LIMITS.scrollGapPx.max),
+  scrollPauseOnHover: z.boolean(),
+  backgroundType: z.enum(['solid', 'gradient']),
+  gradientFrom: hexColor,
+  gradientTo: hexColor,
+  gradientAngle: int(LIMITS.gradientAngle.min, LIMITS.gradientAngle.max),
+  bannerHeight: int(LIMITS.bannerHeight.min, LIMITS.bannerHeight.max),
+  fontSizeDesktop: int(LIMITS.fontSizeDesktop.min, LIMITS.fontSizeDesktop.max),
+  fontSizeMobile: int(LIMITS.fontSizeMobile.min, LIMITS.fontSizeMobile.max),
+  fontWeight: z.number().int().refine((w) => (LIMITS.fontWeights as readonly number[]).includes(w), 'Geçersiz yazı kalınlığı'),
+  closeButtonColor: hexColor.nullable(),
+  bannerClickable: z.boolean(),
+  ctaEnabled: z.boolean(),
+  ctaText: z.string().max(LIMITS.ctaTextMax),
+  ctaLinkType: z.enum(['internal', 'external', 'whatsapp', 'phone', 'form']),
+  ctaLinkValue: z.string().trim().max(2000),
+  ctaWhatsappMessage: z.string().max(500).nullable(),
+  ctaNewTab: z.boolean(),
+  ctaBgColor: hexColor,
+  ctaTextColor: hexColor,
+  ctaBorderColor: hexColor,
+  ctaRadius: int(LIMITS.ctaRadius.min, LIMITS.ctaRadius.max),
+  ctaShowArrow: z.boolean(),
 });
 
-const announcementSaveSchema = announcementBaseSchema.superRefine((data, ctx) => {
-  if (data.startsAt && data.expiresAt) {
-    if (new Date(data.expiresAt) <= new Date(data.startsAt)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Bitiş tarihi başlangıç tarihinden sonra olmalıdır',
-        path: ['expiresAt'],
-      });
-    }
+type ParsedCampaign = z.infer<typeof announcementBaseSchema>;
+
+/** Accepts V1 payloads (no V2 keys, legacy scrollSpeed) by filling the V2 defaults first. */
+function withDefaults(data: unknown): unknown {
+  if (typeof data !== 'object' || data === null) return data;
+  const raw = data as Record<string, unknown>;
+  const merged: Record<string, unknown> = { ...DEFAULT_FORM_VALUES, ...raw };
+  if (raw.scrollDurationSec === undefined && typeof raw.scrollSpeed === 'string') {
+    merged.scrollDurationSec = LEGACY_SPEED_SECONDS[raw.scrollSpeed] ?? 18;
   }
-
-  if (data.countdownEnabled && data.countdownMode === 'fixed' && !data.expiresAt) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: 'Sabit bitiş modu için bitiş tarihi zorunludur',
-      path: ['expiresAt'],
-    });
-  }
-
-  if (
-    (data.targetMode === 'selected' || data.targetMode === 'exclude') &&
-    data.targetRoutes.length === 0
-  ) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      message: 'Bu hedefleme modu için en az bir rota gereklidir',
-      path: ['targetRoutes'],
-    });
-  }
-});
-
-// ── Private mapper ─────────────────────────────────────────────────────────
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function rowToConfig(row: any): AnnouncementConfig {
-  return {
-    id: row.id,
-    name: row.name,
-    priority: row.priority,
-    enabled: row.enabled,
-    text: row.text,
-    description: row.description,
-    backgroundColor: row.backgroundColor,
-    textColor: row.textColor,
-    dismissible: row.dismissible,
-    countdownEnabled: row.countdownEnabled,
-    countdownMode: row.countdownMode as 'fixed' | 'daily',
-    startsAt: row.startsAt?.toISOString() ?? null,
-    expiresAt: row.expiresAt?.toISOString() ?? null,
-    dailyResetHour: row.dailyResetHour,
-    dailyResetMinute: row.dailyResetMinute,
-    scrollEnabled: row.scrollEnabled,
-    scrollSpeed: row.scrollSpeed as 'slow' | 'normal' | 'fast',
-    targetMode: row.targetMode,
-    targetRoutes: row.targetRoutes,
-    updatedAt: row.updatedAt.toISOString(),
-  };
+  delete merged.scrollSpeed;
+  return merged;
 }
+
+function parseCampaign(data: unknown): { ok: true; value: ParsedCampaign } | { ok: false; result: ActionResult } {
+  const parsed = announcementBaseSchema.safeParse(withDefaults(data));
+  if (!parsed.success) {
+    const flat = parsed.error.flatten();
+    return {
+      ok: false,
+      result: { success: false, errors: flat.fieldErrors as Record<string, string[]>, formErrors: flat.formErrors },
+    };
+  }
+  const values: CampaignFormValues = {
+    ...parsed.data,
+    description: parsed.data.description ?? null,
+    startsAt: parsed.data.startsAt ?? null,
+    expiresAt: parsed.data.expiresAt ?? null,
+  };
+  const { errors } = validateCampaign(values);
+  if (errors.length) {
+    const fieldErrors: Record<string, string[]> = {};
+    for (const e of errors) (fieldErrors[e.field] ||= []).push(e.message);
+    return { ok: false, result: { success: false, errors: fieldErrors } };
+  }
+  return { ok: true, value: parsed.data };
+}
+
+// ── Private mappers ────────────────────────────────────────────────────────
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function rowToSummary(row: any): CampaignBarSummary {
@@ -160,50 +161,48 @@ export async function getCampaignBarById(id: string): Promise<AnnouncementConfig
   await assertAdmin();
   noStore();
   const row = await prisma.announcementBar.findUnique({ where: { id } });
-  if (!row) return null;
-  return rowToConfig(row);
+  return row ? normalizeConfig(row) : null;
 }
 
-// Public layout reads this on every request: cached (tag "announcements"),
-// refreshed by the admin write actions (revalidateAll). Start/expiry dates are
-// applied client-side in AnnouncementBar, so a cached list stays correct.
+// Public layout reads this on every request: cached (tag "announcements"), refreshed by the
+// admin write actions (revalidateAll). Start/expiry dates are applied client-side in
+// AnnouncementBar, so a cached list stays correct.
 const readActiveCampaignBars = unstable_cache(
-  async (): Promise<AnnouncementConfig[]> => {
+  async (): Promise<ActiveCampaignBars> => {
     const rows = await prisma.announcementBar.findMany({
       where: { enabled: true },
       orderBy: [{ priority: 'desc' }, { updatedAt: 'desc' }],
     });
-    return rows.map(rowToConfig);
+    // snapshotAt travels with the cached list, so the server render and the hydration render
+    // evaluate start/end times at the same instant (no hydration mismatch).
+    return { configs: rows.map(normalizeConfig), snapshotAt: Date.now() };
   },
-  ['active-campaign-bars'],
+  ['active-campaign-bars-v2'],
   { tags: ['announcements'], revalidate: 300 },
 );
 
-export async function getActiveCampaignBars(): Promise<AnnouncementConfig[]> {
-  return readActiveCampaignBars();
+export async function getActiveCampaignBars(): Promise<ActiveCampaignBars> {
+  try {
+    return await readActiveCampaignBars();
+  } catch (error) {
+    // A database problem must never take the public site down: render without a banner.
+    console.error('[announcements] active campaign read failed', error);
+    return { configs: [], snapshotAt: 0 };
+  }
 }
 
 // ── Write ──────────────────────────────────────────────────────────────────
 
-function buildDbData(parsed: z.infer<typeof announcementBaseSchema>) {
-  const { startsAt, expiresAt, ...rest } = parsed;
+function buildDbData(p: ParsedCampaign) {
+  const { startsAt, expiresAt, description, ...rest } = p;
   return {
-    name: rest.name,
-    priority: rest.priority,
-    enabled: rest.enabled,
-    text: rest.text,
-    description: rest.description ?? null,
-    backgroundColor: rest.backgroundColor,
-    textColor: rest.textColor,
-    dismissible: rest.dismissible,
-    countdownEnabled: rest.countdownEnabled,
-    countdownMode: rest.countdownMode,
-    dailyResetHour: rest.dailyResetHour,
-    dailyResetMinute: rest.dailyResetMinute,
-    scrollEnabled: rest.scrollEnabled,
-    scrollSpeed: rest.scrollSpeed,
-    targetMode: rest.targetMode,
-    targetRoutes: rest.targetRoutes,
+    ...rest,
+    description: description?.trim() ? description : null,
+    ctaWhatsappMessage: rest.ctaWhatsappMessage?.trim() ? rest.ctaWhatsappMessage : null,
+    // Legacy column kept in sync (closest preset) for any older reader.
+    scrollSpeed: rest.scrollDurationSec >= 24 ? 'slow' : rest.scrollDurationSec <= 14 ? 'fast' : 'normal',
+    // The solid colour mirrors the first gradient stop, so an older build still shows a sensible colour.
+    backgroundColor: rest.backgroundType === 'gradient' ? rest.gradientFrom : rest.backgroundColor,
     startsAt: startsAt ? new Date(startsAt) : null,
     expiresAt: expiresAt ? new Date(expiresAt) : null,
   };
@@ -212,16 +211,9 @@ function buildDbData(parsed: z.infer<typeof announcementBaseSchema>) {
 export async function createCampaignBar(data: unknown): Promise<ActionResult> {
   await assertAdmin();
   try {
-    const parsed = announcementSaveSchema.safeParse(data);
-    if (!parsed.success) {
-      const flat = parsed.error.flatten();
-      return {
-        success: false,
-        errors: flat.fieldErrors as Record<string, string[]>,
-        formErrors: flat.formErrors,
-      };
-    }
-    await prisma.announcementBar.create({ data: buildDbData(parsed.data) });
+    const parsed = parseCampaign(data);
+    if (!parsed.ok) return parsed.result;
+    await prisma.announcementBar.create({ data: { ...buildDbData(parsed.value), version: 1 } });
     revalidateAll();
     return { success: true };
   } catch (error) {
@@ -233,16 +225,13 @@ export async function createCampaignBar(data: unknown): Promise<ActionResult> {
 export async function updateCampaignBar(id: string, data: unknown): Promise<ActionResult> {
   await assertAdmin();
   try {
-    const parsed = announcementSaveSchema.safeParse(data);
-    if (!parsed.success) {
-      const flat = parsed.error.flatten();
-      return {
-        success: false,
-        errors: flat.fieldErrors as Record<string, string[]>,
-        formErrors: flat.formErrors,
-      };
-    }
-    await prisma.announcementBar.update({ where: { id }, data: buildDbData(parsed.data) });
+    const parsed = parseCampaign(data);
+    if (!parsed.ok) return parsed.result;
+    // Every content save is a new campaign_version in analytics.
+    await prisma.announcementBar.update({
+      where: { id },
+      data: { ...buildDbData(parsed.value), version: { increment: 1 } },
+    });
     revalidateAll();
     return { success: true };
   } catch (error) {

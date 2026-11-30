@@ -1,350 +1,206 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { X } from 'lucide-react';
-import type { AnnouncementConfig } from '@/lib/announcement-actions';
 import { useCookieConsentContext } from '@/components/cookie/CookieConsentProvider';
+import CampaignBannerView, { type BannerLinkKind } from '@/components/campaign-banner/CampaignBannerView';
+import {
+  COUNTDOWN_PLACEHOLDER,
+  computeCountdown,
+  dismissKey,
+  selectBestConfig,
+  type AnnouncementConfig,
+} from '@/lib/campaign-banner/model';
+import {
+  trackCampaignClick,
+  trackCampaignDismiss,
+  trackCampaignImpression,
+  type CampaignEventPayload,
+} from '@/lib/analytics/campaign';
 
-// ── Type ───────────────────────────────────────────────────────────────────
-
-interface AnnouncementBarProps {
+type AnnouncementBarProps = {
   configs: AnnouncementConfig[];
-}
-
-// ── Constants ──────────────────────────────────────────────────────────────
-
-const SCROLL_DURATION: Record<'slow' | 'normal' | 'fast', string> = {
-  slow: '30s',
-  normal: '18s',
-  fast: '10s',
+  /**
+   * Server time the config list was read (part of the cached data). The first render, on the
+   * server AND during hydration, evaluates schedules at this instant so both produce identical
+   * HTML; after mount the real client clock takes over.
+   */
+  snapshotAt: number;
 };
 
-// ── Component ──────────────────────────────────────────────────────────────
+const IMPRESSION_VISIBLE_MS = 1000;
+const PLACEMENT = 'top_bar';
 
-export default function AnnouncementBar({ configs }: AnnouncementBarProps) {
-  const pathname = usePathname();
+/** Per-tab page-view counter, so revisiting the same path later counts as a new page view. */
+function pageViewKey(pathname: string): string {
+  const w = window as unknown as { __arillaCampaignPv?: { path: string; seq: number } };
+  const pv = w.__arillaCampaignPv;
+  if (!pv || pv.path !== pathname) w.__arillaCampaignPv = { path: pathname, seq: (pv?.seq ?? 0) + 1 };
+  return `${pathname}#${w.__arillaCampaignPv!.seq}`;
+}
+
+export default function AnnouncementBar({ configs, snapshotAt }: AnnouncementBarProps) {
+  const pathname = usePathname() ?? '/';
+  const locale = pathname.split('/')[1] === 'en' ? 'en' : 'tr';
   const { isMounted, consentRecord } = useCookieConsentContext();
-  const barRef = useRef<HTMLDivElement>(null);
+  const functionalAllowed = consentRecord.categories.functional;
+  const analyticsAllowed = consentRecord.categories.analytics || consentRecord.categories.marketing;
 
-  const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-  const [countdown, setCountdown] = useState<string | null>(null);
+  /** null until mounted: SSR + hydration use snapshotAt (deterministic). */
+  const [clientNow, setClientNow] = useState<number | null>(null);
+  const [dismissed, setDismissed] = useState<Set<string>>(() => new Set());
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [shownAt, setShownAt] = useState<number | undefined>(undefined);
+  const rootRef = useRef<HTMLDivElement>(null);
 
-  // Derived on each render — pure, no state needed
-  const config = selectBestConfig(configs, pathname, dismissed);
+  const now = clientNow ?? snapshotAt;
+  const config = selectBestConfig(configs, pathname, now);
+  const isDismissed = config ? dismissed.has(dismissKey(config)) : false;
+  const countdownState = config ? computeCountdown(config, now) : { display: null, hide: false };
+  const visible = Boolean(config) && !isDismissed && !countdownState.hide;
+  const countdown = config?.countdownEnabled
+    ? clientNow === null
+      ? COUNTDOWN_PLACEHOLDER
+      : countdownState.display
+    : null;
 
-  // ── Effect 0: Clear --bar-h when no config matches ─────────────────────────
-
+  // ── Mount: real clock, reduced motion ──────────────────────────────────────
   useEffect(() => {
-    if (!config) {
-      document.documentElement.style.setProperty('--bar-h', '0px');
-    }
-  }, [config]);
+    setClientNow(Date.now());
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
 
-  // ── Effect 1: Mount guard ──────────────────────────────────────────────────
-
+  // ── Clock: every second with a countdown, otherwise every 30 s for start/end times ─
+  const needsSecondTick = Boolean(config?.countdownEnabled);
   useEffect(() => {
-    if (!isMounted) return;
+    if (clientNow === null) return;
+    const id = window.setInterval(() => setClientNow(Date.now()), needsSecondTick ? 1000 : 30_000);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clientNow === null, needsSecondTick]);
 
-    setMounted(true);
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setReducedMotion(prefersReduced);
-
-    if (config?.dismissible && consentRecord.categories.functional) {
-      const key = `announcement-dismissed-${config.text.slice(0, 20)}`;
-      const wasDismissed = !!sessionStorage.getItem(key);
-      setDismissed(wasDismissed);
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isMounted, consentRecord.categories.functional]);
-
-  // ── Effect 2: Visibility + CSS variable ────────────────────────────────────
-
+  // ── Dismissals remembered for the tab (only with functional consent, as in V1) ─
   useEffect(() => {
-    if (!mounted) return;
-
-    const shouldShow = config ? computeVisibility(config, pathname, dismissed) : false;
-    setVisible(shouldShow);
-
-    if (shouldShow && barRef.current) {
-      const height = barRef.current.getBoundingClientRect().height;
-      document.documentElement.style.setProperty('--bar-h', `${height}px`);
-    } else {
-      document.documentElement.style.setProperty('--bar-h', '0px');
+    if (!isMounted || !functionalAllowed) return;
+    try {
+      const keys = configs.map(dismissKey).filter((k) => sessionStorage.getItem(k));
+      if (keys.length) setDismissed((prev) => new Set([...prev, ...keys]));
+    } catch {
+      /* storage blocked */
     }
-  }, [mounted, pathname, dismissed, config]);
+  }, [isMounted, functionalAllowed, configs]);
 
-  // ── Effect 3: Countdown ticker ─────────────────────────────────────────────
-
+  // ── When the banner became visible (used to ignore accidental early clicks) ─
+  const visibleId = visible && config ? `${config.id}:${config.version}` : null;
   useEffect(() => {
-    if (!visible || !config?.countdownEnabled) {
-      setCountdown(null);
-      return;
-    }
+    setShownAt(visibleId ? Date.now() : undefined);
+  }, [visibleId]);
 
-    const tick = () => {
-      const { display, hide } = computeCountdown(config, Date.now());
-      if (hide) {
-        setVisible(false);
-        document.documentElement.style.setProperty('--bar-h', '0px');
-        setCountdown(null);
-      } else {
-        setCountdown(display);
+  const payload = useCallback(
+    (cfg: AnnouncementConfig, cta_type?: string): CampaignEventPayload => ({
+      campaign_id: cfg.id,
+      campaign_name: cfg.name,
+      campaign_version: cfg.version,
+      ...(cta_type ? { cta_type } : {}),
+      page_path: window.location.pathname,
+      placement: PLACEMENT,
+    }),
+    [],
+  );
+
+  // ── Impression: ≥50% on screen for 1 s while the tab is visible, once per page view ─
+  useEffect(() => {
+    if (!visibleId || !config || !rootRef.current || !isMounted || !analyticsAllowed) return;
+    // Observe the fixed banner itself (the wrapper div has no box of its own).
+    const el = rootRef.current.querySelector('[data-campaign-banner]');
+    if (!el) return;
+    const pvKey = pageViewKey(pathname);
+    let timer: number | undefined;
+    let inView = false;
+
+    const arm = () => {
+      window.clearTimeout(timer);
+      if (inView && document.visibilityState === 'visible') {
+        timer = window.setTimeout(() => {
+          try {
+            trackCampaignImpression(payload(config, config.ctaEnabled ? config.ctaLinkType : undefined), pvKey);
+          } catch {
+            /* never break the banner */
+          }
+        }, IMPRESSION_VISIBLE_MS);
       }
     };
+    const onVisibility = () => arm();
 
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [
-    visible,
-    config?.countdownEnabled,
-    config?.countdownMode,
-    config?.startsAt,
-    config?.expiresAt,
-    config?.dailyResetHour,
-    config?.dailyResetMinute,
-  ]);
-
-  // ── Effect 4: ResizeObserver ───────────────────────────────────────────────
-
-  useEffect(() => {
-    if (!visible || !barRef.current || typeof ResizeObserver === 'undefined') return;
-
-    const ro = new ResizeObserver(() => {
-      const height = barRef.current?.getBoundingClientRect().height ?? 0;
-      document.documentElement.style.setProperty('--bar-h', `${height}px`);
-    });
-
-    ro.observe(barRef.current);
-    return () => ro.disconnect();
-  }, [visible]);
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5);
+          arm();
+        },
+        { threshold: [0, 0.5, 1] },
+      );
+      io.observe(el);
+    } else {
+      inView = true;
+      arm();
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.clearTimeout(timer);
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+    // config identity changes every second (countdown re-render); visibleId covers id+version.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visibleId, pathname, isMounted, analyticsAllowed, payload]);
 
   // ── Handlers ───────────────────────────────────────────────────────────────
-
   const handleDismiss = () => {
     if (!config) return;
-    if (consentRecord.categories.functional) {
-      const key = `announcement-dismissed-${config.text.slice(0, 20)}`;
-      sessionStorage.setItem(key, '1');
+    const key = dismissKey(config);
+    if (functionalAllowed) {
+      try {
+        sessionStorage.setItem(key, '1');
+      } catch {
+        /* storage blocked */
+      }
     }
-    setDismissed(true);
-    setVisible(false);
-    document.documentElement.style.setProperty('--bar-h', '0px');
+    try {
+      trackCampaignDismiss(payload(config));
+    } catch {
+      /* ignore */
+    }
+    setDismissed((prev) => new Set(prev).add(key));
   };
 
-  // ── Render ─────────────────────────────────────────────────────────────────
+  const handleLinkClick = (kind: BannerLinkKind) => {
+    if (!config) return;
+    trackCampaignClick(kind, payload(config, config.ctaLinkType));
+  };
 
-  if (!mounted || !visible || !config) return null;
+  if (!visible || !config) return null;
 
-  const useMarquee = config.scrollEnabled && !reducedMotion;
-
-  if (useMarquee) {
-    // Compose the full scrolling string: text — description — ⏱ countdown
-    const scrollParts = [
-      config.text,
-      config.description || null,
-      countdown ? `⏱ ${countdown}` : null,
-    ].filter(Boolean).join(' — ');
-
-    return (
-      <div
-        ref={barRef}
-        role="banner"
-        aria-live="polite"
-        className="top-14 lg:top-[84px] z-40 left-0 right-0 w-full overflow-hidden"
-        style={{
-          position: 'fixed',
-          backgroundColor: config.backgroundColor,
-          color: config.textColor,
-        }}
-      >
-        {/* Scrolling text track */}
-        <div
-          className="flex py-2.5 announcement-marquee-track"
-          style={{ animationDuration: SCROLL_DURATION[config.scrollSpeed] }}
-        >
-          <span className="text-sm md:text-base font-semibold tracking-wide whitespace-nowrap px-12">
-            {scrollParts}
-          </span>
-          <span className="text-sm md:text-base font-semibold tracking-wide whitespace-nowrap px-12" aria-hidden>
-            {scrollParts}
-          </span>
-        </div>
-
-        {/* Dismiss button overlay — outside scroll track */}
-        {config.dismissible && (
-          <div
-            className="absolute right-0 top-0 h-full flex items-center pr-4 lg:pr-6 z-10"
-            style={{
-              background: `linear-gradient(to right, transparent, ${config.backgroundColor} 25%)`,
-            }}
-          >
-            <button
-              onClick={handleDismiss}
-              aria-label="Duyuruyu kapat"
-              className="p-1 rounded hover:opacity-70 flex-shrink-0"
-            >
-              <X size={14} />
-            </button>
-          </div>
-        )}
-      </div>
-    );
-  }
-
-  // Static layout
   return (
-    <div
-      ref={barRef}
-      role="banner"
-      aria-live="polite"
-      className="top-14 lg:top-[84px] z-40 left-0 right-0 w-full"
-      style={{
-        position: 'fixed',
-        backgroundColor: config.backgroundColor,
-        color: config.textColor,
-      }}
-    >
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-10 xl:px-14 py-2.5 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-3">
-        <div className="flex items-center gap-2 text-center">
-          <span className="text-sm md:text-base font-semibold tracking-wide">{config.text}</span>
-          {config.description && (
-            <span className="text-xs opacity-80">{config.description}</span>
-          )}
-        </div>
-        {countdown && (
-          <span
-            className="text-xs font-mono font-bold px-2 py-0.5 rounded whitespace-nowrap"
-            style={{ background: 'rgba(0,0,0,0.2)' }}
-          >
-            Kalan Süre: {countdown}
-          </span>
-        )}
-        {config.dismissible && (
-          <button
-            onClick={handleDismiss}
-            aria-label="Duyuruyu kapat"
-            className="lg:absolute lg:right-4 mt-1 lg:mt-0 p-1 rounded hover:opacity-70 flex-shrink-0"
-          >
-            <X size={14} />
-          </button>
-        )}
-      </div>
+    <div ref={rootRef}>
+      {/* Offsets the navbar and <main>. Rendered in the server HTML, so there is no layout shift
+          on load; it disappears together with the banner. */}
+      <style>{`:root{--bar-h:${config.bannerHeight}px}`}</style>
+      <CampaignBannerView
+        config={config}
+        countdown={countdown}
+        reducedMotion={reducedMotion}
+        locale={locale}
+        mode="live"
+        onDismiss={handleDismiss}
+        onLinkClick={handleLinkClick}
+        shownAt={shownAt}
+      />
     </div>
   );
-}
-
-// ── Helper Functions ───────────────────────────────────────────────────────
-
-function matchesRoute(pathname: string, config: AnnouncementConfig): boolean {
-  switch (config.targetMode) {
-    case 'all':
-      return true;
-    case 'sectoral':
-      return pathname === '/sektorel-yazilimlar' || pathname.startsWith('/sektorel-yazilimlar/');
-    case 'selected':
-      return config.targetRoutes.some(
-        (r) => pathname === r || pathname.startsWith(r + '/')
-      );
-    case 'exclude':
-      return !config.targetRoutes.some(
-        (r) => pathname === r || pathname.startsWith(r + '/')
-      );
-    default:
-      return false;
-  }
-}
-
-function computeVisibility(config: AnnouncementConfig, pathname: string, dismissed: boolean): boolean {
-  if (!config.enabled || dismissed) return false;
-
-  const now = Date.now();
-
-  // startsAt guard (both modes)
-  if (config.startsAt && now < new Date(config.startsAt).getTime()) return false;
-
-  // fixed mode: hide after expiresAt
-  if (
-    config.countdownMode === 'fixed' &&
-    config.countdownEnabled &&
-    config.expiresAt
-  ) {
-    if (now >= new Date(config.expiresAt).getTime()) return false;
-  }
-
-  // daily mode: hide after final expiresAt (if set)
-  if (config.countdownMode === 'daily' && config.expiresAt) {
-    if (now >= new Date(config.expiresAt).getTime()) return false;
-  }
-
-  return matchesRoute(pathname, config);
-}
-
-function computeCountdown(
-  config: AnnouncementConfig,
-  now: number
-): { display: string | null; hide: boolean } {
-  if (!config.countdownEnabled) return { display: null, hide: false };
-
-  // startsAt guard — applies to both modes
-  if (config.startsAt && now < new Date(config.startsAt).getTime()) {
-    return { display: null, hide: true };
-  }
-
-  if (config.countdownMode === 'fixed') {
-    const end = new Date(config.expiresAt!).getTime();
-    const remaining = end - now;
-    if (remaining <= 0) return { display: null, hide: true };
-    return { display: formatMs(remaining), hide: false };
-  }
-
-  // daily mode
-  if (config.expiresAt && now >= new Date(config.expiresAt).getTime()) {
-    return { display: null, hide: true };
-  }
-
-  const target = nextDailyReset(config.dailyResetHour, config.dailyResetMinute, now);
-  const remaining = target - now;
-  return { display: formatMs(remaining), hide: false };
-}
-
-function nextDailyReset(hour: number, minute: number, now: number): number {
-  const d = new Date(now);
-  const today = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hour, minute, 0, 0);
-  if (today.getTime() > now) return today.getTime();
-  const tomorrow = new Date(today);
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  return tomorrow.getTime();
-}
-
-function formatMs(ms: number): string {
-  const totalSeconds = Math.floor(ms / 1000);
-  const h = Math.floor(totalSeconds / 3600);
-  const m = Math.floor((totalSeconds % 3600) / 60);
-  const s = totalSeconds % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-}
-
-function selectBestConfig(
-  configs: AnnouncementConfig[],
-  pathname: string,
-  dismissed: boolean
-): AnnouncementConfig | null {
-  const candidates = configs
-    .filter((c) => matchesRoute(pathname, c))
-    .filter((c) => computeVisibility(c, pathname, dismissed));
-
-  if (candidates.length === 0) return null;
-
-  // Sort: priority DESC, then updatedAt DESC (ISO strings sort correctly)
-  candidates.sort((a, b) => {
-    if (b.priority !== a.priority) return b.priority - a.priority;
-    return b.updatedAt.localeCompare(a.updatedAt);
-  });
-
-  return candidates[0];
 }

@@ -298,10 +298,42 @@ model AnnouncementBar {
   dailyResetHour   Int       @default(0)
   dailyResetMinute Int       @default(0)
   scrollEnabled    Boolean   @default(false)
+  /// Legacy preset (slow/normal/fast). Kept for backward compatibility; V2 reads scrollDurationSec.
   scrollSpeed      String    @default("normal")
   targetMode       String    @default("all")
   targetRoutes     String[]  @default([])
   updatedAt        DateTime  @updatedAt
+
+  // ── Campaign Banner V2 ──────────────────────────────────────────────────
+  /// Incremented on every content save; sent to analytics as campaign_version.
+  version            Int     @default(1)
+  /// Seconds for one full marquee cycle (one copy of the text passing by).
+  scrollDurationSec  Float   @default(18)
+  scrollDirection    String  @default("rtl")
+  scrollGapPx        Int     @default(48)
+  scrollPauseOnHover Boolean @default(true)
+  backgroundType     String  @default("solid")
+  gradientFrom       String  @default("#dc2626")
+  gradientTo         String  @default("#7c3aed")
+  gradientAngle      Int     @default(90)
+  bannerHeight       Int     @default(40)
+  fontSizeDesktop    Int     @default(15)
+  fontSizeMobile     Int     @default(13)
+  fontWeight         Int     @default(600)
+  /// null = same as textColor
+  closeButtonColor   String?
+  bannerClickable    Boolean @default(false)
+  ctaEnabled         Boolean @default(false)
+  ctaText            String  @default("")
+  ctaLinkType        String  @default("form")
+  ctaLinkValue       String  @default("teklif-al")
+  ctaWhatsappMessage String?
+  ctaNewTab          Boolean @default(false)
+  ctaBgColor         String  @default("#ffffff")
+  ctaTextColor       String  @default("#101010")
+  ctaBorderColor     String  @default("#ffffff")
+  ctaRadius          Int     @default(999)
+  ctaShowArrow       Boolean @default(true)
 }
 
 model PartnerLogo {

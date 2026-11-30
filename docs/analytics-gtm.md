@@ -220,3 +220,43 @@ Kodun `dataLayer`'a ittiği olaylar (kişisel veri yok, çerez onayı yoksa hiç
   - `META_CAPI_TEST_EVENT_CODE` (opsiyonel; yalnızca Events Manager "Olayları test edin" sırasında ayarlayın, sonra silin).
 - `VERCEL_ENV` production değilse (preview) gönderim yapılmaz.
 - Onay sürümü 5: bu değişiklik pazarlama izninin kapsamını genişlettiği için v4 kayıtlar analitik/pazarlama için yeniden sorulur.
+
+## Kampanya banner'ı (Campaign Banner V2)
+
+Kod: `src/lib/analytics/campaign.ts`, `src/components/layout/AnnouncementBar.tsx`. Diğer olaylarla aynı sözleşme: yalnızca GTM sayfadayken (izin varsa) itilir, kişisel veri yok, analitik hatası banner'ı etkilemez. Admin önizlemesi hiçbir olay göndermez.
+
+| Olay | Ne zaman | Tekilleştirme |
+|---|---|---|
+| `campaign_banner_impression` | Banner ekranda en az %50 görünür, sekme görünür, 1 sn kesintisiz | Kampanya + sürüm + sayfa görüntüleme başına 1 (re-render, hydration, geri sayım, marquee kopyaları sayılmaz) |
+| `campaign_banner_click` | Tıklanabilir banner metnine tıklama | Etkileşim başına 1 |
+| `campaign_banner_cta_click` | CTA butonuna tıklama | Etkileşim başına 1 (CTA ve metin kardeş öğeler, aynı tıklama iki kez sayılmaz) |
+| `campaign_banner_dismiss` | Kapatma butonu (yönlendirme veya tıklama olayı üretmez) | Etkileşim başına 1 |
+
+dataLayer parametreleri: `campaign_id`, `campaign_name`, `campaign_version` (her kayıtta +1), `cta_type` (`form`, `internal`, `external`, `whatsapp`, `phone`), `page_path`, `placement` (`top_bar`). Her push'tan sonra bu anahtarlar `undefined` ile sıfırlanır, böylece sonraki bir `generate_lead` eski kampanya değerini GTM veri modelinden miras almaz.
+
+**İlişkilendirme:** banner/CTA tıklaması kampanyayı `sessionStorage` (`arilla-campaign-attribution`, 2 saat, yalnızca GTM yüklüyse) üzerinde tutar. Mevcut `generate_lead` ve `contact_click` olaylarına aynı üç kampanya anahtarı eklenir; yeni dönüşüm olayı yoktur. Banner'daki WhatsApp/telefon tıklaması `contact_click` (`placement: campaign_banner`) olarak kalır: görüşme değil, iletişim niyetidir. Form dönüşümü yalnızca `saved: true` sonrası (mevcut kural).
+
+### GTM'de yapılacaklar (manuel)
+
+1. Veri Katmanı Değişkenleri: `campaign_id`, `campaign_name`, `campaign_version`, `cta_type`, `placement` (`page_path` zaten var).
+2. Dört Custom Event tetikleyicisi (tam eşleşme): yukarıdaki olay adları. Tek tetikleyici + regex de olur: `^campaign_banner_(impression|click|cta_click|dismiss)$`.
+3. GA4 olay etiketi (olay adı `{{Event}}`), ek izin `analytics_storage`. Parametreler:
+   - `banner_campaign_id` = `{{DLV campaign_id}}`, `banner_campaign_name` = `{{DLV campaign_name}}`, `banner_campaign_version` = `{{DLV campaign_version}}`, `cta_type`, `page_path`, `placement`.
+   - **Önemli:** GA4'e `campaign_id` / `campaign_name` adıyla göndermeyin. gtag bunları manuel trafik kaynağı (utm) alanı olarak yorumlar ve oturumun gerçek kaynak/aracını ezer.
+4. Mevcut `GA4 - generate_lead` ve `contact` etiketlerine de aynı üç `banner_campaign_*` parametresini ekleyin.
+5. Preview ile doğrulayın, sonra yayınlayın.
+
+### GA4'te yapılacaklar
+
+- Yönetici > Özel tanımlar > olay kapsamlı özel boyutlar: `banner_campaign_id` (zorunlu, admin analitiği buna göre filtreler), `banner_campaign_name`, `banner_campaign_version`, `cta_type`, `placement`. Veri tanımdan sonra akmaya başlar, geçmişe dönük değildir.
+- Cihaz, kaynak/araç, oturum boyutları GA4'ün kendi boyutlarıdır; ayrıca gönderilmez.
+
+### Admin analitiği (GA4 Data API)
+
+`src/lib/campaign-analytics-actions.ts`, yalnızca sunucuda ve `assertAdmin` sonrası çalışır. Ortam değişkenleri (Vercel):
+
+- `GA4_PROPERTY_ID`: sayısal mülk kimliği (G- kimliği değil).
+- `GA4_SERVICE_ACCOUNT_JSON` ya da `GA4_CLIENT_EMAIL` + `GA4_PRIVATE_KEY`.
+- Servis hesabına GA4 mülkünde **Görüntüleyici** rolü verin; Google Cloud projesinde "Google Analytics Data API" etkin olmalı.
+
+Eksikse panel neyin eksik olduğunu gösterir; sahte/tahmini sayı gösterilmez. "Veri yok" (GA4 bu aralıkta hiç olay döndürmedi) ile `0` ayrı gösterilir; paydası 0 olan oranlar `—`.

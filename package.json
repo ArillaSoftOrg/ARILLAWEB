@@ -16,6 +16,7 @@
     "test:analytics": "node --import tsx --test tests/analytics-consent.test.ts tests/meta-capi.test.ts tests/client-ip.test.ts",
     "test:analytics:e2e": "node tests/analytics-consent.e2e.mjs",
     "test:forms": "node --import tsx --test tests/forms-protection.test.ts",
+    "test:campaign": "node --import tsx --test tests/campaign-banner.test.ts",
     "test:forms:e2e": "node tests/forms-protection.e2e.mjs",
     "verify:frame": "node tests/verify-frameable.mjs",
     "db:studio": "prisma studio",

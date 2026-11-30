@@ -35,7 +35,7 @@ type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export default async function PublicLayout({ children, params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [settings, announcementConfigs, faqs, isAdminPreview] = await Promise.all([
+  const [settings, announcements, faqs, isAdminPreview] = await Promise.all([
     getSiteSettings(),
     getActiveCampaignBars(),
     getAllActiveFaqs().catch(() => []),
@@ -48,7 +48,7 @@ export default async function PublicLayout({ children, params }: Props) {
       <CookieConsentProvider>
         <PublicShell developerLoginOnly={maintenanceActive}>
           <PublicChrome
-            announcement={<AnnouncementBar configs={announcementConfigs} />}
+            announcement={<AnnouncementBar configs={announcements.configs} snapshotAt={announcements.snapshotAt} />}
             maintenance={maintenanceActive ? <MaintenanceNotice locale={locale} /> : null}
             faqs={faqs}
           >
