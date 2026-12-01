@@ -106,7 +106,7 @@ export default function HowWeWork() {
               />
             ))}
 
-            <div className="sticky top-24">
+            <div className="sticky" style={{ top: "calc(6rem + var(--bar-h, 0px))" }}>
               {intro("mx-auto mb-6 max-w-2xl text-center")}
               <div className="mx-auto mb-6 flex max-w-xl items-center gap-4">
                 <div className="h-1 flex-1 overflow-hidden rounded-home-full bg-home-border">
