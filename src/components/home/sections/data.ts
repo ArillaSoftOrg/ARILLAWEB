@@ -49,12 +49,12 @@ export const BUSINESS_TOOL_CONCEPT_ICONS: Record<string, LucideIcon> = {
 };
 
 // Dashboard screenshots for the WebsiteAsBusinessTool right-side visual —
-// one per concept, all 1536x1024 (3:2). Sourced from /public/Ekran{1-4}.png.
+// one per concept, all 1536x1024 (3:2). Sourced from /public/yeniekran*.png.
 export const BUSINESS_TOOL_CONCEPT_IMAGES: Record<string, string> = {
-  discover: "/Ekran1.png",
-  convert: "/Ekran2.png",
-  connect: "/Ekran3.png",
-  manage: "/Ekran4.png",
+  discover: "/yeniekran1.png",
+  convert: "/yeniekran2.png",
+  connect: "/yeniekran3.png",
+  manage: "/yeniekran4.png",
 };
 
 export const WEB_COMMERCE_SOLUTION_ICONS: Record<string, LucideIcon> = {
