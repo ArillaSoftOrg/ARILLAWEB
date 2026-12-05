@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/constants';
 import { prisma } from '@/lib/prisma';
 import { publicBlogSlug } from '@/lib/blog-legacy-slugs';
 import { routing } from '@/i18n/routing';
+import { ENGLISH_ENABLED } from '@/i18n/english';
 import {
   INDUSTRIES,
   SERVICES,
@@ -240,5 +241,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  return Array.from(new Map(entries.map((e) => [e.url, e])).values());
+  // English is switched off: its URLs redirect, so they must not be listed.
+  const listed = ENGLISH_ENABLED
+    ? entries
+    : entries.filter((e) => e.url !== `${SITE_URL}/en` && !e.url.startsWith(`${SITE_URL}/en/`));
+
+  return Array.from(new Map(listed.map((e) => [e.url, e])).values());
 }

@@ -1,3 +1,4 @@
+import { ENGLISH_ENABLED } from '@/i18n/english';
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
 import { SOCIAL_LINKS, COMPANY_CONTACT } from '@/lib/constants/company';
 
@@ -46,7 +47,7 @@ export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurums
           email: COMPANY_CONTACT.email,
           telephone: COMPANY_CONTACT.phone,
           url: contactUrl,
-          availableLanguage: ['tr', 'en'],
+          availableLanguage: ENGLISH_ENABLED ? ['tr', 'en'] : ['tr'],
         },
       },
       {

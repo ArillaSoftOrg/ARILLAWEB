@@ -3,6 +3,7 @@ import path from "node:path";
 import createNextIntlPlugin from 'next-intl/plugin';
 import { SERVICES, INDUSTRIES } from './src/lib/en-site-data';
 import { LEGACY_BLOG_SLUGS } from './src/lib/blog-legacy-slugs';
+import { ENGLISH_ENABLED } from './src/i18n/english';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -62,6 +63,36 @@ const crossLocaleRedirects: Redirect[] = [
   r('/tr/hizmetler/backend-ve-api-gelistirme', '/tr/hizmetler/ozel-yazilim-yonetim-panelleri'),
 ];
 
+// English switched off (src/i18n/english.ts). Temporary (307) so search engines
+// expect the English URLs to come back. Specific mappings first, catch-all last.
+const t = (source: string, destination: string) => ({ source, destination, permanent: false as const });
+
+const englishOffRedirects = [
+  t('/en', '/tr'),
+  t('/en/services', '/tr/hizmetler'),
+  ...SERVICES.map((s) => t(`/en/services/${s.slug}`, `/tr/hizmetler/${s.trSlug}`)),
+  t('/en/services/:path*', '/tr/hizmetler'),
+  t('/en/sectoral-software', '/tr/sektorel-yazilimlar'),
+  ...INDUSTRIES.map((i) => t(`/en/sectoral-software/${i.slug}`, `/tr/sektorel-yazilimlar/${i.trSlug}`)),
+  t('/en/sectoral-software/:path*', '/tr/sektorel-yazilimlar'),
+  t('/en/solutions', '/tr/cozumler'),
+  t('/en/solutions/:slug', '/tr/cozumler/:slug'),
+  t('/en/web-design-examples', '/tr/site-ornekleri'),
+  t('/en/:path*', '/tr/:path*'),
+  // Unprefixed English slugs: map to the matching TR page, not just the hub.
+  ...SERVICES.map((s) => t(`/services/${s.slug}`, `/tr/hizmetler/${s.trSlug}`)),
+  ...INDUSTRIES.map((i) => t(`/sectoral-software/${i.slug}`, `/tr/sektorel-yazilimlar/${i.trSlug}`)),
+];
+
+/** While English is off, older redirects that end on an /en page go straight to TR (one hop). */
+function turkishTarget(destination: string): string {
+  const exact = englishOffRedirects.find((x) => x.source === destination);
+  if (exact) return exact.destination;
+  if (destination === '/en/services/:slug') return '/tr/hizmetler';
+  if (destination === '/en/sectoral-software/:slug') return '/tr/sektorel-yazilimlar';
+  return destination.replace(/^\/en\/solutions/, '/tr/cozumler').replace(/^\/en(?=\/|$)/, '/tr');
+}
+
 const nextConfig: NextConfig = {
   // No root layout: [locale]/layout.tsx and (plain)/layout.tsx are separate root layouts so
   // <html lang> is correct in server HTML. Unmatched URLs are served by app/global-not-found.tsx.
@@ -98,7 +129,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [
+    const redirects = [
       ...legacyBlogRedirects,
       ...crossLocaleRedirects,
       // Bare (unprefixed) hits on English-slug route trees. next-intl's
@@ -184,6 +215,18 @@ const nextConfig: NextConfig = {
         destination: "/tr",
         permanent: true,
       },
+    ];
+
+    if (ENGLISH_ENABLED) return redirects;
+
+    return [
+      // Numeric blog slugs keep their own single-hop 301 (they also cover /en/...).
+      ...legacyBlogRedirects,
+      // Permanent TR-only and removed-page rules that start under /en.
+      ...redirects.filter((x) => /^\/en\/(kurumsal|yazilim-firmasi|hizmetler|cozumler|sektorel-yazilimlar|site-ornekleri|demo-siteler|services\/game-development)/.test(x.source))
+        .map((x) => ({ ...x, destination: turkishTarget(x.destination) })),
+      ...englishOffRedirects,
+      ...redirects.map((x) => ({ ...x, destination: turkishTarget(x.destination) })),
     ];
   },
 };

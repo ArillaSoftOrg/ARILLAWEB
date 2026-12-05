@@ -2,8 +2,8 @@ import type { Locale } from "@/lib/solutions";
 import "@/lib/home-fonts";
 
 const COPY: Record<Locale, string> = {
-  tr: "Gösterilen fiyat, teslim süresi ve revizyon hakları geçici örnek değerlerdir; kesin teklif proje kapsamına göre birlikte belirlenir.",
-  en: "The price, delivery time, and revision count shown are temporary placeholder estimates; final terms are set together based on project scope.",
+  tr: "Gösterilen fiyatlar başlangıç fiyatlarıdır; kesin teklif, teslim süresi ve revizyon hakkı proje kapsamına göre birlikte belirlenir.",
+  en: "Prices shown are starting prices; the final quote, delivery time, and revision count are set together based on project scope.",
 };
 
 export function PriceDisclaimer({ locale, className = "" }: { locale: Locale; className?: string }) {

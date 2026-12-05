@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/seo/alternates";
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SITE_URL } from '@/lib/constants';
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: `/${locale}/randevual`,
-      languages: { tr: '/tr/randevual', en: '/en/randevual', 'x-default': '/tr/randevual' },
+      languages: languageAlternates({ tr: '/tr/randevual', en: '/en/randevual', 'x-default': '/tr/randevual' }),
     },
     openGraph: {
       title: t('title'),

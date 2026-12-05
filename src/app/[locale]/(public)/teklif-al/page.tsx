@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/seo/alternates";
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: `/${locale}/teklif-al`,
-      languages: { tr: '/tr/teklif-al', en: '/en/teklif-al', 'x-default': '/tr/teklif-al' },
+      languages: languageAlternates({ tr: '/tr/teklif-al', en: '/en/teklif-al', 'x-default': '/tr/teklif-al' }),
     },
     openGraph: {
       title: t('title'),

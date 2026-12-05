@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/seo/alternates";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: {
       canonical: `/tr/cozumler/${slug}`,
-      languages: { tr: `/tr/cozumler/${slug}`, en: `/en/solutions/${slug}`, "x-default": `/tr/cozumler/${slug}` },
+      languages: languageAlternates({ tr: `/tr/cozumler/${slug}`, en: `/en/solutions/${slug}`, "x-default": `/tr/cozumler/${slug}` }),
     },
     openGraph: {
       title,

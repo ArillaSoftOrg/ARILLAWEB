@@ -5,6 +5,7 @@ import {
   type IndustryMeta,
   type ServiceSlug,
 } from '@/lib/en-site-data';
+import { ENGLISH_ENABLED } from '@/i18n/english';
 
 /**
  * hreflang map for a page that exists in both locales. Paths are given without the
@@ -16,11 +17,16 @@ import {
  * counterpart here instead. TR-only pages declare no hreflang.
  */
 export function hreflang(trPath: string, enPath: string) {
-  return {
+  return languageAlternates({
     tr: `/tr${trPath}`,
     en: `/en${enPath}`,
     'x-default': `/tr${trPath}`,
-  };
+  });
+}
+
+/** Drops the whole hreflang set while English is off: a TR-only page declares none. */
+export function languageAlternates<T extends Record<string, string>>(languages: T): T | undefined {
+  return ENGLISH_ENABLED ? languages : undefined;
 }
 
 export function serviceLanguages(slug: ServiceSlug) {

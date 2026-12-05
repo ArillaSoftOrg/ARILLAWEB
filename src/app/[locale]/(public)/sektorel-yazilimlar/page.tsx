@@ -1,3 +1,4 @@
+import { languageAlternates } from "@/lib/seo/alternates";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { permanentRedirect } from "next/navigation";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t('description'),
     alternates: {
       canonical: `/${locale}/sektorel-yazilimlar`,
-      languages: { tr: '/tr/sektorel-yazilimlar', en: '/en/sectoral-software', 'x-default': '/tr/sektorel-yazilimlar' },
+      languages: languageAlternates({ tr: '/tr/sektorel-yazilimlar', en: '/en/sectoral-software', 'x-default': '/tr/sektorel-yazilimlar' }),
     },
     openGraph: {
       title: t('title'),

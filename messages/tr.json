@@ -175,19 +175,19 @@
   },
   "pages": {
     "home": {
-      "title": "Web, Mobil ve Özel Yazılım Çözümleri",
-      "description": "Modern yazılım çözümleri ile işletmenizi dijital geleceğe taşıyoruz. Web, mobil ve kurumsal yazılım geliştirme.",
+      "title": "Web Tasarım ve Özel Yazılım, Antalya",
+      "description": "Antalya merkezli Arillasoft; kurumsal web sitesi, e-ticaret, randevu sistemi ve işletmenize özel yazılım geliştirir. Ücretsiz teklif alın.",
       "sections": {
         "hero": {
           "headline": "İşletmenize Özel Web Tasarım ve Yazılım Çözümleri",
-          "body": "Profesyonel web siteleri, e-ticaret çözümleri, online randevu sistemleri ve işletmenize özel yazılımlar geliştiriyoruz. Dijital varlığınızı güçlendiriyor, iş süreçlerinizi kolaylaştırıyor ve büyümenizi destekliyoruz.",
+          "body": "Antalya merkezli ekibimizle kurumsal web siteleri, e-ticaret, online randevu sistemleri ve işletmenize özel yazılımlar geliştiriyoruz. Siteniz yalnızca görünmesin; talep toplasın, randevu alsın, işinizi kolaylaştırsın.",
           "benefits": [
             "İşletmenize Özel Tasarım",
             "Önce İş, Sonra Ödeme",
             "Profesyonel Teknik Destek"
           ],
           "ctaPrimary": "Ücretsiz Teklif Al",
-          "ctaSecondary": "Projelerimizi İncele",
+          "ctaSecondary": "Site Konseptlerini İnceleyin",
           "microcopy": "Projenizi birlikte değerlendirelim. İhtiyaçlarınıza özel, ücretsiz ve bağlayıcı olmayan bir teklif hazırlayalım."
         },
         "capabilityStrip": {
@@ -232,8 +232,17 @@
           "stepCollapseAriaLabel": "{title} ekranını kapat"
         },
         "webCommerce": {
-          "heading": "Dijital varlığınız için güçlü bir temel kuruyoruz.",
-          "body": "Kurumsal web sitelerinden e-ticaret platformlarına kadar hızlı, yönetilebilir ve büyümeye hazır web çözümleri geliştiriyoruz. Tasarımın yanında performans, teknik altyapı, ölçümleme ve dönüşüm süreçlerini de projenin parçası olarak ele alıyoruz.",
+          "links": {
+            "label": "İlgili sayfalar",
+            "corporate": "Kurumsal web sitesi paketi",
+            "ecommerce": "E-ticaret sitesi",
+            "website": "Web sitesi yaptırma hizmetimiz",
+            "custom": "Özel yazılım geliştirme",
+            "industries": "Sektörel yazılımlar",
+            "antalya": "Antalya web tasarım ve yazılım"
+          },
+          "heading": "Kurumsal web sitesi, e-ticaret ve web uygulaması geliştirme",
+          "body": "İster ilk profesyonel web sitenizi yaptırın, ister mevcut sitenizi yenileyin: mobil uyumlu, yönetilebilir ve ölçülebilir bir yapı kuruyoruz. Tasarımla birlikte teknik SEO temelleri, performans ve talep formları da projenin parçasıdır.",
           "solutions": [
             {
               "id": "corporate",
@@ -268,7 +277,7 @@
           ]
         },
         "industrySolutions": {
-          "heading": "Her işletmenin web sitesi aynı işi yapmak zorunda değil.",
+          "heading": "Sektörünüze özel web sitesi ve yazılım",
           "body": "Dijital altyapıyı sektörünüzün ve operasyonunuzun gerçek ihtiyaçlarına göre şekillendiriyoruz.",
           "sectors": [
             {
@@ -448,11 +457,11 @@
         },
         "featuredSolutions": {
           "heading": "Çözüm kataloğundan öne çıkanlar.",
-          "body": "Web sitelerinden sektörel sistemlere kadar sunduğumuz çözümlerden bir seçki. Fiyat ve süreler geçici örnek değerlerdir.",
+          "body": "Web sitelerinden sektörel sistemlere kadar sunduğumuz çözümlerden bir seçki. Kesin fiyat ve teslim süresi proje kapsamına göre belirlenir.",
           "viewAllLabel": "Tüm Çözümleri Gör"
         },
         "pricing": {
-          "heading": "İhtiyacınız kadar başlayın. Gerektikçe büyütün.",
+          "heading": "Web sitesi paketleri ve fiyatlandırma",
           "body": "Web projeleri ve ürünleşmiş çözümler için belirli paketler; özel iş sistemleri ve entegrasyonlar için proje kapsamına göre fiyatlandırma sunuyoruz.",
           "recommendedBadge": "Önerilen",
           "freePriceLabel": "Ücretsiz",
@@ -535,7 +544,7 @@
           ]
         },
         "faq": {
-          "heading": "Başlamadan önce bilmeniz gerekenler.",
+          "heading": "Web sitesi yaptırmadan önce sık sorulanlar",
           "items": [
             {
               "question": "Web sitesi ne kadar sürede hazırlanır?",
@@ -564,6 +573,14 @@
             {
               "question": "Proje sonrasında destek veriyor musunuz?",
               "answer": "Proje sonrasında bakım, teknik destek ve yeni geliştirmeler için ihtiyaca göre devam eden destek modeli oluşturulabilir."
+            },
+            {
+              "question": "Web sitesi yaptırmanın fiyatı neye göre belirlenir?",
+              "answer": "Sayfa sayısı, içerik hazırlığı, tasarımın kapsamı, ödeme, randevu veya panel gibi özellikler ve entegrasyonlar fiyatı belirler. İhtiyacınızı anlattığınızda kapsamı birlikte netleştirip size özel teklif hazırlıyoruz."
+            },
+            {
+              "question": "Antalya dışındaki işletmelerle çalışıyor musunuz?",
+              "answer": "Evet. Konyaaltı, Antalya merkezliyiz; farklı şehirlerdeki işletmelerle uzaktan çalışabiliyoruz."
             }
           ]
         },
@@ -589,7 +606,7 @@
       "title": "Çözümler",
       "description": "Web sitelerinden e-ticarete, SEO'dan sektörel sistemlere kadar Arillasoft çözüm kataloğu.",
       "heroHeading": "Çözüm Kataloğu",
-      "heroBody": "İhtiyacınıza uygun paketi seçin veya birlikte netleştirelim. Gösterilen fiyat ve süreler geçici örnek değerlerdir.",
+      "heroBody": "İhtiyacınıza uygun paketi seçin veya birlikte netleştirelim. Kesin fiyat ve teslim süresi proje kapsamına göre belirlenir.",
       "allCategoriesLabel": "Tümü",
       "backToCatalog": "Tüm Çözümler",
       "notFoundTitle": "Çözüm bulunamadı",

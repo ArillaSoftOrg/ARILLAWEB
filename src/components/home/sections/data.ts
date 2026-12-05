@@ -141,7 +141,8 @@ export const GROWTH_FOUNDATION_ICONS: Record<string, LucideIcon> = {
   analytics: BarChart3,
 };
 
-// TEMPORARY PLACEHOLDER — replace with real pricing before launch.
+// Real starting prices, confirmed by the business owner on 2026-12-05
+// (the constant keeps its old name).
 // Values are structured (amount + ISO currency), never pre-formatted
 // strings, so display formatting can follow the active locale via
 // Intl.NumberFormat.

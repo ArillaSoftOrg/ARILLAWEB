@@ -11,6 +11,7 @@ import MegaMenuNav from '@/components/layout/MegaMenuNav';
 import MobileNavAccordion from '@/components/layout/MobileNavAccordion';
 import type { Locale } from '@/lib/en-site-data';
 import { isTrOnlyPath, switchLocalePath } from '@/lib/seo/alternates';
+import { ENGLISH_ENABLED } from '@/i18n/english';
 import {
   getSupportChatIsOpen,
   requestSupportChatOpen,
@@ -48,7 +49,7 @@ export default function Navbar({ developerLoginOnly = false }: NavbarProps) {
   }, [pathname]);
 
   const otherLocale = locale === 'tr' ? 'en' : 'tr';
-  const showLocaleSwitcher =
+  const showLocaleSwitcher = ENGLISH_ENABLED &&
     !pathname.startsWith('/site-ornekleri') &&
     !pathname.startsWith('/demo-siteler') &&
     !pathname.startsWith('/services') &&
