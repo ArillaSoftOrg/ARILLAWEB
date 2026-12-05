@@ -100,6 +100,7 @@ export default function Footer() {
               {[
                 { key: 'about' as const, href: '/kurumsal/hakkimizda' },
                 { key: 'blog' as const, href: '/kurumsal/blog' },
+                { key: 'antalya' as const, href: '/yazilim-firmasi/antalya' },
                 { key: 'career' as const, href: '/kurumsal/kariyer' },
                 { key: 'contact' as const, href: '/kurumsal/iletisim' },
               ].map((item) => (

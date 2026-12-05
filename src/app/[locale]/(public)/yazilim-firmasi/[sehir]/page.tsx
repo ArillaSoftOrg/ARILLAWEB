@@ -39,6 +39,10 @@ const SECTOR_HIGHLIGHT_SLUGS = [
   'retail',
 ];
 
+const BODY_LINK = 'font-medium text-home-fg underline underline-offset-4';
+const CONTACT_LINK =
+  'font-home-sans inline-flex min-h-[44px] items-center text-[15px] font-medium text-home-fg underline decoration-home-border underline-offset-4';
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, sehir } = await params;
   if (locale !== 'tr') return {};
@@ -47,10 +51,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const isIndexable = city.status === 'indexable';
   const title = city.isVerifiedOffice
-    ? `${city.name} Yazılım Firması | Özel Yazılım ve Web Çözümleri`
+    ? `${city.name} Web Tasarım ve Yazılım Firması`
     : `${city.name} Yazılım Firması ve Özel Yazılım Çözümleri`;
   const description = city.isVerifiedOffice
-    ? `${city.name} Konyaaltı merkezli ArillaSoft; özel yazılım, web uygulama, mobil uygulama, otomasyon ve sektörel yazılım çözümleri geliştirir.`
+    ? `Konyaaltı merkezli ArillaSoft; ${city.name}'daki işletmeler için web sitesi, özel yazılım, randevu ve QR menü geliştirir. Arayın veya teklif alın.`
     : `${city.name}'deki işletmelere özel yazılım, web ve mobil uygulama geliştirme hizmeti. Uzaktan proje teslim süreci, ilgili hizmetler ve sektörel çözümler.`;
 
   return {
@@ -114,6 +118,11 @@ const antalyaFaqs = [
       'Evet, bunlar sektörel yazılım çözümlerimiz arasında — restoran/kafe işletmeleri için QR menü, randevuya dayalı işletmeler için online randevu sistemi geliştiriyoruz.',
   },
   {
+    question: 'Web sitesi yaptırmanın fiyatı neye göre belirlenir?',
+    answer:
+      'Sayfa sayısı, içerik hazırlığı, tasarımın kapsamı, ödeme, randevu veya panel gibi özellikler ve entegrasyonlar fiyatı belirler. İhtiyacınızı anlattığınızda kapsamı birlikte netleştirip size özel teklif hazırlıyoruz.',
+  },
+  {
     question: 'Proje teklifi nasıl alınır?',
     answer: 'Ücretsiz bir keşif görüşmesiyle başlıyoruz — ihtiyacınızı dinleyip kapsamı birlikte netleştiriyoruz.',
   },
@@ -130,10 +139,10 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
   const isVerified = city.isVerifiedOffice === true;
   const faqs = isVerified ? antalyaFaqs : remoteFaqs;
   const title = isVerified
-    ? `${city.name} Yazılım Firması | Özel Yazılım ve Web Çözümleri`
+    ? `${city.name} Web Tasarım ve Yazılım Firması`
     : `${city.name} Yazılım Firması ve Özel Yazılım Çözümleri`;
   const heroDescription = isVerified
-    ? `${COMPANY_CONTACT.locationShort} merkezli ArillaSoft, ${city.name}'deki işletmelere özel yazılım, web sitesi, mobil uygulama ve kurumsal yönetim paneli geliştirir. ${city.name}'dan Türkiye geneline uzaktan proje teslim süreciyle hizmet veriyoruz.`
+    ? `Konyaaltı merkezli ArillaSoft, ${city.name}'daki işletmeler için web sitesi, e-ticaret, özel yazılım, randevu sistemi ve QR menü geliştirir. Otel, restoran, salon, klinik ve emlak ofislerinin randevu, rezervasyon, menü ve müşteri takibi ihtiyaçlarını web sitesiyle birlikte ele alıyoruz.`
     : `${city.name}'deki işletmelere özel yazılım, web sitesi, mobil uygulama ve kurumsal yönetim paneli geliştiriyoruz. Süreç tamamen uzaktan yürütülür — keşif görüşmesinden teslimata kadar aynı standart ekiple ilerlersiniz.`;
 
   const sectorHighlights = SECTOR_HIGHLIGHT_SLUGS.map((slug) => INDUSTRIES.find((industry) => industry.slug === slug)).filter(
@@ -151,7 +160,7 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
         ]}
       />
       <ServiceJsonLd
-        name={`${city.name} için Özel Yazılım Geliştirme`}
+        name={isVerified ? `${city.name} Web Tasarım ve Özel Yazılım Geliştirme` : `${city.name} için Özel Yazılım Geliştirme`}
         description={`${city.name}'deki işletmeler için özel yazılım, web ve mobil uygulama geliştirme hizmeti.`}
         url={`/tr/yazilim-firmasi/${city.slug}`}
         serviceType="Yazılım Geliştirme"
@@ -160,16 +169,44 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
       <FAQJsonLd faqs={faqs} />
 
       <CorporatePageHero
-        eyebrow={`${city.name} Yazılım Firması`}
+        eyebrow={isVerified ? `${city.name} · Konyaaltı` : `${city.name} Yazılım Firması`}
         title={title}
         description={heroDescription}
         primaryCta={{ label: 'Ücretsiz Teklif Al', href: '/teklif-al' }}
         secondaryCta={{ label: 'Hizmetlerimizi İnceleyin', href: servicesHubHref('tr') }}
       />
 
+      {isVerified && (
+        <EditorialSection
+          surface="light"
+          heading={`${city.name}'da web sitesi yaptırmak`}
+          description="İlk profesyonel sitenizi mi kuruyorsunuz, yoksa mevcut sitenizi mi yeniliyorsunuz? Mobil uyumlu, hızlı ve ziyaretçiyi talebe dönüştüren bir yapı kuruyoruz."
+        >
+          <p className="font-home-sans max-w-3xl text-[16px] leading-7 text-home-text-secondary">
+            İşletmenizi tanıtan bir{' '}
+            <Link href="/cozumler/kurumsal-web-sitesi" className={BODY_LINK}>
+              kurumsal web sitesi
+            </Link>
+            , online satış için bir{' '}
+            <Link href="/cozumler/e-ticaret-sitesi" className={BODY_LINK}>
+              e-ticaret sitesi
+            </Link>{' '}
+            ya da kullanıcı girişi ve paneli olan bir web uygulaması geliştirebiliriz. Kapsam ve süreç için{' '}
+            <Link href="/hizmetler/web-sitesi-web-uygulama" className={BODY_LINK}>
+              web sitesi ve web uygulama hizmetimizi
+            </Link>{' '}
+            inceleyebilir, işinize özel bir sistem gerekiyorsa{' '}
+            <Link href="/yazilim-firmasi" className={BODY_LINK}>
+              özel yazılım geliştirme
+            </Link>{' '}
+            sayfamıza göz atabilirsiniz. Fiyat; sayfa sayısına, içerik hazırlığına ve entegrasyonlara göre belirlenir.
+          </p>
+        </EditorialSection>
+      )}
+
       <EditorialSection
         surface="canvas"
-        heading={`${city.name}'daki işletmeler için yazılım hizmetleri`}
+        heading={isVerified ? 'Yazılım hizmetlerimiz' : `${city.name}'daki işletmeler için yazılım hizmetleri`}
         description="Web sitesinden özel yönetim paneline, mobil uygulamadan sistem entegrasyonuna kadar uçtan uca yazılım geliştirme hizmeti veriyoruz."
       >
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
@@ -249,6 +286,34 @@ export default async function CitySoftwareCompanyPage({ params }: Props) {
           </HomeCard>
         </div>
       </EditorialSection>
+
+      {isVerified && (
+        <EditorialSection
+          surface="light"
+          heading="Adres ve iletişim"
+          description={`${COMPANY_CONTACT.location}. Projenizi telefonla, WhatsApp'tan veya teklif formundan iletebilirsiniz.`}
+        >
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={`tel:${COMPANY_CONTACT.phone.replace(/\s/g, '')}`} className={CONTACT_LINK}>
+              Hemen Arayın: {COMPANY_CONTACT.phoneDisplay}
+            </a>
+            <a
+              href={whatsappUrl(`Merhaba, ${city.name}'daki işletmem için bilgi almak istiyorum.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={CONTACT_LINK}
+            >
+              WhatsApp&apos;tan Yazın
+            </a>
+            <a href={COMPANY_CONTACT.googleMapsUrl} target="_blank" rel="noopener noreferrer" className={CONTACT_LINK}>
+              Haritada Görüntüle
+            </a>
+            <Link href="/teklif-al" className={CONTACT_LINK}>
+              Teklif Alın
+            </Link>
+          </div>
+        </EditorialSection>
+      )}
 
       <FAQSection title="Sıkça Sorulan Sorular" faqs={faqs} darkMode={false} columns={1} />
 
