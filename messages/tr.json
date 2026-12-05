@@ -258,14 +258,14 @@
             }
           ],
           "capabilities": [
-            "Responsive",
-            "Performance",
-            "SEO-ready",
-            "GEO-ready",
-            "Analytics",
-            "CMS",
-            "Security",
-            "Conversion"
+            "Mobil Uyumlu",
+            "Performans",
+            "SEO Altyapısı",
+            "GEO Altyapısı",
+            "Analitik",
+            "İçerik Yönetimi",
+            "Güvenlik",
+            "Dönüşüm"
           ]
         },
         "industrySolutions": {
@@ -402,49 +402,49 @@
               "number": "03",
               "title": "Yapı & UX",
               "description": "Site haritasını, kullanıcı akışlarını ve sayfa iskeletlerini oluşturuyoruz.",
-              "deliverables": ["Site Haritası", "Kullanıcı Akışları", "Wireframe"]
+              "deliverables": ["Site Haritası", "Kullanıcı Akışları", "Taslak Ekranlar"]
             },
             {
               "id": "gorsel-tasarim",
               "number": "04",
               "title": "Görsel Tasarım",
               "description": "Marka dilini ve gerçek kullanıcı arayüzlerini tasarlıyoruz.",
-              "deliverables": ["UI Sistemi", "Responsive Ekranlar", "Component Tasarımı"]
+              "deliverables": ["Arayüz Sistemi", "Mobil Uyumlu Ekranlar", "Bileşen Tasarımı"]
             },
             {
               "id": "frontend",
               "number": "05",
-              "title": "Frontend",
-              "description": "Onaylanan tasarımları responsive ve performanslı çalışan arayüzlere dönüştürüyoruz.",
-              "deliverables": ["Responsive UI", "Componentler", "Etkileşimler"]
+              "title": "Arayüz Geliştirme",
+              "description": "Onaylanan tasarımları mobil uyumlu ve performanslı çalışan arayüzlere dönüştürüyoruz.",
+              "deliverables": ["Mobil Uyumlu Arayüz", "Bileşenler", "Etkileşimler"]
             },
             {
               "id": "sistemler-entegrasyonlar",
               "number": "06",
               "title": "Sistemler & Entegrasyonlar",
               "description": "Backend, yönetim paneli, ödeme, WhatsApp, CRM veya gerekli diğer sistemleri bağlıyoruz.",
-              "deliverables": ["Backend", "Admin Panel", "API Entegrasyonları"]
+              "deliverables": ["Backend", "Yönetim Paneli", "API Entegrasyonları"]
             },
             {
               "id": "icerik-gorunurluk",
               "number": "07",
               "title": "İçerik & Görünürlük",
-              "description": "İçerikleri yerleştiriyor; SEO, GEO, analytics ve teknik görünürlük altyapısını hazırlıyoruz.",
-              "deliverables": ["İçerik", "SEO", "GEO", "Analytics"]
+              "description": "İçerikleri yerleştiriyor; SEO, GEO, analitik ve teknik görünürlük altyapısını hazırlıyoruz.",
+              "deliverables": ["İçerik", "SEO", "GEO", "Analitik"]
             },
             {
               "id": "test-revizyon",
               "number": "08",
               "title": "Test & Revizyon",
               "description": "Farklı cihazlarda sistemi test ediyor, hataları gideriyor ve son geri bildirimleri uyguluyoruz.",
-              "deliverables": ["Responsive Test", "Performans", "Revizyon"]
+              "deliverables": ["Mobil Test", "Performans", "Revizyon"]
             },
             {
               "id": "yayin-destek",
               "number": "09",
               "title": "Yayın & Destek",
-              "description": "Projeyi production ortamına alıyor, son kontrolleri yapıyor ve geliştirmeye devam ediyoruz.",
-              "deliverables": ["Production", "Son Kontroller", "Teknik Destek"]
+              "description": "Projeyi canlı ortama alıyor, son kontrolleri yapıyor ve geliştirmeye devam ediyoruz.",
+              "deliverables": ["Yayına Alma", "Son Kontroller", "Teknik Destek"]
             }
           ]
         },
@@ -452,6 +452,60 @@
           "heading": "Çözüm kataloğundan öne çıkanlar.",
           "body": "Web sitelerinden sektörel sistemlere kadar sunduğumuz çözümlerden bir seçki. Kesin fiyat ve teslim süresi proje kapsamına göre belirlenir.",
           "viewAllLabel": "Tüm Çözümleri Gör"
+        },
+        "decisionGuide": {
+          "heading": "Hazır paket mi, size özel sistem mi?",
+          "body": "Doğru başlangıç, işletmenizin ihtiyacına bağlı. Emin değilseniz ücretsiz keşif görüşmesinde birlikte netleştirelim.",
+          "options": [
+            {
+              "id": "package",
+              "title": "Web sitesi paketi yeterli olur",
+              "items": [
+                "Hizmetlerinizi ve ürünlerinizi tanıtmak istiyorsunuz",
+                "Ziyaretçilerin form, telefon veya WhatsApp ile ulaşması yeterli",
+                "İçeriği kendiniz güncellemek istiyorsunuz"
+              ]
+            },
+            {
+              "id": "custom",
+              "title": "Size özel sistem gerekir",
+              "items": [
+                "Müşteri, sipariş veya randevu süreçlerini tek panelden yönetmek istiyorsunuz",
+                "Farklı yetkilere sahip kullanıcılar çalışacak",
+                "Mevcut sistemlerinizle entegrasyon veya otomasyon gerekiyor"
+              ]
+            }
+          ],
+          "stepsHeading": "Teklif isteyince ne olur?",
+          "steps": [
+            {
+              "title": "İhtiyacınızı iletin",
+              "description": "Teklif formunu doldurun, arayın veya WhatsApp'tan yazın."
+            },
+            {
+              "title": "Kapsamı netleştirelim",
+              "description": "Ücretsiz keşif görüşmesinde hedeflerinizi ve gerekli özellikleri konuşuruz."
+            },
+            {
+              "title": "Teklifinizi inceleyin",
+              "description": "Kapsama göre hazırlanan, bağlayıcı olmayan teklifi değerlendirirsiniz."
+            }
+          ],
+          "priceHeading": "Fiyatı ne belirler?",
+          "priceFactors": [
+            "Sayfa sayısı",
+            "İçerik hazırlığı",
+            "Tasarımın kapsamı",
+            "Ödeme, randevu veya panel özellikleri",
+            "Entegrasyonlar"
+          ],
+          "cta": "Ücretsiz Teklif Al",
+          "mobileBar": {
+            "label": "Hızlı iletişim",
+            "quote": "Teklif Al",
+            "whatsapp": "WhatsApp",
+            "call": "Ara"
+          }
         },
         "pricing": {
           "heading": "Web sitesi paketleri ve fiyatlandırma",

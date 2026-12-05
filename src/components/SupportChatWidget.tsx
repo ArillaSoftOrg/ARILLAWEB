@@ -295,7 +295,7 @@ export default function SupportChatWidget(_props: SupportChatWidgetProps = {}) {
           aria-hidden="true"
           style={{
             position: "fixed",
-            bottom: "62px",
+            bottom: "calc(62px + var(--mbar-h, 0px))",
             right: "14px",
             minWidth: "18px",
             height: "18px",
@@ -323,7 +323,7 @@ export default function SupportChatWidget(_props: SupportChatWidgetProps = {}) {
           onClick={handleTeaserClick}
           style={{
             position: "fixed",
-            bottom: "82px",
+            bottom: "calc(82px + var(--mbar-h, 0px))",
             right: "20px",
             maxWidth: "min(260px, calc(100vw - 40px))",
             textAlign: "left",
@@ -350,7 +350,7 @@ export default function SupportChatWidget(_props: SupportChatWidgetProps = {}) {
         className={`chat-toggle-btn${!reducedMotion && attentionPulse ? " support-chat-attention" : ""}`}
         style={{
           position: "fixed",
-          bottom: "20px",
+          bottom: "calc(20px + var(--mbar-h, 0px))",
           right: "20px",
           width: "52px",
           height: "52px",
@@ -395,7 +395,7 @@ export default function SupportChatWidget(_props: SupportChatWidgetProps = {}) {
         <div
           style={{
             position: "fixed",
-            bottom: "16px",
+            bottom: "calc(16px + var(--mbar-h, 0px))",
             right: "16px",
             width: "min(320px, calc(100vw - 32px))",
             background: "#ffffff",

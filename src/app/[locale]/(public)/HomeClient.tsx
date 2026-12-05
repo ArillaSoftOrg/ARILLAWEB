@@ -25,6 +25,8 @@ import HowWeWork from "@/components/home/sections/HowWeWork";
 import Pricing from "@/components/home/sections/Pricing";
 import Faq from "@/components/home/sections/Faq";
 import FinalCta from "@/components/home/sections/FinalCta";
+import DecisionGuide from "@/components/home/sections/DecisionGuide";
+import MobileContactBar from "@/components/home/MobileContactBar";
 import "@/lib/home-fonts";
 import { ArrowRight, Star, Check } from "lucide-react";
 
@@ -449,17 +451,19 @@ export default function HomeClient() {
       <WebsiteAsBusinessTool />
       <WebCommerce />
       <SiteExamplesPreviewSection />
+      <TestimonialsSection />
+      <Pricing />
+      <DecisionGuide />
+      <Faq />
       <IndustrySolutions />
       <AutomationIntegrations />
       <SeoGeoPerformance />
       <div ref={howItWorksRef}>
         <HowWeWork />
       </div>
-      <TestimonialsSection />
-      <Pricing />
-      <Faq />
       <FinalCta />
       <SupportChatWidget triggerRef={howItWorksRef} />
+      <MobileContactBar />
     </div>
   );
 }
