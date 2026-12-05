@@ -175,12 +175,12 @@
   },
   "pages": {
     "home": {
-      "title": "Web Tasarım ve Özel Yazılım, Antalya",
-      "description": "Antalya merkezli Arillasoft; kurumsal web sitesi, e-ticaret, randevu sistemi ve işletmenize özel yazılım geliştirir. Ücretsiz teklif alın.",
+      "title": "Profesyonel Web Tasarım ve Özel Yazılım Hizmetleri | ArillaSoft",
+      "description": "İşletmenize özel web sitesi, e-ticaret, randevu sistemi ve profesyonel yazılım çözümleri geliştiriyoruz. Ücretsiz teklif alın.",
       "sections": {
         "hero": {
           "headline": "İşletmenize Özel Web Tasarım ve Yazılım Çözümleri",
-          "body": "Antalya merkezli ekibimizle kurumsal web siteleri, e-ticaret, online randevu sistemleri ve işletmenize özel yazılımlar geliştiriyoruz. Siteniz yalnızca görünmesin; talep toplasın, randevu alsın, işinizi kolaylaştırsın.",
+          "body": "Kurumsal web sitesi, e-ticaret, online randevu sistemi ve işletmenize özel yazılım geliştiriyoruz. Ziyaretçiler size kolayca ulaşsın, teklif istesin veya randevu alsın; siz de işinizi daha düzenli yürütün.",
           "benefits": [
             "İşletmenize Özel Tasarım",
             "Önce İş, Sonra Ödeme",
@@ -205,7 +205,7 @@
         },
         "businessTool": {
           "heading": "Web siteniz yalnızca güzel görünmemeli. İşletmeniz için çalışmalı.",
-          "body": "Arillasoft'ta web sitesini ayrı bir vitrin olarak değil, işletmenizin dijital sistemlerinin başlangıç noktası olarak ele alıyoruz. Ziyaretçinin sizi bulmasından randevu almasına, ödeme yapmasından otomatik bilgilendirme almasına kadar ihtiyaç duyulan yapıyı tek bir bütün olarak planlıyoruz.",
+          "body": "ArillaSoft'ta web sitesini ayrı bir vitrin olarak değil, işletmenizin dijital sistemlerinin başlangıç noktası olarak ele alıyoruz. Ziyaretçinin sizi bulmasından randevu almasına, ödeme yapmasından otomatik bilgilendirme almasına kadar ihtiyaç duyulan yapıyı tek bir bütün olarak planlıyoruz.",
           "concepts": [
             {
               "key": "discover",
@@ -232,37 +232,29 @@
           "stepCollapseAriaLabel": "{title} ekranını kapat"
         },
         "webCommerce": {
-          "links": {
-            "label": "İlgili sayfalar",
-            "corporate": "Kurumsal web sitesi paketi",
-            "ecommerce": "E-ticaret sitesi",
-            "website": "Web sitesi yaptırma hizmetimiz",
-            "custom": "Özel yazılım geliştirme",
-            "industries": "Sektörel yazılımlar",
-            "antalya": "Antalya web tasarım ve yazılım"
-          },
+          "related": "Ayrıntılar için <website>web sitesi geliştirme hizmetimizi</website>, <corporate>kurumsal web sitesi paketini</corporate> ve <ecommerce>e-ticaret sitesi paketini</ecommerce> inceleyin. Hazır bir yapı yetmiyorsa <custom>özel yazılım geliştirme</custom> sayfamıza göz atın.",
           "heading": "Kurumsal web sitesi, e-ticaret ve web uygulaması geliştirme",
           "body": "İster ilk profesyonel web sitenizi yaptırın, ister mevcut sitenizi yenileyin: mobil uyumlu, yönetilebilir ve ölçülebilir bir yapı kuruyoruz. Tasarımla birlikte teknik SEO temelleri, performans ve talep formları da projenin parçasıdır.",
           "solutions": [
             {
               "id": "corporate",
-              "title": "Kurumsal Web Siteleri",
-              "description": "Markanızı doğru anlatan, hızlı çalışan ve içeriklerinizi kolayca yönetebileceğiniz kurumsal web siteleri."
+              "title": "Kurumsal Web Sitesi",
+              "description": "Hizmetlerinizi net anlatan, mobil uyumlu ve içeriğini kolayca güncelleyebildiğiniz kurumsal siteler."
             },
             {
               "id": "ecommerce",
-              "title": "E-Ticaret",
-              "description": "Ürün yönetiminden ödeme altyapısına, sipariş sürecinden kargo entegrasyonuna kadar satışa hazır e-ticaret sistemleri."
+              "title": "E-Ticaret Sitesi",
+              "description": "Ürün, ödeme, sipariş ve kargo adımlarını tek akışta birleştiren online satış siteleri."
             },
             {
               "id": "webapps",
-              "title": "Web Uygulamaları",
-              "description": "Standart bir web sitesinin ötesine geçen; kullanıcı hesabı, dashboard, işlem ekranları ve özel işlevler içeren web uygulamaları."
+              "title": "Web Uygulaması",
+              "description": "Kullanıcı girişi, panel ve işlem ekranlarıyla iş süreçlerinizi online yürüten özel uygulamalar."
             },
             {
               "id": "landing",
               "title": "Landing Page",
-              "description": "Kampanya, ürün veya hizmetler için dönüşüm odaklı ve ölçümlenebilir açılış sayfaları."
+              "description": "Tek bir kampanya veya hizmet için talep toplamaya odaklanan, ölçülebilir açılış sayfaları."
             }
           ],
           "capabilities": [
@@ -277,6 +269,7 @@
           ]
         },
         "industrySolutions": {
+          "related": "Randevu, menü, ilan veya müşteri takibi için <industries>sektörel yazılım çözümlerimizi</industries> inceleyin.",
           "heading": "Sektörünüze özel web sitesi ve yazılım",
           "body": "Dijital altyapıyı sektörünüzün ve operasyonunuzun gerçek ihtiyaçlarına göre şekillendiriyoruz.",
           "sectors": [
@@ -375,12 +368,12 @@
             },
             {
               "id": "performance",
-              "title": "Performance",
+              "title": "Performans",
               "description": "Sayfa yükleme süreleri, Core Web Vitals ve gerçek kullanıcı deneyimini etkileyen teknik performans iyileştirmeleri."
             },
             {
               "id": "analytics",
-              "title": "Analytics",
+              "title": "Analitik",
               "description": "Kullanıcıların siteyle nasıl etkileşime girdiğini ölçmek ve geliştirme kararlarını veriye dayandırmak için analitik altyapı."
             }
           ]
@@ -544,6 +537,7 @@
           ]
         },
         "faq": {
+          "related": "Antalya'da bir işletmeniz varsa <antalya>Antalya web tasarım ve yazılım</antalya> sayfamıza bakın.",
           "heading": "Web sitesi yaptırmadan önce sık sorulanlar",
           "items": [
             {
@@ -579,8 +573,8 @@
               "answer": "Sayfa sayısı, içerik hazırlığı, tasarımın kapsamı, ödeme, randevu veya panel gibi özellikler ve entegrasyonlar fiyatı belirler. İhtiyacınızı anlattığınızda kapsamı birlikte netleştirip size özel teklif hazırlıyoruz."
             },
             {
-              "question": "Antalya dışındaki işletmelerle çalışıyor musunuz?",
-              "answer": "Evet. Konyaaltı, Antalya merkezliyiz; farklı şehirlerdeki işletmelerle uzaktan çalışabiliyoruz."
+              "question": "Farklı şehirlerdeki işletmelerle çalışıyor musunuz?",
+              "answer": "Evet. Farklı şehirlerdeki işletmelerle uzaktan çalışabiliyoruz. Merkezimiz Konyaaltı, Antalya."
             }
           ]
         },

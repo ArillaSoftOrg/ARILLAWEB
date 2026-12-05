@@ -8,22 +8,11 @@ import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp, fadeUpItem, EASE_PREMIUM, DURATION } from "@/components/home/motion";
 import { WEB_COMMERCE_SOLUTION_ICONS } from "@/components/home/sections/data";
 import { cn } from "@/lib/utils";
-import { Link } from "@/i18n/navigation";
+import { inlineLink } from "@/components/home/ui/inlineLink";
 import "@/lib/home-fonts";
 
 type Solution = { id: string; title: string; description: string };
 
-// Contextual links to the pages that answer each search intent in detail.
-// TR slugs only: English is switched off (src/i18n/english.ts) and /en/yazilim-firmasi
-// does not exist, so the row is rendered for the Turkish page alone.
-const RELATED_LINKS = [
-  { key: "corporate", href: "/cozumler/kurumsal-web-sitesi" },
-  { key: "ecommerce", href: "/cozumler/e-ticaret-sitesi" },
-  { key: "website", href: "/hizmetler/web-sitesi-web-uygulama" },
-  { key: "custom", href: "/yazilim-firmasi" },
-  { key: "industries", href: "/sektorel-yazilimlar" },
-  { key: "antalya", href: "/yazilim-firmasi/antalya" },
-] as const;
 
 // Panel stagger — first-view entrance only, before any hover/click state.
 const panelListStagger: Variants = {
@@ -296,21 +285,16 @@ export default function WebCommerce() {
           })}
         </Accordion>
 
+        {/* Turkish only: the targets are TR slugs and English is switched off. */}
         {locale === "tr" && (
-          <nav aria-label={t("links.label")} className="mt-8">
-            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-1">
-              {RELATED_LINKS.map(({ key, href }) => (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    className="focus-ring-lime font-home-sans inline-block py-2 text-sm font-medium text-home-fg underline underline-offset-4"
-                  >
-                    {t(`links.${key}`)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <p className="font-home-sans mx-auto mt-8 max-w-2xl text-center text-[15px] leading-7 text-home-text-secondary">
+            {t.rich("related", {
+              website: inlineLink("/hizmetler/web-sitesi-web-uygulama"),
+              corporate: inlineLink("/cozumler/kurumsal-web-sitesi"),
+              ecommerce: inlineLink("/cozumler/e-ticaret-sitesi"),
+              custom: inlineLink("/yazilim-firmasi"),
+            })}
+          </p>
         )}
       </div>
     </section>

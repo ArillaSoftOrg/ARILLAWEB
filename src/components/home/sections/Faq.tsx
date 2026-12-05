@@ -1,10 +1,11 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { m } from "framer-motion";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 import { AnimatedSection } from "@/components/home/ui/AnimatedSection";
 import { fadeUp } from "@/components/home/motion";
+import { inlineLink } from "@/components/home/ui/inlineLink";
 import "@/lib/home-fonts";
 
 type FaqItem = { question: string; answer: string };
@@ -12,6 +13,7 @@ type FaqItem = { question: string; answer: string };
 export default function Faq() {
   const t = useTranslations("pages.home.sections.faq");
   const items = t.raw("items") as FaqItem[];
+  const locale = useLocale();
 
   return (
     <section className="bg-home-bg py-14 sm:py-16 lg:py-20">
@@ -44,6 +46,12 @@ export default function Faq() {
             ))}
           </Accordion>
         </AnimatedSection>
+
+        {locale === "tr" && (
+          <p className="font-home-sans mx-auto mt-8 max-w-2xl text-center text-[15px] leading-7 text-home-text-secondary">
+            {t.rich("related", { antalya: inlineLink("/yazilim-firmasi/antalya") })}
+          </p>
+        )}
       </div>
     </section>
   );

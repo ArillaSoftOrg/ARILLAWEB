@@ -63,9 +63,10 @@ const crossLocaleRedirects: Redirect[] = [
   r('/tr/hizmetler/backend-ve-api-gelistirme', '/tr/hizmetler/ozel-yazilim-yonetim-panelleri'),
 ];
 
-// English switched off (src/i18n/english.ts). Temporary (307) so search engines
-// expect the English URLs to come back. Specific mappings first, catch-all last.
-const t = (source: string, destination: string) => ({ source, destination, permanent: false as const });
+// English switched off (src/i18n/english.ts). Permanent (308) so search engines fold
+// the old English URLs into the Turkish pages (business decision, 2026-12-05).
+// Specific mappings first, catch-all last.
+const t = (source: string, destination: string) => ({ source, destination, permanent: true as const });
 
 const englishOffRedirects = [
   t('/en', '/tr'),

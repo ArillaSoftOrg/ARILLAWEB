@@ -52,14 +52,27 @@ export default function HowWeWork() {
   // The intro copy stays visible above the card while the desktop stack is
   // scrolled: it is rendered inside the sticky block there, and in normal flow
   // everywhere else.
-  const intro = (className: string) => (
+  const intro = (className: string, repeated = false) => (
 <AnimatedSection className={className}>
-      <m.h2
-        variants={fadeUp}
-        className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
-      >
-        {t("heading")}
-      </m.h2>
+      {repeated ? (
+        // Second copy of the same heading (desktop sticky block): announced as a
+        // heading, but only one <h2> goes into the HTML.
+        <m.div
+          role="heading"
+          aria-level={2}
+          variants={fadeUp}
+          className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
+        >
+          {t("heading")}
+        </m.div>
+      ) : (
+        <m.h2
+          variants={fadeUp}
+          className="font-home-sans text-[32px] font-semibold leading-[1.16] tracking-[-0.02em] text-home-fg sm:text-[44px] sm:leading-[1.14] sm:tracking-[-0.025em]"
+        >
+          {t("heading")}
+        </m.h2>
+      )}
       <m.p
         variants={fadeUp}
         className="font-home-sans mx-auto mt-5 max-w-2xl text-[17px] leading-7 text-home-text-secondary"
@@ -107,7 +120,7 @@ export default function HowWeWork() {
             ))}
 
             <div className="sticky" style={{ top: "calc(6rem + var(--bar-h, 0px))" }}>
-              {intro("mx-auto mb-6 max-w-2xl text-center")}
+              {intro("mx-auto mb-6 max-w-2xl text-center", true)}
               <div className="mx-auto mb-6 flex max-w-xl items-center gap-4">
                 <div className="h-1 flex-1 overflow-hidden rounded-home-full bg-home-border">
                   <m.div

@@ -4,13 +4,17 @@ import { SOCIAL_LINKS, COMPANY_CONTACT } from '@/lib/constants/company';
 
 interface Props {
   contactUrl?: string;
+  name?: string;
 }
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const BUSINESS_ID = `${SITE_URL}/#localbusiness`;
 
-export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurumsal/iletisim` }: Props = {}) {
+export default function OrganizationJsonLd({
+  contactUrl = `${SITE_URL}/tr/kurumsal/iletisim`,
+  name = SITE_NAME,
+}: Props = {}) {
   // City/district/country only — no street address, postal code, geo or opening
   // hours. The supplied Google location link didn't resolve to a verifiable street
   // address; do not add those fields until confirmed (see src/lib/constants/company.ts).
@@ -32,7 +36,7 @@ export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurums
       {
         '@type': 'Organization',
         '@id': ORGANIZATION_ID,
-        name: SITE_NAME,
+        name,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
         logo,
@@ -54,14 +58,14 @@ export default function OrganizationJsonLd({ contactUrl = `${SITE_URL}/tr/kurums
         '@type': 'WebSite',
         '@id': WEBSITE_ID,
         url: SITE_URL,
-        name: SITE_NAME,
-        inLanguage: ['tr', 'en'],
+        name,
+        inLanguage: ENGLISH_ENABLED ? ['tr', 'en'] : ['tr'],
         publisher: { '@id': ORGANIZATION_ID },
       },
       {
         '@type': 'ProfessionalService',
         '@id': BUSINESS_ID,
-        name: SITE_NAME,
+        name,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
         image: logo.url,
