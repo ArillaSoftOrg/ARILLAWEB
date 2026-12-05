@@ -179,7 +179,7 @@ export default function Footer() {
             gap: '12px',
           }}
         >
-          <p className="font-home-sans text-[12.5px] text-home-text-muted">
+          <p className="font-home-sans text-[12.5px] text-[#858580]">
             © {currentYear} Arillasoft. {t('copyright')}
           </p>
           <nav aria-label="Hukuki" className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -192,7 +192,7 @@ export default function Footer() {
                 key={key}
                 href={href}
                 locale="tr"
-                className="font-home-sans text-[12.5px] text-home-text-muted no-underline transition-colors duration-150 hover:text-home-primary"
+                className="font-home-sans text-[12.5px] text-[#858580] no-underline transition-colors duration-150 hover:text-home-primary"
               >
                 {t(key)}
               </Link>
@@ -200,17 +200,17 @@ export default function Footer() {
             <button
               type="button"
               onClick={() => setPreferencesOpen(true)}
-              className="font-home-sans text-[12.5px] text-home-text-muted"
+              className="font-home-sans text-[12.5px] text-[#858580]"
               style={{
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: 'var(--home-text-muted)',
+                color: 'var(--home-text-muted-on-dark)',
                 padding: '0',
                 transition: 'color 0.15s',
               }}
               onMouseOver={(e) => (e.currentTarget.style.color = 'var(--home-primary)')}
-              onMouseOut={(e) => (e.currentTarget.style.color = 'var(--home-text-muted)')}
+              onMouseOut={(e) => (e.currentTarget.style.color = 'var(--home-text-muted-on-dark)')}
             >
               {t('cookiePrefs')}
             </button>

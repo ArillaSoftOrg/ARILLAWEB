@@ -39,7 +39,7 @@ export default function LegalLinksBar() {
               key={item.href}
               href={item.href}
               locale="tr"
-              className="text-home-text-muted no-underline transition-colors duration-150 hover:text-home-primary"
+              className="text-[#858580] no-underline transition-colors duration-150 hover:text-home-primary"
             >
               {isTurkish ? item.tr : item.en}
             </Link>
@@ -47,7 +47,7 @@ export default function LegalLinksBar() {
         <button
           type="button"
           onClick={() => setPreferencesOpen(true)}
-          className="text-home-text-muted transition-colors duration-150 hover:text-home-primary"
+          className="text-[#858580] transition-colors duration-150 hover:text-home-primary"
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
         >
           {isTurkish ? 'Çerez Tercihleri' : 'Cookie Preferences'}

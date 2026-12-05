@@ -63,7 +63,8 @@
   --home-primary-foreground: #101010;
 
   --home-text-secondary: #60605C;
-  --home-text-muted: #858580;
+  --home-text-muted: #6F6F6A; /* AA on light surfaces; dark areas use --home-text-muted-on-dark */
+  --home-text-muted-on-dark: #858580;
   --home-text-subtle: #6B6B66;
   --home-text-inverse: #FFFFFF;
   --home-text-inverse-secondary: #B3B3B0;
